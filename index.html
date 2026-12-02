@@ -50,19 +50,36 @@ footer p{margin:0;max-width:40ch}
 <p>New quiz reels every day. Follow us and share your score in the comments.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap">
 <a class="btn alt" id="ig" href="https://www.instagram.com/quizcode.py" target="_blank" rel="noopener">Follow on Instagram</a>
-<a class="btn" id="tg" href="https://t.me/qizcodepy" target="_blank" rel="noopener">Join on Telegram</a>
+<a class="btn" id="tg" href="https://t.me/quizcodepy" target="_blank" rel="noopener">Join on Telegram</a>
 </div>
 </footer>
 </main>
 <script>
-const Q=[
+const BANK=[
 {c:"x = [1, 2, 3]\ny = x\ny.append(4)\nprint(len(x))",o:["3","4","Error"],a:1,w:"y and x point to the same list, so append changes both."},
 {c:"print(type(5 / 2))",o:["<class 'int'>","<class 'float'>","<class 'str'>"],a:1,w:"The / operator always returns a float in Python 3."},
 {c:"s = \"python\"\nprint(s[-1])",o:["p","n","Error"],a:1,w:"Index -1 is the last character."},
 {c:"print(bool(\"\"), bool(\"0\"))",o:["False True","False False","True True"],a:0,w:"An empty string is falsy. The string \"0\" is not empty, so it is truthy."},
-{c:"def f(n=[]):\n    n.append(1)\n    return n\nf()\nprint(f())",o:["[1]","[1, 1]","Error"],a:1,w:"The default list is created once and reused on every call."}
+{c:"def f(n=[]):\n    n.append(1)\n    return n\nf()\nprint(f())",o:["[1]","[1, 1]","Error"],a:1,w:"The default list is created once and reused on every call."},
+{c:"print(2 ** 3)",o:["6","8","9"],a:1,w:"The ** operator means power, so 2 ** 3 is 8."},
+{c:"print(len(\"hello\"))",o:["4","5","6"],a:1,w:"len() counts every character, and hello has 5."},
+{c:"print(10 // 3)",o:["3","3.33","4"],a:0,w:"// is floor division. It drops the decimal part."},
+{c:"print(10 % 3)",o:["0","1","3"],a:1,w:"% gives the remainder. 10 divided by 3 leaves 1."},
+{c:"print(type((1,)))",o:["<class 'int'>","<class 'tuple'>","<class 'list'>"],a:1,w:"The trailing comma is what makes it a tuple."},
+{c:"print(\"a\" * 3)",o:["a3","aaa","Error"],a:1,w:"Multiplying a string repeats it."},
+{c:"print([1, 2, 3][1:])",o:["[1, 2]","[2, 3]","[3]"],a:1,w:"The slice [1:] starts at index 1 and goes to the end."},
+{c:"d = {\"a\": 1}\nprint(d.get(\"b\", 0))",o:["None","0","KeyError"],a:1,w:"get() returns the default value when the key is missing."},
+{c:"print(3 == 3.0)",o:["True","False","Error"],a:0,w:"Python compares the values, and 3 equals 3.0."},
+{c:"for i in range(3):\n    print(i, end=\" \")",o:["1 2 3","0 1 2","0 1 2 3"],a:1,w:"range(3) gives 0, 1, 2. It stops before 3."},
+{c:"print(\"a,b,c\".split(\",\"))",o:["['a', 'b', 'c']","['a,b,c']","a b c"],a:0,w:"split() breaks the string at every comma and returns a list."},
+{c:"print(bool([]))",o:["True","False","None"],a:1,w:"An empty list is falsy."},
+{c:"print(sorted(\"cab\"))",o:["cab","['a', 'b', 'c']","abc"],a:1,w:"sorted() always returns a list, even for a string."},
+{c:"print(type(None))",o:["<class 'None'>","<class 'NoneType'>","<class 'null'>"],a:1,w:"None is the only value of the type NoneType."},
+{c:"a = [1, 2]\nb = a.copy()\nb.append(3)\nprint(a)",o:["[1, 2]","[1, 2, 3]","Error"],a:0,w:"copy() makes a new list, so changing b does not change a."}
 ];
-const T=20;let i=0,score=0,t=T,tick=null,done=false;
+const T=20;let i=0,score=0,t=T,tick=null,done=false,Q=[];
+function sh(a){a=a.slice();for(let n=a.length-1;n>0;n--){const m=Math.floor(Math.random()*(n+1));[a[n],a[m]]=[a[m],a[n]]}return a}
+function newRound(){i=0;score=0;Q=sh(BANK).slice(0,5).map(q=>{const c=q.o[q.a],o=sh(q.o);return{...q,o,a:o.indexOf(c)}});show()}
 const app=document.getElementById("app");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 function show(){
@@ -93,9 +110,9 @@ function pick(k){
 function end(){
  const msg=score>=4?"Solid. You know your Python.":score>=2?"Good start. Keep practicing.":"No worries. Try again.";
  app.innerHTML=`<div class="res"><p>Your score</p><b>${score}/${Q.length}</b><p>${msg}</p><button class="btn" id="re">Play again</button></div>`;
- document.getElementById("re").onclick=()=>{i=0;score=0;show()};
+ document.getElementById("re").onclick=newRound;
 }
-show();
+newRound();
 </script>
 </body>
 </html>
