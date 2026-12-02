@@ -6,9 +6,11 @@
 <title>quizcode.py – daily Python quiz</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
+/* ===== THEME COLORS (dark is default). Change colors here. --blue is the sky blue accent ===== */
 :root{--bg:#000;--surface:#0a0f14;--ink:#fff;--muted:#a9bcc8;--blue:#00bfff;--yellow:#00bfff;--ok:#4be08a;--bad:#ff7b72;--line:#1f3442;
 --sans:"Bricolage Grotesque",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+/* ===== BASIC PAGE LAYOUT ===== */
 *{box-sizing:border-box}
 html{height:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
@@ -16,26 +18,35 @@ main{max-width:880px;margin:0 auto;padding:40px 20px 56px}
 h1{font-size:clamp(2.4rem,8vw,4.4rem);line-height:1;margin:0 0 14px;font-weight:800;letter-spacing:-.03em}
 h1 span{font-family:var(--mono);font-weight:700;background:var(--yellow);color:#000;padding:0 .12em;border-radius:6px}
 .lead{max-width:52ch;color:var(--muted);font-size:1.1rem;margin:0 0 28px}
+/* Card box used for the quiz, form and progress */
 .card{background:var(--surface);border:2px solid var(--blue);border-radius:14px;padding:22px;box-shadow:6px 6px 0 var(--blue)}
+/* ===== QUIZ CARD: top bar, timer, timer line ===== */
 .bar{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.9rem;margin-bottom:12px;color:var(--muted)}
 .timer{font-weight:700;color:var(--ink);background:var(--yellow);color:#000;padding:2px 10px;border-radius:99px}
 .track{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:16px}
 .fill{height:100%;width:100%;background:var(--blue);transition:width 1s linear}
+/* Code block shown inside each question */
 pre{margin:0 0 16px;padding:16px;background:var(--bg);border-left:5px solid var(--blue);border-radius:8px;font:400 1rem/1.6 var(--mono);overflow-x:auto}
 .q{font-weight:600;margin:0 0 12px}
+/* ===== ANSWER OPTIONS (green = correct, red = wrong) ===== */
 .opts{display:grid;gap:10px}
 .opt{font:600 1rem var(--mono);text-align:left;padding:12px 14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;cursor:pointer}
 .opt:hover:enabled{border-color:var(--blue)}
 .opt:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
 .opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent)}
+/* Explanation text shown after answering */
 .why{margin:14px 0 0;min-height:1.5em;color:var(--muted)}
+/* ===== BUTTONS ===== */
 .btn{display:inline-block;font:700 1rem var(--sans);background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:12px 20px;cursor:pointer;text-decoration:none;margin-top:14px}
 .btn.alt{background:var(--yellow);color:#000}
+/* Result screen at the end of a quiz */
 .res{text-align:center;padding:12px 0}
 .res b{display:block;font:800 3.4rem var(--mono)}
+/* ===== FOOTER (Instagram and Telegram buttons) ===== */
 footer{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;color:var(--muted)}
 footer p{margin:0;max-width:40ch}
+/* ===== TOP MENU (logo + tabs) ===== */
 nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:36px;flex-wrap:wrap}
 .brand{font:700 1.1rem var(--mono);color:var(--ink);text-decoration:none}
 .brand span{color:var(--blue)}
@@ -43,12 +54,14 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margi
 .tabs a{color:var(--ink);text-decoration:none;font-weight:600;padding:8px 16px;border-radius:99px;border:2px solid var(--line)}
 .tabs a[aria-current=page]{background:var(--yellow);color:#000;border-color:var(--yellow)}
 .tabs a:focus-visible,.brand:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* ===== TEXT STYLES ===== */
 h2{font-size:1.5rem;margin:36px 0 10px;letter-spacing:-.01em}
 #pg-quiz h2{margin-top:0}
 p,li{max-width:62ch}
 ul,ol{padding-left:1.2em}
 li{margin:6px 0}
 #pg-about p,#pg-about li{color:var(--muted)}
+/* ===== ABOUT PAGE: typing terminal and tip box ===== */
 .term{margin:28px 0 0;border:2px solid var(--blue);border-radius:12px;background:var(--surface);overflow:hidden;max-width:520px;box-shadow:6px 6px 0 var(--blue)}
 .term .tb{padding:8px 14px;border-bottom:2px solid var(--line);font:.8rem var(--mono);color:var(--muted)}
 .term pre{margin:0;padding:16px;min-height:92px;font:400 1.05rem/1.6 var(--mono);color:var(--ink);background:none;border:0}
@@ -57,12 +70,15 @@ li{margin:6px 0}
 .tipc{margin-top:28px;padding:16px 18px;border-left:5px solid var(--yellow);background:var(--surface);border-radius:8px}
 .tipc b{font-family:var(--mono);color:var(--blue)}
 #pg-about .tipc p{color:var(--ink);margin:6px 0 0}
+/* ===== QUIZ PAGE: score chips, rank text and confetti ===== */
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;font:.9rem var(--mono)}
 .chips span{border:2px solid var(--line);border-radius:99px;padding:4px 12px}
 .rk{font:700 1.3rem var(--mono);color:var(--blue);margin:0}
 .cf{position:fixed;top:-14px;width:9px;height:14px;z-index:20;pointer-events:none;animation:fall 2.4s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(var(--r))}}
+/* ===== LIGHT THEME: only the colors change when data-theme="light" ===== */
 :root[data-theme="light"]{--bg:#fff;--surface:#f3f9fd;--ink:#0a1620;--muted:#4a6272;--blue:#0077b6;--yellow:#00bfff;--ok:#1b7a43;--bad:#b3261e;--line:#cfdde6;color-scheme:light}
+/* ===== THEME TOGGLE SWITCH (sun / moon slider) ===== */
 .tabs button{font:600 1rem var(--sans);color:var(--ink);background:none;padding:8px 16px;border-radius:99px;border:2px solid var(--blue);cursor:pointer}
 .tabs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .tabs .sw{position:relative;width:62px;height:34px;padding:0;background:var(--surface);border:2px solid var(--blue);border-radius:99px;cursor:pointer;transition:background-color .3s}
@@ -77,14 +93,30 @@ li{margin:6px 0}
 .dc .clouds{fill:#fff;opacity:0;transition:opacity .4s}
 .sw[aria-checked=true] .stars{opacity:0}
 .sw[aria-checked=true] .clouds{opacity:1}
+/* ===== ANIMATIONS: smooth color change, page fade-in, question fade-in ===== */
 body,.card,.term,.tipc,.filters select,.stats div{transition:background-color .35s,color .35s,border-color .35s}
 @keyframes pg{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 section[id^="pg-"]:not([hidden]){animation:pg .4s cubic-bezier(.2,.7,.2,1)}
 #app>*{animation:pg .3s ease both}
+/* ===== SUBMIT FORM ===== */
+.fm{display:grid;gap:14px;max-width:560px}
+.fm label{display:grid;gap:6px;font-weight:600}
+.fm input,.fm select,.fm textarea{font:400 1rem var(--sans);padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.fm textarea{font-family:var(--mono);resize:vertical}
+.fm input:focus-visible,.fm select:focus-visible,.fm textarea:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.fm .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fm .ck{display:flex;align-items:center;gap:10px;font-weight:400}
+.fm .ck input{width:auto}
+.fm .btn{justify-self:start;margin-top:0}
+/* .hp = hidden spam trap field. Real users never see it, bots fill it */
+.hp{position:absolute;left:-9999px;width:0;height:0;opacity:0}
+#fmsg{margin:0;min-height:1.4em;color:var(--muted)}
+/* ===== TOPIC / LEVEL DROPDOWNS ===== */
 .filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .filters label{font:.9rem var(--mono);color:var(--muted)}
 .filters select{font:600 .95rem var(--mono);margin-left:6px;padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
 .why code{font-family:var(--mono);color:var(--blue);font-weight:700}
+/* ===== PROGRESS PAGE: stat boxes and topic bars ===== */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .stats div{border:2px solid var(--line);border-radius:12px;padding:14px;color:var(--muted)}
 .stats b{display:block;font:800 1.8rem var(--mono);color:var(--ink)}
@@ -92,13 +124,16 @@ section[id^="pg-"]:not([hidden]){animation:pg .4s cubic-bezier(.2,.7,.2,1)}
 .tr2 b{text-align:right}
 .tk{height:10px;background:var(--line);border-radius:9px;overflow:hidden}
 .tk div{height:100%;background:var(--blue)}
+/* Turn animations off for people who prefer reduced motion */
 @media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
 </style>
 </head>
 <body>
 <main>
-<nav aria-label="Main"><a class="brand" href="#about">quizcode<span>.py</span></a><div class="tabs"><a href="#about" data-p="about">About</a><a href="#quiz" data-p="quiz">Quiz</a><a href="#progress" data-p="progress">Progress</a><button id="tgl" class="sw" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode"><svg class="dc" viewBox="0 0 72 34" aria-hidden="true"><g class="stars"><circle cx="12" cy="10" r="1.5"/><circle cx="22" cy="20" r="1.2"/><circle cx="16" cy="26" r="1"/><circle cx="30" cy="9" r="1"/><circle cx="36" cy="25" r="1.2"/><path d="M8 17h14M14 13h10M20 23h10"/></g><g class="clouds"><ellipse cx="52" cy="23" rx="9" ry="4"/><ellipse cx="58" cy="18" rx="6" ry="4"/><ellipse cx="46" cy="19" rx="5" ry="3"/></g></svg><span class="k"></span></button></div></nav>
+<!-- TOP MENU: each tab link changes the URL hash (#about, #quiz, #progress, #submit) and the JS function route() shows that page -->
+<nav aria-label="Main"><a class="brand" href="#about">quizcode<span>.py</span></a><div class="tabs"><a href="#about" data-p="about">About</a><a href="#quiz" data-p="quiz">Quiz</a><a href="#progress" data-p="progress">Progress</a><a href="#submit" data-p="submit">Submit</a><button id="tgl" class="sw" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode"><svg class="dc" viewBox="0 0 72 34" aria-hidden="true"><g class="stars"><circle cx="12" cy="10" r="1.5"/><circle cx="22" cy="20" r="1.2"/><circle cx="16" cy="26" r="1"/><circle cx="30" cy="9" r="1"/><circle cx="36" cy="25" r="1.2"/><path d="M8 17h14M14 13h10M20 23h10"/></g><g class="clouds"><ellipse cx="52" cy="23" rx="9" ry="4"/><ellipse cx="58" cy="18" rx="6" ry="4"/><ellipse cx="46" cy="19" rx="5" ry="3"/></g></svg><span class="k"></span></button></div></nav>
 
+<!-- ABOUT PAGE (default page) -->
 <section id="pg-about">
 <h1>quizcode<span>.py</span></h1>
 <p class="lead">Short Python quizzes you can solve in 20 seconds. Built for learners who want to get better by practicing every day.</p>
@@ -132,12 +167,37 @@ section[id^="pg-"]:not([hidden]){animation:pg .4s cubic-bezier(.2,.7,.2,1)}
 <p>Follow the page on Instagram and join the Telegram channel using the buttons below. Share your score in the comments.</p>
 </section>
 
+<!-- SUBMIT PAGE: form data goes to Formspree and arrives in your email -->
+<section id="pg-submit" hidden>
+<h2>Submit a quiz</h2>
+<p class="lead">Got a good Python question? Send it here. If we use it in a reel, we will give you credit by name.</p>
+<!-- Change the action link below if you create a new Formspree form -->
+<form class="card fm" id="qf" action="https://formspree.io/f/xyewrdqz" method="POST">
+<label><span id="nl">Your name or Instagram handle (optional)</span><input name="name" id="nm" maxlength="60" autocomplete="name"></label>
+<div class="row"><label>Topic<select name="topic" id="stp"></select></label><label>Level<select name="level" id="slv"></select></label></div>
+<label>Question (add the code if there is any)<textarea name="question" rows="5" required maxlength="800"></textarea></label>
+<label>Option A<input name="option_a" required maxlength="80"></label>
+<label>Option B<input name="option_b" required maxlength="80"></label>
+<label>Option C<input name="option_c" required maxlength="80"></label>
+<label>Correct answer<select name="correct"><option>A</option><option>B</option><option>C</option></select></label>
+<label>Explanation<textarea name="explanation" rows="3" required maxlength="500"></textarea></label>
+<label class="ck"><input type="checkbox" name="credit" value="yes">You can use my name in the reel</label>
+<!-- Hidden spam trap and email subject for Formspree -->
+<input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="_subject" value="New quiz submission - quizcode.py">
+<button class="btn" type="submit" id="sbtn">Submit quiz</button>
+<p id="fmsg" role="status">Every quiz is reviewed before we use it. Please do not share personal details.</p>
+</form>
+</section>
+
+<!-- PROGRESS PAGE (filled by the render() function in the JavaScript) -->
 <section id="pg-progress" hidden>
 <h2>Your progress</h2>
 <p class="lead">Your scores are saved on this device. Play more quizzes to see how you improve.</p>
 <div id="prog"></div>
 </section>
 
+<!-- QUIZ PAGE: topic/level filters, score chips and the quiz card -->
 <section id="pg-quiz" hidden>
 <h2>Python quiz</h2>
 <p class="lead">5 random questions, 20 seconds each. Skip any question you don’t know.</p>
@@ -146,6 +206,7 @@ section[id^="pg-"]:not([hidden]){animation:pg .4s cubic-bezier(.2,.7,.2,1)}
 <section class="card" aria-live="polite" id="app"></section>
 </section>
 
+<!-- FOOTER: social links. Update the href links here if they change -->
 <footer>
 <p>New quiz reels every day. Follow us and share your score in the comments.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -154,7 +215,9 @@ section[id^="pg-"]:not([hidden]){animation:pg .4s cubic-bezier(.2,.7,.2,1)}
 </div>
 </footer>
 </main>
+<!-- ===== JAVASCRIPT STARTS HERE ===== -->
 <script>
+// ===== QUESTION BANK. c=code, o=options, a=index of correct option (0,1,2), w=short reason, d=detailed explanation, t=topic, l=level. Add new questions in this list =====
 const BANK=[
 {c:"x = [1, 2, 3]\ny = x\ny.append(4)\nprint(len(x))",o:["3","4","Error"],a:1,w:"y and x point to the same list, so append changes both."},
 {c:"print(type(5 / 2))",o:["<class 'int'>","<class 'float'>","<class 'str'>"],a:1,w:"The / operator always returns a float in Python 3."},
@@ -189,18 +252,30 @@ const BANK=[
 {c:'print(0.1 + 0.2 == 0.3)',o:['True','False','Error'],a:1,w:'Floats are stored in binary, so small errors appear.',d:'0.1 + 0.2 is 0.30000000000000004. Use math.isclose(a, b) to compare floats safely.',t:'Basics',l:'Advanced'},
 {c:'a = [[0]] * 2\na[0].append(1)\nprint(a)',o:['[[0, 1], [0]]','[[0, 1], [0, 1]]','[[0], [0]]'],a:1,w:'Both items point to the same inner list.',d:'[[0]] * 2 repeats the reference, not the list. Use [[0] for _ in range(2)] to get separate lists.',t:'Lists',l:'Advanced'}
 ];
+// Topic + level tags and detailed explanations for the first 20 questions (same order as above)
 const TG=[['Lists','Intermediate'],['Basics','Beginner'],['Strings','Beginner'],['Basics','Intermediate'],['Functions','Advanced'],['Basics','Beginner'],['Strings','Beginner'],['Basics','Beginner'],['Basics','Beginner'],['Lists','Intermediate'],['Strings','Beginner'],['Lists','Beginner'],['Lists','Beginner'],['Basics','Intermediate'],['Loops','Beginner'],['Strings','Beginner'],['Lists','Beginner'],['Strings','Intermediate'],['Basics','Intermediate'],['Lists','Intermediate']];
 const DT=['Assignment copies the reference, not the list. Use y = x.copy() or x[:] if you want an independent list.','Use // when you want an integer result. Python 2 used to do integer division, but Python 3 does not.','Negative indexes count from the end: -1 is the last item, -2 is the second last, and so on.','Python checks emptiness, not the meaning of the text. Only empty strings, 0, None and empty collections are falsy.','Use None as the default and create the list inside the function: if n is None: n = [].','Use 2 ** 3 or pow(2, 3). Do not confuse it with ^, which is bitwise XOR in Python.','len() works on strings, lists, tuples, dicts and sets.','Floor division rounds down, so -7 // 2 is -4, not -3.','A common use is checking even numbers: n % 2 == 0.','Without the comma, (1) is just the number 1 in brackets. Tuples cannot be changed after creation.','The same works for lists: [0] * 3 gives [0, 0, 0].','A slice is [start:stop:step]. The stop index is not included.','d[key] would raise a KeyError for a missing key, but get() returns None or the default you give.','The == operator compares values. The is operator compares identity, so 3 is 3.0 is False.','range(start, stop, step) never includes stop. The end parameter of print keeps the output on one line.','With no argument, split() cuts on any whitespace. join() does the opposite.','Empty list, tuple, dict, set, string, 0 and None are all falsy.','sorted() does not change the original. list.sort() sorts in place and returns None.','Compare with None using is: if x is None.','copy() is shallow. For nested lists use copy.deepcopy().'];
+// Copy those tags and explanations into the first 20 questions
 BANK.slice(0,20).forEach((q,n)=>{q.t=TG[n][0];q.l=TG[n][1];q.d=DT[n]});
+// ===== QUIZ STATE. T=seconds per question, i=current question number, score, t=seconds left, tick=timer, Q=questions of this round =====
 const T=20;let i=0,score=0,t=T,tick=null,done=false,Q=[];
+// Topic and level lists used by the dropdowns and the progress page
 const TP=["Basics","Strings","Lists","Loops","Functions","OOP"],LV=["Beginner","Intermediate","Advanced"];
+// Load saved progress from the browser. hist=past quizzes, topics=accuracy per topic, best=best %, tp/lv=selected filters
 let streak=0,best=0,hist=[],topics={},tp="All",lv="All";try{const s=JSON.parse(localStorage.getItem("qprog")||"{}");hist=s.h||[];topics=s.t||{};best=s.b||0}catch(e){}
+// Save progress to the browser (localStorage)
 function sv(){try{localStorage.setItem("qprog",JSON.stringify({h:hist,t:topics,b:best}))}catch(e){}}
+// Update the "Best" and "Streak" chips
 function upd(){document.getElementById("best").textContent="Best: "+best+"%";document.getElementById("strk").textContent="Streak: "+streak+(streak>=3?" \uD83D\uDD25":"")}
+// Shuffle helper: returns a randomly ordered copy of an array
 function sh(a){a=a.slice();for(let n=a.length-1;n>0;n--){const m=Math.floor(Math.random()*(n+1));[a[n],a[m]]=[a[m],a[n]]}return a}
+// Start a new round: filter by topic/level, pick 5 random questions, shuffle their options, then show the first one
 function newRound(){i=0;score=0;streak=0;upd();Q=sh(BANK.filter(q=>(tp==="All"||q.t===tp)&&(lv==="All"||q.l===lv))).slice(0,5).map(q=>{const c=q.o[q.a],o=sh(q.o);return{...q,o,a:o.indexOf(c)}});if(!Q.length){clearInterval(tick);app.innerHTML="<p>No questions for this mix yet. Try another topic or level.</p>";return}show()}
+// The quiz card element where questions are drawn
 const app=document.getElementById("app");
+// Makes text safe to show as HTML (so code like <class> displays correctly)
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+// Draw the current question and options, then start the 20 second timer
 function show(){
  done=false;t=T;const q=Q[i];
  app.innerHTML=`<div class="bar"><span>Question ${i+1} of ${Q.length}: ${q.t} (${q.l})</span><span class="timer" id="tm">${T}s</span></div>
@@ -214,6 +289,7 @@ function show(){
  requestAnimationFrame(()=>{document.getElementById("fl").style.width="0%";document.getElementById("fl").style.transitionDuration=T+"s"});
  tick=setInterval(()=>{t--;const e=document.getElementById("tm");if(e)e.textContent=Math.max(t,0)+"s";if(t<=0)pick(-1)},1000);
 }
+// Runs when an option is clicked (k = option number, -1 means time ran out). Checks the answer, updates score, streak and topic stats, shows the explanation
 function pick(k){
  if(done)return;done=true;clearInterval(tick);
  const q=Q[i];
@@ -228,6 +304,7 @@ function pick(k){
  document.getElementById("ex").onclick=e=>{why.hidden=!why.hidden;e.target.textContent=why.hidden?"Show explanation":"Hide explanation"};
  const g=document.getElementById("go");g.onclick=()=>{if(last)end();else{i++;show()}};g.focus();
 }
+// Result screen: calculates percentage and rank, saves the quiz to history, confetti for 100%, share button
 function end(){
  const R=["Python Newbie","Script Kiddie","Code Learner","Pythonista","Python Ninja","Python Legend"];const N=Q.length,pc=Math.round(score/N*100),rk=R[Math.round(score/N*5)];
  const msg=pc===100?"Perfect score! Show it off on your story.":pc>=60?"Solid. You know your Python.":"Good start. Keep practicing.";
@@ -237,13 +314,19 @@ function end(){
  document.getElementById("re").onclick=newRound;
  document.getElementById("shr").onclick=async e=>{const tx=`I scored ${score}/${N} on quizcode.py and got the rank ${rk}! Can you beat me? ${location.origin}/#quiz`;try{if(navigator.share)await navigator.share({text:tx});else{await navigator.clipboard.writeText(tx);e.target.textContent="Copied!"}}catch(_){}};
 }
-function route(){const p=location.hash==="#quiz"?"quiz":location.hash==="#progress"?"progress":"about";document.getElementById("pg-progress").hidden=p!=="progress";if(p==="progress")render();if(p!=="quiz")showStart();document.getElementById("pg-about").hidden=p!=="about";document.getElementById("pg-quiz").hidden=p!=="quiz";document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));window.scrollTo(0,0)}
+// Page switcher: reads the URL hash and shows only that page. The quiz resets to the start screen when you leave it
+function route(){const p=location.hash==="#quiz"?"quiz":location.hash==="#progress"?"progress":location.hash==="#submit"?"submit":"about";document.getElementById("pg-submit").hidden=p!=="submit";document.getElementById("pg-progress").hidden=p!=="progress";if(p==="progress")render();if(p!=="quiz")showStart();document.getElementById("pg-about").hidden=p!=="about";document.getElementById("pg-quiz").hidden=p!=="quiz";document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));window.scrollTo(0,0)}
 addEventListener("hashchange",route);route();
+// Confetti animation for a perfect score
 function boom(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#00bfff","#7fd8ff","#4be08a"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+// Python tips: one tip is chosen by the day number, so it changes daily
 const TIPS=["Use enumerate() to get the index and the value in a loop.","f-strings make formatting easy: f'Hi {name}'.","List comprehension: [x * 2 for x in nums] builds a list in one line.","zip() lets you loop over two lists together.","set() removes duplicates from a list.","Use with open(...) so the file closes automatically.","dict.get(key, default) avoids a KeyError."];
 document.getElementById("tip").textContent=TIPS[Math.floor(Date.now()/864e5)%TIPS.length];
+// Snippets typed in the About page terminal (code, output)
 const SN=[['print("Hello, quizcode!")','Hello, quizcode!'],['print(2 ** 10)','1024'],['print("py" * 3)','pypypy'],['print(len([1, 2, 3]))','3']];
+// Typing animation for the terminal on the About page
 (function(){const el=document.getElementById("tp"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;let s=0;function run(){const [c,o]=SN[s++%SN.length];if(rm){el.textContent=">>> "+c+"\n"+o;return}let n=0;el.textContent=">>> ";const iv=setInterval(()=>{n++;el.textContent=">>> "+c.slice(0,n);if(n>=c.length){clearInterval(iv);setTimeout(()=>{el.textContent=">>> "+c+"\n"+o;setTimeout(run,2200)},500)}},60)}run()})();
+// Builds the Progress page from saved history (stats, topic bars, recent quizzes, reset button)
 function render(){const el=document.getElementById("prog");
 if(!hist.length){el.innerHTML='<div class="card"><p>No quizzes played yet.</p><a class="btn alt" href="#quiz">Play your first quiz</a></div>';return}
 const sum=h=>h.reduce((a,x)=>a+x.s,0)/Math.max(1,h.reduce((a,x)=>a+x.n,0))*100;
@@ -253,17 +336,26 @@ el.innerHTML=`<div class="stats"><div><b>${hist.length}</b>Quizzes played</div><
 <h2>Recent quizzes</h2><ul>${last.slice().reverse().map(h=>`<li>${new Date(h.d).toLocaleDateString()}: ${h.t}, ${h.l}, ${h.s}/${h.n}</li>`).join("")}</ul>
 <button class="btn" id="rst">Reset progress</button>`;
 document.getElementById("rst").onclick=()=>{if(confirm("Delete all saved progress?")){hist=[];topics={};best=0;sv();upd();render()}}}
-[["ftp",TP],["flv",LV]].forEach(([id,a])=>{const s=document.getElementById(id);a.forEach(x=>s.add(new Option(x,x)))});
+// Fill the topic/level dropdowns and set what happens when they change (back to the start screen)
+[["ftp",TP],["flv",LV],["stp",TP],["slv",LV]].forEach(([id,a])=>{const s=document.getElementById(id);a.forEach(x=>s.add(new Option(x,x)))});
 document.getElementById("ftp").onchange=e=>{tp=e.target.value;showStart()};
 document.getElementById("flv").onchange=e=>{lv=e.target.value;showStart()};
 if(location.hash==="#progress")render();
+// Start screen of the quiz: shows how many questions match and a Start button. The timer does not start until the button is clicked
 function showStart(){clearInterval(tick);upd();const n=BANK.filter(q=>(tp==="All"||q.t===tp)&&(lv==="All"||q.l===lv)).length;
 app.innerHTML=n?`<div class="res"><p>Pick a topic and level above, then press start.</p><p>${n} question${n>1?"s":""} available. The timer starts only when you press the button.</p><button class="btn" id="st">Start quiz</button></div>`:`<div class="res"><p>No questions for this mix yet. Try another topic or level.</p></div>`;
 const b=document.getElementById("st");if(b)b.onclick=newRound}
+// Switch between dark and light theme, update the toggle icon and remember the choice
 function theme(t){document.documentElement.setAttribute("data-theme",t);const b=document.getElementById("tgl");b.setAttribute("aria-checked",t==="light");b.setAttribute("aria-label",t==="light"?"Switch to dark mode":"Switch to light mode");b.querySelector(".k").innerHTML=t==="light"?'<svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="13" fill="#ffd54a"/><circle cx="14" cy="14" r="7.5" fill="#fff3b0"/></svg>':'<svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="13" fill="#e6f7ff"/><circle cx="18.5" cy="12" r="5" fill="#06121a"/><circle cx="20" cy="10.3" r="1.5" fill="#fff"/></svg>';try{localStorage.setItem("qtheme",t)}catch(e){}}
 let th="dark";try{th=localStorage.getItem("qtheme")||"dark"}catch(e){}
 theme(th);
 document.getElementById("tgl").onclick=()=>theme(document.documentElement.getAttribute("data-theme")==="light"?"dark":"light");
+// If "use my name" is ticked, the name field becomes required
+const ck=document.querySelector("[name=credit]"),nm=document.getElementById("nm");
+ck.onchange=()=>{nm.required=ck.checked;document.getElementById("nl").textContent=ck.checked?"Your name or Instagram handle (required)":"Your name or Instagram handle (optional)"};
+// Send the form to Formspree without leaving the page and show a thank-you message
+document.getElementById("qf").onsubmit=async e=>{e.preventDefault();const f=e.target,m=document.getElementById("fmsg"),b=document.getElementById("sbtn");b.disabled=true;m.textContent="Sending...";try{const r=await fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});if(r.ok){f.reset();ck.onchange();m.textContent="Thank you! Your quiz was sent. We will review it and may feature it in a reel."}else m.textContent="Something went wrong. Please try again."}catch(_){m.textContent="Could not send. Check your internet and try again."}b.disabled=false};
+// Show the quiz start screen when the page loads
 showStart();
 </script>
 </body>
