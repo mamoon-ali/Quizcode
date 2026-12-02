@@ -36,15 +36,62 @@ pre{margin:0 0 16px;padding:16px;background:var(--bg);border-left:5px solid var(
 .res b{display:block;font:800 3.4rem var(--mono)}
 footer{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;color:var(--muted)}
 footer p{margin:0;max-width:40ch}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:36px;flex-wrap:wrap}
+.brand{font:700 1.1rem var(--mono);color:var(--ink);text-decoration:none}
+.brand span{color:var(--blue)}
+.tabs{display:flex;gap:6px}
+.tabs a{color:var(--ink);text-decoration:none;font-weight:600;padding:8px 16px;border-radius:99px;border:2px solid var(--line)}
+.tabs a[aria-current=page]{background:var(--yellow);color:#000;border-color:var(--yellow)}
+.tabs a:focus-visible,.brand:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h2{font-size:1.5rem;margin:36px 0 10px;letter-spacing:-.01em}
+#pg-quiz h2{margin-top:0}
+p,li{max-width:62ch}
+ul,ol{padding-left:1.2em}
+li{margin:6px 0}
+#pg-about p,#pg-about li{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.fill{transition:none}}
 </style>
 </head>
 <body>
 <main>
-<h1>quizcode<span>.py</span></h1>
-<p class="lead">One Python question every day. Solve it in 20 seconds, then read the explanation. The same quizzes run as reels on our Instagram.</p>
+<nav aria-label="Main"><a class="brand" href="#about">quizcode<span>.py</span></a><div class="tabs"><a href="#about" data-p="about">About</a><a href="#quiz" data-p="quiz">Quiz</a></div></nav>
 
+<section id="pg-about">
+<h1>quizcode<span>.py</span></h1>
+<p class="lead">Short Python quizzes you can solve in 20 seconds. Built for learners who want to get better by practicing every day.</p>
+<a class="btn alt" href="#quiz">Play the quiz</a>
+
+<h2>What is quizcode.py?</h2>
+<p>quizcode.py is a Python quiz page on Instagram and Telegram. We post short reels with a code snippet, a countdown timer and the answer, so you can test yourself in under 30 seconds.</p>
+
+<h2>What you get</h2>
+<ul>
+<li>Short reels with one Python question each</li>
+<li>A timer, so you practice thinking fast</li>
+<li>A clear explanation for every answer</li>
+<li>A quiz on this website with random questions every round</li>
+</ul>
+
+<h2>How it works</h2>
+<ol>
+<li>Watch a quiz reel on Instagram.</li>
+<li>Solve it before the timer ends.</li>
+<li>Check the answer and read the explanation.</li>
+<li>Play more questions on the Quiz page of this website.</li>
+</ol>
+
+<h2>Who it’s for</h2>
+<p>Beginners and students learning Python, and anyone who wants quick daily practice for exams or interviews.</p>
+
+<h2>Join us</h2>
+<p>Follow the page on Instagram and join the Telegram channel using the buttons below. Share your score in the comments.</p>
+</section>
+
+<section id="pg-quiz" hidden>
+<h2>Python quiz</h2>
+<p class="lead">5 random questions, 20 seconds each. Skip any question you don’t know.</p>
 <section class="card" aria-live="polite" id="app"></section>
+</section>
 
 <footer>
 <p>New quiz reels every day. Follow us and share your score in the comments.</p>
@@ -112,6 +159,8 @@ function end(){
  app.innerHTML=`<div class="res"><p>Your score</p><b>${score}/${Q.length}</b><p>${msg}</p><button class="btn" id="re">Play again</button></div>`;
  document.getElementById("re").onclick=newRound;
 }
+function route(){const p=location.hash==="#quiz"?"quiz":"about";document.getElementById("pg-about").hidden=p!=="about";document.getElementById("pg-quiz").hidden=p!=="quiz";document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
 newRound();
 </script>
 </body>
