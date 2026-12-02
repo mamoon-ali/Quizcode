@@ -62,6 +62,25 @@ li{margin:6px 0}
 .rk{font:700 1.3rem var(--mono);color:var(--blue);margin:0}
 .cf{position:fixed;top:-14px;width:9px;height:14px;z-index:20;pointer-events:none;animation:fall 2.4s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(var(--r))}}
+:root[data-theme="light"]{--bg:#fff;--surface:#f3f9fd;--ink:#0a1620;--muted:#4a6272;--blue:#0077b6;--yellow:#00bfff;--ok:#1b7a43;--bad:#b3261e;--line:#cfdde6;color-scheme:light}
+.tabs button{font:600 1rem var(--sans);color:var(--ink);background:none;padding:8px 16px;border-radius:99px;border:2px solid var(--blue);cursor:pointer}
+.tabs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tabs .sw{position:relative;width:62px;height:34px;padding:0;background:var(--surface);border:2px solid var(--blue);border-radius:99px;cursor:pointer;transition:background-color .3s}
+.sw .k{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.tabs .sw{width:78px;height:40px;border-width:3px;overflow:hidden;background:#06121a;box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 25%,transparent),0 0 14px color-mix(in srgb,var(--blue) 55%,transparent),inset 0 3px 6px rgba(0,0,0,.6)}
+:root[data-theme="light"] .tabs .sw{background:linear-gradient(180deg,#d9f2ff,#8fd6ff);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 20%,transparent),inset 0 3px 6px rgba(0,60,100,.25)}
+.sw .k{left:3px;top:3px;width:28px;height:28px;background:none;transform:translateX(38px);box-shadow:0 0 10px color-mix(in srgb,var(--blue) 60%,transparent)}
+.sw[aria-checked=true] .k{transform:none}
+.sw .dc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dc .stars{fill:#bfeaff;transition:opacity .4s}
+.dc .stars path{fill:none;stroke:#6fd0ff;stroke-width:1.4;stroke-linecap:round}
+.dc .clouds{fill:#fff;opacity:0;transition:opacity .4s}
+.sw[aria-checked=true] .stars{opacity:0}
+.sw[aria-checked=true] .clouds{opacity:1}
+body,.card,.term,.tipc,.filters select,.stats div{transition:background-color .35s,color .35s,border-color .35s}
+@keyframes pg{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+section[id^="pg-"]:not([hidden]){animation:pg .4s cubic-bezier(.2,.7,.2,1)}
+#app>*{animation:pg .3s ease both}
 .filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .filters label{font:.9rem var(--mono);color:var(--muted)}
 .filters select{font:600 .95rem var(--mono);margin-left:6px;padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
@@ -73,12 +92,12 @@ li{margin:6px 0}
 .tr2 b{text-align:right}
 .tk{height:10px;background:var(--line);border-radius:9px;overflow:hidden}
 .tk div{height:100%;background:var(--blue)}
-@media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
 </style>
 </head>
 <body>
 <main>
-<nav aria-label="Main"><a class="brand" href="#about">quizcode<span>.py</span></a><div class="tabs"><a href="#about" data-p="about">About</a><a href="#quiz" data-p="quiz">Quiz</a><a href="#progress" data-p="progress">Progress</a></div></nav>
+<nav aria-label="Main"><a class="brand" href="#about">quizcode<span>.py</span></a><div class="tabs"><a href="#about" data-p="about">About</a><a href="#quiz" data-p="quiz">Quiz</a><a href="#progress" data-p="progress">Progress</a><button id="tgl" class="sw" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode"><svg class="dc" viewBox="0 0 72 34" aria-hidden="true"><g class="stars"><circle cx="12" cy="10" r="1.5"/><circle cx="22" cy="20" r="1.2"/><circle cx="16" cy="26" r="1"/><circle cx="30" cy="9" r="1"/><circle cx="36" cy="25" r="1.2"/><path d="M8 17h14M14 13h10M20 23h10"/></g><g class="clouds"><ellipse cx="52" cy="23" rx="9" ry="4"/><ellipse cx="58" cy="18" rx="6" ry="4"/><ellipse cx="46" cy="19" rx="5" ry="3"/></g></svg><span class="k"></span></button></div></nav>
 
 <section id="pg-about">
 <h1>quizcode<span>.py</span></h1>
@@ -218,9 +237,9 @@ function end(){
  document.getElementById("re").onclick=newRound;
  document.getElementById("shr").onclick=async e=>{const tx=`I scored ${score}/${N} on quizcode.py and got the rank ${rk}! Can you beat me? ${location.origin}/#quiz`;try{if(navigator.share)await navigator.share({text:tx});else{await navigator.clipboard.writeText(tx);e.target.textContent="Copied!"}}catch(_){}};
 }
-function route(){const p=location.hash==="#quiz"?"quiz":location.hash==="#progress"?"progress":"about";document.getElementById("pg-progress").hidden=p!=="progress";if(p==="progress")render();document.getElementById("pg-about").hidden=p!=="about";document.getElementById("pg-quiz").hidden=p!=="quiz";document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));window.scrollTo(0,0)}
+function route(){const p=location.hash==="#quiz"?"quiz":location.hash==="#progress"?"progress":"about";document.getElementById("pg-progress").hidden=p!=="progress";if(p==="progress")render();if(p!=="quiz")showStart();document.getElementById("pg-about").hidden=p!=="about";document.getElementById("pg-quiz").hidden=p!=="quiz";document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));window.scrollTo(0,0)}
 addEventListener("hashchange",route);route();
-function boom(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#00bfff","#ffffff","#4be08a"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+function boom(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#00bfff","#7fd8ff","#4be08a"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
 const TIPS=["Use enumerate() to get the index and the value in a loop.","f-strings make formatting easy: f'Hi {name}'.","List comprehension: [x * 2 for x in nums] builds a list in one line.","zip() lets you loop over two lists together.","set() removes duplicates from a list.","Use with open(...) so the file closes automatically.","dict.get(key, default) avoids a KeyError."];
 document.getElementById("tip").textContent=TIPS[Math.floor(Date.now()/864e5)%TIPS.length];
 const SN=[['print("Hello, quizcode!")','Hello, quizcode!'],['print(2 ** 10)','1024'],['print("py" * 3)','pypypy'],['print(len([1, 2, 3]))','3']];
@@ -235,10 +254,17 @@ el.innerHTML=`<div class="stats"><div><b>${hist.length}</b>Quizzes played</div><
 <button class="btn" id="rst">Reset progress</button>`;
 document.getElementById("rst").onclick=()=>{if(confirm("Delete all saved progress?")){hist=[];topics={};best=0;sv();upd();render()}}}
 [["ftp",TP],["flv",LV]].forEach(([id,a])=>{const s=document.getElementById(id);a.forEach(x=>s.add(new Option(x,x)))});
-document.getElementById("ftp").onchange=e=>{tp=e.target.value;newRound()};
-document.getElementById("flv").onchange=e=>{lv=e.target.value;newRound()};
+document.getElementById("ftp").onchange=e=>{tp=e.target.value;showStart()};
+document.getElementById("flv").onchange=e=>{lv=e.target.value;showStart()};
 if(location.hash==="#progress")render();
-newRound();
+function showStart(){clearInterval(tick);upd();const n=BANK.filter(q=>(tp==="All"||q.t===tp)&&(lv==="All"||q.l===lv)).length;
+app.innerHTML=n?`<div class="res"><p>Pick a topic and level above, then press start.</p><p>${n} question${n>1?"s":""} available. The timer starts only when you press the button.</p><button class="btn" id="st">Start quiz</button></div>`:`<div class="res"><p>No questions for this mix yet. Try another topic or level.</p></div>`;
+const b=document.getElementById("st");if(b)b.onclick=newRound}
+function theme(t){document.documentElement.setAttribute("data-theme",t);const b=document.getElementById("tgl");b.setAttribute("aria-checked",t==="light");b.setAttribute("aria-label",t==="light"?"Switch to dark mode":"Switch to light mode");b.querySelector(".k").innerHTML=t==="light"?'<svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="13" fill="#ffd54a"/><circle cx="14" cy="14" r="7.5" fill="#fff3b0"/></svg>':'<svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="13" fill="#e6f7ff"/><circle cx="18.5" cy="12" r="5" fill="#06121a"/><circle cx="20" cy="10.3" r="1.5" fill="#fff"/></svg>';try{localStorage.setItem("qtheme",t)}catch(e){}}
+let th="dark";try{th=localStorage.getItem("qtheme")||"dark"}catch(e){}
+theme(th);
+document.getElementById("tgl").onclick=()=>theme(document.documentElement.getAttribute("data-theme")==="light"?"dark":"light");
+showStart();
 </script>
 </body>
 </html>
