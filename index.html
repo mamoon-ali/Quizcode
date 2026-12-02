@@ -139,47 +139,76 @@ nav .sw{order:2;margin-left:auto}
 .tabs a[aria-current=page]:hover{background:var(--yellow);border-color:var(--yellow)}
 /* ===== PAGE CHANGE: smooth crossfade between pages (browsers that support View Transitions) ===== */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+/* ===== WEBSITE LAYOUT: full-width sticky top bar, wide content, hero, cards grid, quiz sidebar ===== */
+body{background-image:radial-gradient(60rem 28rem at 85% -8%,color-mix(in srgb,var(--blue) 20%,transparent),transparent);background-repeat:no-repeat}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{margin:0;padding:12px 0}
+main{max-width:1120px;padding:40px 24px 56px}
+.hero{display:grid;gap:32px;align-items:center}
+.term{max-width:none;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:48px}
+.blk{border:2px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--surface)}
+.blk h2{margin-top:0}
+.qgrid{display:grid;gap:20px}
+.side .filters{flex-direction:column}
+.side .filters label{display:grid;gap:6px}
+.side .filters select{margin-left:0;width:100%}
+.fm{max-width:760px}
+footer{border-top:2px solid var(--line);padding-top:28px;margin-top:56px}
+/* Desktop (wide screens) */
+@media (min-width:900px){
+.hero{grid-template-columns:1.15fr .85fr;gap:56px;min-height:60vh}
+h1{font-size:clamp(3.4rem,6.5vw,5.6rem)}
+.lead{font-size:1.25rem}
+.qgrid{grid-template-columns:290px 1fr;align-items:start;gap:28px}
+.side{position:sticky;top:96px}
+.card{padding:32px}
+pre{font-size:1.15rem}
+.opts{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.opt{font-size:1.1rem;padding:14px 18px}
+}
 /* Turn animations off for people who prefer reduced motion */
 @media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
 </style>
 </head>
 <body>
+<header class="top"><!-- TOP MENU: each tab link changes the URL hash (#about, #quiz, #progress, #submit) and the JS function route() shows that page -->
+<div class="wrap"><nav aria-label="Main"><a class="brand" href="#about">quizcode<span>.py</span></a><button id="tgl" class="sw" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode"><svg class="dc" viewBox="0 0 72 34" aria-hidden="true"><g class="stars"><circle cx="12" cy="10" r="1.5"/><circle cx="22" cy="20" r="1.2"/><circle cx="16" cy="26" r="1"/><circle cx="30" cy="9" r="1"/><circle cx="36" cy="25" r="1.2"/><path d="M8 17h14M14 13h10M20 23h10"/></g><g class="clouds"><ellipse cx="52" cy="23" rx="9" ry="4"/><ellipse cx="58" cy="18" rx="6" ry="4"/><ellipse cx="46" cy="19" rx="5" ry="3"/></g></svg><span class="k"></span></button><div class="tabs"><a href="#about" data-p="about">About</a><a href="#quiz" data-p="quiz">Quiz</a><a href="#progress" data-p="progress">Progress</a><a href="#submit" data-p="submit">Submit</a></div></nav></div></header>
 <main>
-<!-- TOP MENU: each tab link changes the URL hash (#about, #quiz, #progress, #submit) and the JS function route() shows that page -->
-<nav aria-label="Main"><a class="brand" href="#about">quizcode<span>.py</span></a><button id="tgl" class="sw" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode"><svg class="dc" viewBox="0 0 72 34" aria-hidden="true"><g class="stars"><circle cx="12" cy="10" r="1.5"/><circle cx="22" cy="20" r="1.2"/><circle cx="16" cy="26" r="1"/><circle cx="30" cy="9" r="1"/><circle cx="36" cy="25" r="1.2"/><path d="M8 17h14M14 13h10M20 23h10"/></g><g class="clouds"><ellipse cx="52" cy="23" rx="9" ry="4"/><ellipse cx="58" cy="18" rx="6" ry="4"/><ellipse cx="46" cy="19" rx="5" ry="3"/></g></svg><span class="k"></span></button><div class="tabs"><a href="#about" data-p="about">About</a><a href="#quiz" data-p="quiz">Quiz</a><a href="#progress" data-p="progress">Progress</a><a href="#submit" data-p="submit">Submit</a></div></nav>
 
 <!-- ABOUT PAGE (default page) -->
 <section id="pg-about">
+<div class="hero"><div>
 <h1>quizcode<span>.py</span></h1>
-<p class="lead">Short Python quizzes you can solve in 20 seconds. Built for learners who want to get better by practicing every day.</p>
+<p class="lead">Short Python quizzes you can solve in 45 seconds. Built for learners who want to get better by practicing every day.</p>
 <a class="btn alt" href="#quiz">Play the quiz</a>
+</div><div>
 <div class="term" aria-hidden="true"><div class="tb">python 3</div><pre id="tp"></pre></div>
 <div class="tipc"><b>Python tip of the day</b><p id="tip"></p></div>
+</div></div>
 
-<h2>What is quizcode.py?</h2>
-<p>quizcode.py is a Python quiz page on Instagram and Telegram. We post short reels with a code snippet, a countdown timer and the answer, so you can test yourself in under 30 seconds.</p>
-
-<h2>What you get</h2>
+<div class="grid"><div class="blk"><h2>What is quizcode.py?</h2>
+<p>quizcode.py is a Python quiz page on Instagram and Telegram. We post short reels with a code snippet, a countdown timer and the answer, so you can test yourself in under 30 seconds.</p></div>
+<div class="blk"><h2>What you get</h2>
 <ul>
 <li>Short reels with one Python question each</li>
 <li>A timer, so you practice thinking fast</li>
 <li>A clear explanation for every answer</li>
 <li>A quiz on this website with random questions every round</li>
-</ul>
-
-<h2>How it works</h2>
+</ul></div>
+<div class="blk"><h2>How it works</h2>
 <ol>
 <li>Watch a quiz reel on Instagram.</li>
 <li>Solve it before the timer ends.</li>
 <li>Check the answer and read the explanation.</li>
 <li>Play more questions on the Quiz page of this website.</li>
-</ol>
-
-<h2>Who it’s for</h2>
-<p>Beginners and students learning Python, and anyone who wants quick daily practice for exams or interviews.</p>
-
-<h2>Join us</h2>
-<p>Follow the page on Instagram and join the Telegram channel using the buttons below. Share your score in the comments.</p>
+</ol></div>
+<div class="blk"><h2>Who it’s for</h2>
+<p>Beginners and students learning Python, and anyone who wants quick daily practice for exams or interviews.</p></div>
+<div class="blk"><h2>Join us</h2>
+<p>Follow the page on Instagram and join the Telegram channel using the buttons below. Share your score in the comments.</p></div>
+</div>
 </section>
 
 <!-- SUBMIT PAGE: form data goes to Formspree and arrives in your email -->
@@ -215,10 +244,10 @@ nav .sw{order:2;margin-left:auto}
 <!-- QUIZ PAGE: topic/level filters, score chips and the quiz card -->
 <section id="pg-quiz" hidden>
 <h2>Python quiz</h2>
-<p class="lead">5 random questions, 20 seconds each. Skip any question you don’t know.</p>
-<div class="filters"><label>Topic<select id="ftp"><option>All</option></select></label><label>Level<select id="flv"><option>All</option></select></label></div>
+<p class="lead">5 random questions, 45 seconds each. Skip any question you don’t know.</p>
+<div class="qgrid"><aside class="side"><div class="filters"><label>Topic<select id="ftp"><option>All</option></select></label><label>Level<select id="flv"><option>All</option></select></label></div>
 <div class="chips"><span id="best">Best: 0%</span><span id="strk">Streak: 0</span></div>
-<section class="card" aria-live="polite" id="app"></section>
+</aside><section class="card" aria-live="polite" id="app"></section></div>
 </section>
 
 <!-- FOOTER: social links. Update the href links here if they change -->
@@ -265,7 +294,25 @@ const BANK=[
 {c:'class A:\n    x = 1\na = A()\na.x = 5\nprint(A.x, a.x)',o:['1 5','5 5','1 1'],a:0,w:'Setting a.x creates an instance attribute.',d:'A.x is a class attribute shared by all objects. Assigning a.x only creates a new attribute on that one object and shadows the class one.',t:'OOP',l:'Advanced'},
 {c:'print([i for i in range(5) if i % 2])',o:['[0, 2, 4]','[1, 3]','[1, 3, 5]'],a:1,w:'The if keeps only the odd numbers.',d:'i % 2 is 1 (truthy) for odd numbers and 0 (falsy) for even ones. range(5) stops at 4.',t:'Lists',l:'Intermediate'},
 {c:'print(0.1 + 0.2 == 0.3)',o:['True','False','Error'],a:1,w:'Floats are stored in binary, so small errors appear.',d:'0.1 + 0.2 is 0.30000000000000004. Use math.isclose(a, b) to compare floats safely.',t:'Basics',l:'Advanced'},
-{c:'a = [[0]] * 2\na[0].append(1)\nprint(a)',o:['[[0, 1], [0]]','[[0, 1], [0, 1]]','[[0], [0]]'],a:1,w:'Both items point to the same inner list.',d:'[[0]] * 2 repeats the reference, not the list. Use [[0] for _ in range(2)] to get separate lists.',t:'Lists',l:'Advanced'}
+{c:'a = [[0]] * 2\na[0].append(1)\nprint(a)',o:['[[0, 1], [0]]','[[0, 1], [0, 1]]','[[0], [0]]'],a:1,w:'Both items point to the same inner list.',d:'[[0]] * 2 repeats the reference, not the list. Use [[0] for _ in range(2)] to get separate lists.',t:'Lists',l:'Advanced'},
+{c:'print("hello world".title())',o:['Hello world','Hello World','HELLO WORLD'],a:1,w:'title() capitalizes the first letter of every word.',d:'capitalize() would change only the first letter of the whole string, and upper() would change every letter.',t:'Strings',l:'Beginner'},
+{c:'print("a-b-c".replace("-", ""))',o:['a b c','abc','a-b-c'],a:1,w:'replace() swaps every "-" with an empty string.',d:'Strings cannot be changed in place. replace() returns a new string, so the original stays the same unless you save the result.',t:'Strings',l:'Intermediate'},
+{c:'print("python"[::-1])',o:['nohtyp','python','Error'],a:0,w:'A step of -1 reads the string backwards.',d:'The slice [start:stop:step] with step -1 walks from the end to the start. This is the shortest way to reverse a string.',t:'Strings',l:'Intermediate'},
+{c:'total = 0\nfor n in [1, 2, 3]:\n    total += n\nprint(total)',o:['5','6','123'],a:1,w:'The loop adds 1, 2 and 3 to total.',d:'total += n means total = total + n. After the loop, total is 0 + 1 + 2 + 3 = 6.',t:'Loops',l:'Beginner'},
+{c:'for i in range(5):\n    if i == 3:\n        break\n    print(i, end=" ")',o:['0 1 2','0 1 2 3','0 1 2 4'],a:0,w:'break stops the loop completely when i is 3.',d:'The print line runs for 0, 1 and 2. When i becomes 3, break ends the loop before printing.',t:'Loops',l:'Intermediate'},
+{c:'for i in range(4):\n    if i == 2:\n        continue\n    print(i, end=" ")',o:['0 1 3','0 1 2 3','0 1'],a:0,w:'continue skips only the current round.',d:'When i is 2, continue jumps to the next round without printing. The loop then carries on with 3.',t:'Loops',l:'Intermediate'},
+{c:'def greet(name):\n    return "Hi " + name\nprint(greet("Sam"))',o:['Hi Sam','greet','None'],a:0,w:'The function returns the joined text.',d:'return sends a value back to the caller. print() then shows that returned value.',t:'Functions',l:'Beginner'},
+{c:'def f():\n    print("hi")\nx = f()\nprint(x)',o:['hi, then None','hi','None'],a:0,w:'A function without return gives back None.',d:'f() prints hi while running. Since it has no return statement, x becomes None, and print(x) shows None.',t:'Functions',l:'Intermediate'},
+{c:'x = 10\ndef f():\n    x = 5\nf()\nprint(x)',o:['5','10','Error'],a:1,w:'The x inside f() is a separate local variable.',d:'Assigning inside a function creates a local variable. To change the global one you would need the global keyword.',t:'Functions',l:'Advanced'},
+{c:'class Cat:\n    sound = "meow"\nprint(Cat.sound)',o:['meow','sound','Error'],a:0,w:'sound is a class attribute.',d:'Class attributes belong to the class and can be read without creating an object.',t:'OOP',l:'Beginner'},
+{c:'class P:\n    def __str__(self):\n        return "P!"\nprint(P())',o:['P!','<P object>','Error'],a:0,w:'__str__ decides what print() shows for an object.',d:'Without __str__, Python prints something like <__main__.P object at 0x...>. Defining it gives a readable text.',t:'OOP',l:'Intermediate'},
+{c:'class A:\n    def __init__(self):\n        self.n = 1\na = A()\nb = a\nb.n = 9\nprint(a.n)',o:['1','9','Error'],a:1,w:'a and b point to the same object.',d:'b = a does not copy the object. Both names refer to one object, so changing b.n also changes a.n.',t:'OOP',l:'Intermediate'},
+{c:'class A:\n    def f(self):\n        return "A"\nclass B(A):\n    def f(self):\n        return super().f() + "B"\nprint(B().f())',o:['B','AB','BA'],a:1,w:'super().f() calls the parent method first.',d:'B.f() runs A.f(), which returns "A", then adds "B". So the result is AB.',t:'OOP',l:'Advanced'},
+{c:'print("a" in "banana", "z" in "banana")',o:['True False','False True','True True'],a:0,w:'The in operator checks if text exists inside a string.',d:'in works for strings, lists, tuples, sets and dictionary keys. It returns True or False.',t:'Basics',l:'Beginner'},
+{c:'a, b = 1, 2\na, b = b, a\nprint(a, b)',o:['1 2','2 1','2 2'],a:1,w:'Python can swap two values in one line.',d:'The right side (b, a) is built first as a tuple, then unpacked into a and b. No temporary variable is needed.',t:'Basics',l:'Intermediate'},
+{c:'nums = [3, 1, 2]\nnums.sort()\nprint(nums)',o:['[3, 1, 2]','[1, 2, 3]','None'],a:1,w:'sort() sorts the list in place.',d:'sort() changes the original list. If you want a new sorted list, use sorted(nums).',t:'Lists',l:'Beginner'},
+{c:'print([1, 2, 3] + [4])',o:['[1, 2, 3, 4]','[5, 6, 7]','Error'],a:0,w:'The + operator joins two lists.',d:'It does not add the numbers. It creates a new list with all items from both lists.',t:'Lists',l:'Beginner'},
+{c:'x = [1, 2, 3]\nprint(x.sort())',o:['[1, 2, 3]','None','Error'],a:1,w:'sort() returns None because it changes the list in place.',d:'A common mistake is writing x = x.sort(), which sets x to None. Use sorted(x) when you need the result.',t:'Lists',l:'Intermediate'}
 ];
 // Topic + level tags and detailed explanations for the first 20 questions (same order as above)
 const TG=[['Lists','Intermediate'],['Basics','Beginner'],['Strings','Beginner'],['Basics','Intermediate'],['Functions','Advanced'],['Basics','Beginner'],['Strings','Beginner'],['Basics','Beginner'],['Basics','Beginner'],['Lists','Intermediate'],['Strings','Beginner'],['Lists','Beginner'],['Lists','Beginner'],['Basics','Intermediate'],['Loops','Beginner'],['Strings','Beginner'],['Lists','Beginner'],['Strings','Intermediate'],['Basics','Intermediate'],['Lists','Intermediate']];
@@ -273,7 +320,7 @@ const DT=['Assignment copies the reference, not the list. Use y = x.copy() or x[
 // Copy those tags and explanations into the first 20 questions
 BANK.slice(0,20).forEach((q,n)=>{q.t=TG[n][0];q.l=TG[n][1];q.d=DT[n]});
 // ===== QUIZ STATE. T=seconds per question, i=current question number, score, t=seconds left, tick=timer, Q=questions of this round =====
-const T=20;let i=0,score=0,t=T,tick=null,done=false,Q=[];
+const T=45;let i=0,score=0,t=T,tick=null,done=false,Q=[];
 // Topic and level lists used by the dropdowns and the progress page
 const TP=["Basics","Strings","Lists","Loops","Functions","OOP"],LV=["Beginner","Intermediate","Advanced"];
 // Load saved progress from the browser. hist=past quizzes, topics=accuracy per topic, best=best %, tp/lv=selected filters
@@ -290,7 +337,7 @@ function newRound(){i=0;score=0;streak=0;upd();Q=sh(BANK.filter(q=>(tp==="All"||
 const app=document.getElementById("app");
 // Makes text safe to show as HTML (so code like <class> displays correctly)
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-// Draw the current question and options, then start the 20 second timer
+// Draw the current question and options, then start the 45 second timer
 function show(){
  done=false;t=T;const q=Q[i];
  app.innerHTML=`<div class="bar"><span>Question ${i+1} of ${Q.length}: ${q.t} (${q.l})</span><span class="timer" id="tm">${T}s</span></div>
@@ -312,11 +359,11 @@ function pick(k){
  const tt=topics[q.t]||(topics[q.t]={c:0,n:0});tt.n++;if(k===q.a)tt.c++;sv();
  upd();
  app.querySelectorAll(".opt").forEach((b,n)=>{b.disabled=true;if(n===q.a)b.classList.add("ok");else if(n===k)b.classList.add("bad")});
- document.getElementById("fl").style.transitionDuration="0s";
- const why=document.getElementById("why");why.innerHTML=`<b>${k===q.a?"Correct.":k<0?"Time's up.":"Not quite."}</b> Answer: <code>${esc(q.o[q.a])}</code><br>${esc(q.w)}${q.d?"<br><br>"+esc(q.d):""}`;
+ const fl=document.getElementById("fl");fl.style.width=getComputedStyle(fl).width;fl.style.transition="none";
+ const why=document.getElementById("why"),vd=k===q.a?"Correct.":k<0?"Time's up.":"Not quite.",full=`<b>${vd}</b> Answer: <code>${esc(q.o[q.a])}</code><br>${esc(q.w)}${q.d?"<br><br>"+esc(q.d):""}`;let open=false;why.innerHTML=`<b>${vd}</b>`;
  const last=i===Q.length-1;
- document.getElementById("nx").innerHTML=`<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn alt" id="ex">Hide explanation</button><button class="btn" id="go">${last?"See my score":"Next question"}</button></div>`;
- document.getElementById("ex").onclick=e=>{why.hidden=!why.hidden;e.target.textContent=why.hidden?"Show explanation":"Hide explanation"};
+ document.getElementById("nx").innerHTML=`<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn alt" id="ex">Show explanation</button><button class="btn" id="go">${last?"See my score":"Next question"}</button></div>`;
+ document.getElementById("ex").onclick=e=>{open=!open;why.innerHTML=open?full:`<b>${vd}</b>`;e.target.textContent=open?"Hide explanation":"Show explanation"};
  const g=document.getElementById("go");g.onclick=()=>{if(last)end();else{i++;show()}};g.focus();
 }
 // Result screen: calculates percentage and rank, saves the quiz to history, confetti for 100%, share button
