@@ -49,7 +49,20 @@ p,li{max-width:62ch}
 ul,ol{padding-left:1.2em}
 li{margin:6px 0}
 #pg-about p,#pg-about li{color:var(--muted)}
-@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+.term{margin:28px 0 0;border:2px solid var(--blue);border-radius:12px;background:var(--surface);overflow:hidden;max-width:520px;box-shadow:6px 6px 0 var(--blue)}
+.term .tb{padding:8px 14px;border-bottom:2px solid var(--line);font:.8rem var(--mono);color:var(--muted)}
+.term pre{margin:0;padding:16px;min-height:92px;font:400 1.05rem/1.6 var(--mono);color:var(--ink);background:none;border:0}
+#tp::after{content:"\258C";color:var(--blue);animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.tipc{margin-top:28px;padding:16px 18px;border-left:5px solid var(--yellow);background:var(--surface);border-radius:8px}
+.tipc b{font-family:var(--mono);color:var(--blue)}
+#pg-about .tipc p{color:var(--ink);margin:6px 0 0}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;font:.9rem var(--mono)}
+.chips span{border:2px solid var(--line);border-radius:99px;padding:4px 12px}
+.rk{font:700 1.3rem var(--mono);color:var(--blue);margin:0}
+.cf{position:fixed;top:-14px;width:9px;height:14px;z-index:20;pointer-events:none;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}}
 </style>
 </head>
 <body>
@@ -60,6 +73,8 @@ li{margin:6px 0}
 <h1>quizcode<span>.py</span></h1>
 <p class="lead">Short Python quizzes you can solve in 20 seconds. Built for learners who want to get better by practicing every day.</p>
 <a class="btn alt" href="#quiz">Play the quiz</a>
+<div class="term" aria-hidden="true"><div class="tb">python 3</div><pre id="tp"></pre></div>
+<div class="tipc"><b>Python tip of the day</b><p id="tip"></p></div>
 
 <h2>What is quizcode.py?</h2>
 <p>quizcode.py is a Python quiz page on Instagram and Telegram. We post short reels with a code snippet, a countdown timer and the answer, so you can test yourself in under 30 seconds.</p>
@@ -90,6 +105,7 @@ li{margin:6px 0}
 <section id="pg-quiz" hidden>
 <h2>Python quiz</h2>
 <p class="lead">5 random questions, 20 seconds each. Skip any question you don’t know.</p>
+<div class="chips"><span id="best">Best: 0/5</span><span id="strk">Streak: 0</span></div>
 <section class="card" aria-live="polite" id="app"></section>
 </section>
 
@@ -125,8 +141,10 @@ const BANK=[
 {c:"a = [1, 2]\nb = a.copy()\nb.append(3)\nprint(a)",o:["[1, 2]","[1, 2, 3]","Error"],a:0,w:"copy() makes a new list, so changing b does not change a."}
 ];
 const T=20;let i=0,score=0,t=T,tick=null,done=false,Q=[];
+let streak=0,best=0;try{best=+localStorage.getItem("qbest")||0}catch(e){}
+function upd(){document.getElementById("best").textContent="Best: "+best+"/5";document.getElementById("strk").textContent="Streak: "+streak+(streak>=3?" \uD83D\uDD25":"")}
 function sh(a){a=a.slice();for(let n=a.length-1;n>0;n--){const m=Math.floor(Math.random()*(n+1));[a[n],a[m]]=[a[m],a[n]]}return a}
-function newRound(){i=0;score=0;Q=sh(BANK).slice(0,5).map(q=>{const c=q.o[q.a],o=sh(q.o);return{...q,o,a:o.indexOf(c)}});show()}
+function newRound(){i=0;score=0;streak=0;upd();Q=sh(BANK).slice(0,5).map(q=>{const c=q.o[q.a],o=sh(q.o);return{...q,o,a:o.indexOf(c)}});show()}
 const app=document.getElementById("app");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 function show(){
@@ -145,7 +163,8 @@ function show(){
 function pick(k){
  if(done)return;done=true;clearInterval(tick);
  const q=Q[i];
- if(k===q.a)score++;
+ if(k===q.a){score++;streak++}else streak=0;
+ upd();
  app.querySelectorAll(".opt").forEach((b,n)=>{b.disabled=true;if(n===q.a)b.classList.add("ok");else if(n===k)b.classList.add("bad")});
  document.getElementById("fl").style.transitionDuration="0s";
  const why=document.getElementById("why");why.textContent=k===q.a?"Correct.":k<0?"Time's up.":"Not quite.";
@@ -155,12 +174,21 @@ function pick(k){
  const g=document.getElementById("go");g.onclick=()=>{if(last)end();else{i++;show()}};g.focus();
 }
 function end(){
- const msg=score>=4?"Solid. You know your Python.":score>=2?"Good start. Keep practicing.":"No worries. Try again.";
- app.innerHTML=`<div class="res"><p>Your score</p><b>${score}/${Q.length}</b><p>${msg}</p><button class="btn" id="re">Play again</button></div>`;
+ const R=["Python Newbie","Script Kiddie","Code Learner","Pythonista","Python Ninja","Python Legend"];const rk=R[score];
+ const msg=score===5?"Perfect score! Show it off on your story.":score>=3?"Solid. You know your Python.":"Good start. Keep practicing.";
+ if(score>best){best=score;try{localStorage.setItem("qbest",best)}catch(e){}}
+ upd();if(score===5)boom();
+ app.innerHTML=`<div class="res"><p>Your score</p><b>${score}/${Q.length}</b><p class="rk">${rk}</p><p>${msg}</p><button class="btn" id="re">Play again</button> <button class="btn alt" id="shr">Share score</button></div>`;
  document.getElementById("re").onclick=newRound;
+ document.getElementById("shr").onclick=async e=>{const tx=`I scored ${score}/5 on quizcode.py and got the rank ${rk}! Can you beat me? ${location.origin}/#quiz`;try{if(navigator.share)await navigator.share({text:tx});else{await navigator.clipboard.writeText(tx);e.target.textContent="Copied!"}}catch(_){}};
 }
 function route(){const p=location.hash==="#quiz"?"quiz":"about";document.getElementById("pg-about").hidden=p!=="about";document.getElementById("pg-quiz").hidden=p!=="quiz";document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));window.scrollTo(0,0)}
 addEventListener("hashchange",route);route();
+function boom(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#00bfff","#ffffff","#4be08a"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+const TIPS=["Use enumerate() to get the index and the value in a loop.","f-strings make formatting easy: f'Hi {name}'.","List comprehension: [x * 2 for x in nums] builds a list in one line.","zip() lets you loop over two lists together.","set() removes duplicates from a list.","Use with open(...) so the file closes automatically.","dict.get(key, default) avoids a KeyError."];
+document.getElementById("tip").textContent=TIPS[Math.floor(Date.now()/864e5)%TIPS.length];
+const SN=[['print("Hello, quizcode!")','Hello, quizcode!'],['print(2 ** 10)','1024'],['print("py" * 3)','pypypy'],['print(len([1, 2, 3]))','3']];
+(function(){const el=document.getElementById("tp"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;let s=0;function run(){const [c,o]=SN[s++%SN.length];if(rm){el.textContent=">>> "+c+"\n"+o;return}let n=0;el.textContent=">>> ";const iv=setInterval(()=>{n++;el.textContent=">>> "+c.slice(0,n);if(n>=c.length){clearInterval(iv);setTimeout(()=>{el.textContent=">>> "+c+"\n"+o;setTimeout(run,2200)},500)}},60)}run()})();
 newRound();
 </script>
 </body>
