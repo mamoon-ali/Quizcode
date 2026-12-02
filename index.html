@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='22' font-weight='700' text-anchor='middle' fill='%2300bfff'%3Eq.py%3C/text%3E%3C/svg%3E">
 <title>quizcode.py – daily Python quiz</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -79,13 +80,13 @@ li{margin:6px 0}
 /* ===== LIGHT THEME: only the colors change when data-theme="light" ===== */
 :root[data-theme="light"]{--bg:#fff;--surface:#f3f9fd;--ink:#0a1620;--muted:#4a6272;--blue:#0077b6;--yellow:#00bfff;--ok:#1b7a43;--bad:#b3261e;--line:#cfdde6;color-scheme:light}
 /* ===== THEME TOGGLE SWITCH (sun / moon slider) ===== */
-.tabs button{font:600 1rem var(--sans);color:var(--ink);background:none;padding:8px 16px;border-radius:99px;border:2px solid var(--blue);cursor:pointer}
-.tabs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.tabs .sw{position:relative;width:62px;height:34px;padding:0;background:var(--surface);border:2px solid var(--blue);border-radius:99px;cursor:pointer;transition:background-color .3s}
+nav button{font:600 1rem var(--sans);color:var(--ink);background:none;padding:8px 16px;border-radius:99px;border:2px solid var(--blue);cursor:pointer}
+nav button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+nav .sw{position:relative;width:62px;height:34px;padding:0;background:var(--surface);border:2px solid var(--blue);border-radius:99px;cursor:pointer;transition:background-color .3s}
 .sw .k{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;transition:transform .4s cubic-bezier(.4,0,.2,1)}
-.tabs .sw{width:78px;height:40px;border-width:3px;overflow:hidden;background:#06121a;box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 25%,transparent),0 0 14px color-mix(in srgb,var(--blue) 55%,transparent),inset 0 3px 6px rgba(0,0,0,.6)}
-:root[data-theme="light"] .tabs .sw{background:linear-gradient(180deg,#d9f2ff,#8fd6ff);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 20%,transparent),inset 0 3px 6px rgba(0,60,100,.25)}
-.sw .k{left:3px;top:3px;width:28px;height:28px;background:none;transform:translateX(38px);box-shadow:0 0 10px color-mix(in srgb,var(--blue) 60%,transparent)}
+nav .sw{width:58px;height:32px;border-width:3px;overflow:hidden;background:#06121a;box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 25%,transparent),0 0 14px color-mix(in srgb,var(--blue) 55%,transparent),inset 0 3px 6px rgba(0,0,0,.6)}
+:root[data-theme="light"] nav .sw{background:linear-gradient(180deg,#d9f2ff,#8fd6ff);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 20%,transparent),inset 0 3px 6px rgba(0,60,100,.25)}
+.sw .k{left:3px;top:2px;width:22px;height:22px;background:none;transform:translateX(24px);box-shadow:0 0 10px color-mix(in srgb,var(--blue) 60%,transparent)}
 .sw[aria-checked=true] .k{transform:none}
 .sw .dc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .dc .stars{fill:#bfeaff;transition:opacity .4s}
@@ -96,7 +97,7 @@ li{margin:6px 0}
 /* ===== ANIMATIONS: smooth color change, page fade-in, question fade-in ===== */
 body,.card,.term,.tipc,.filters select,.stats div{transition:background-color .35s,color .35s,border-color .35s}
 @keyframes pg{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-section[id^="pg-"]:not([hidden]){animation:pg .4s cubic-bezier(.2,.7,.2,1)}
+section[id^="pg-"]:not([hidden]){animation:pg .5s cubic-bezier(.22,1,.36,1)}
 #app>*{animation:pg .3s ease both}
 /* ===== SUBMIT FORM ===== */
 .fm{display:grid;gap:14px;max-width:560px}
@@ -124,6 +125,20 @@ section[id^="pg-"]:not([hidden]){animation:pg .4s cubic-bezier(.2,.7,.2,1)}
 .tr2 b{text-align:right}
 .tk{height:10px;background:var(--line);border-radius:9px;overflow:hidden}
 .tk div{height:100%;background:var(--blue)}
+/* ===== MENU LAYOUT: on phones the logo and toggle are on the first row, tabs below. On big screens: logo | tabs | toggle ===== */
+nav{gap:12px 10px}
+.brand{order:1}
+nav .sw{order:2;margin-left:auto}
+.tabs{order:3;flex-basis:100%;flex-wrap:wrap}
+@media (min-width:720px){.tabs{order:2;flex-basis:auto;margin-left:auto}nav .sw{order:3;margin-left:0}}
+.sw .k svg{width:100%;height:100%}
+/* ===== TAB HOVER / CLICK EFFECT: soft blue highlight on hover, solid blue for the open page ===== */
+.tabs a{transition:background-color .25s,border-color .25s,transform .2s}
+.tabs a:hover{background:color-mix(in srgb,var(--blue) 16%,transparent);border-color:var(--blue)}
+.tabs a:active{transform:scale(.95)}
+.tabs a[aria-current=page]:hover{background:var(--yellow);border-color:var(--yellow)}
+/* ===== PAGE CHANGE: smooth crossfade between pages (browsers that support View Transitions) ===== */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
 /* Turn animations off for people who prefer reduced motion */
 @media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
 </style>
@@ -131,7 +146,7 @@ section[id^="pg-"]:not([hidden]){animation:pg .4s cubic-bezier(.2,.7,.2,1)}
 <body>
 <main>
 <!-- TOP MENU: each tab link changes the URL hash (#about, #quiz, #progress, #submit) and the JS function route() shows that page -->
-<nav aria-label="Main"><a class="brand" href="#about">quizcode<span>.py</span></a><div class="tabs"><a href="#about" data-p="about">About</a><a href="#quiz" data-p="quiz">Quiz</a><a href="#progress" data-p="progress">Progress</a><a href="#submit" data-p="submit">Submit</a><button id="tgl" class="sw" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode"><svg class="dc" viewBox="0 0 72 34" aria-hidden="true"><g class="stars"><circle cx="12" cy="10" r="1.5"/><circle cx="22" cy="20" r="1.2"/><circle cx="16" cy="26" r="1"/><circle cx="30" cy="9" r="1"/><circle cx="36" cy="25" r="1.2"/><path d="M8 17h14M14 13h10M20 23h10"/></g><g class="clouds"><ellipse cx="52" cy="23" rx="9" ry="4"/><ellipse cx="58" cy="18" rx="6" ry="4"/><ellipse cx="46" cy="19" rx="5" ry="3"/></g></svg><span class="k"></span></button></div></nav>
+<nav aria-label="Main"><a class="brand" href="#about">quizcode<span>.py</span></a><button id="tgl" class="sw" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode"><svg class="dc" viewBox="0 0 72 34" aria-hidden="true"><g class="stars"><circle cx="12" cy="10" r="1.5"/><circle cx="22" cy="20" r="1.2"/><circle cx="16" cy="26" r="1"/><circle cx="30" cy="9" r="1"/><circle cx="36" cy="25" r="1.2"/><path d="M8 17h14M14 13h10M20 23h10"/></g><g class="clouds"><ellipse cx="52" cy="23" rx="9" ry="4"/><ellipse cx="58" cy="18" rx="6" ry="4"/><ellipse cx="46" cy="19" rx="5" ry="3"/></g></svg><span class="k"></span></button><div class="tabs"><a href="#about" data-p="about">About</a><a href="#quiz" data-p="quiz">Quiz</a><a href="#progress" data-p="progress">Progress</a><a href="#submit" data-p="submit">Submit</a></div></nav>
 
 <!-- ABOUT PAGE (default page) -->
 <section id="pg-about">
@@ -315,7 +330,8 @@ function end(){
  document.getElementById("shr").onclick=async e=>{const tx=`I scored ${score}/${N} on quizcode.py and got the rank ${rk}! Can you beat me? ${location.origin}/#quiz`;try{if(navigator.share)await navigator.share({text:tx});else{await navigator.clipboard.writeText(tx);e.target.textContent="Copied!"}}catch(_){}};
 }
 // Page switcher: reads the URL hash and shows only that page. The quiz resets to the start screen when you leave it
-function route(){const p=location.hash==="#quiz"?"quiz":location.hash==="#progress"?"progress":location.hash==="#submit"?"submit":"about";document.getElementById("pg-submit").hidden=p!=="submit";document.getElementById("pg-progress").hidden=p!=="progress";if(p==="progress")render();if(p!=="quiz")showStart();document.getElementById("pg-about").hidden=p!=="about";document.getElementById("pg-quiz").hidden=p!=="quiz";document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));window.scrollTo(0,0)}
+function route(){if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.startViewTransition(routeNow);else routeNow()}
+function routeNow(){const p=location.hash==="#quiz"?"quiz":location.hash==="#progress"?"progress":location.hash==="#submit"?"submit":"about";document.getElementById("pg-submit").hidden=p!=="submit";document.getElementById("pg-progress").hidden=p!=="progress";if(p==="progress")render();if(p!=="quiz")showStart();document.getElementById("pg-about").hidden=p!=="about";document.getElementById("pg-quiz").hidden=p!=="quiz";document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));window.scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 // Confetti animation for a perfect score
 function boom(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#00bfff","#7fd8ff","#4be08a"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
@@ -355,6 +371,8 @@ const ck=document.querySelector("[name=credit]"),nm=document.getElementById("nm"
 ck.onchange=()=>{nm.required=ck.checked;document.getElementById("nl").textContent=ck.checked?"Your name or Instagram handle (required)":"Your name or Instagram handle (optional)"};
 // Send the form to Formspree without leaving the page and show a thank-you message
 document.getElementById("qf").onsubmit=async e=>{e.preventDefault();const f=e.target,m=document.getElementById("fmsg"),b=document.getElementById("sbtn");b.disabled=true;m.textContent="Sending...";try{const r=await fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});if(r.ok){f.reset();ck.onchange();m.textContent="Thank you! Your quiz was sent. We will review it and may feature it in a reel."}else m.textContent="Something went wrong. Please try again."}catch(_){m.textContent="Could not send. Check your internet and try again."}b.disabled=false};
+// Clicking the logo goes to the About (home) page. If already there, scroll to the top
+document.querySelector(".brand").onclick=()=>{if(!location.hash||location.hash==="#about")scrollTo({top:0,behavior:"smooth"})};
 // Show the quiz start screen when the page loads
 showStart();
 </script>
