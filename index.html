@@ -235,13 +235,35 @@ main{padding-bottom:96px}
 /* Level progress bar on the profile page */
 .lvbar{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px;width:min(320px,100%)}
 .lvbar div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--yellow));border-radius:9px;transition:width .8s cubic-bezier(.22,1,.36,1)}
+/* ===== SETTINGS PAGE and extra menu button ===== */
+.srow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600;cursor:pointer}
+.srow select{font:600 .95rem var(--mono);padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.srow input[type=checkbox]{width:22px;height:22px;accent-color:var(--blue);cursor:pointer}
+.gchip{width:38px;height:38px;color:var(--ink);padding:0}
+.pchip+.pchip{margin-left:0}
+.fab[hidden]{display:none}
+/* "Animations off" setting: removes motion everywhere except the timer line */
+.noanim *:not(.fill),.noanim *::before,.noanim *::after{animation:none!important;transition:none!important}
+.noanim .rv{opacity:1;transform:none}
+/* ===== FEED ===== */
+.fbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.fbar label{font:.9rem var(--mono);color:var(--muted)}
+.fbar select{font:600 .95rem var(--mono);margin-left:6px;padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.fbar .btn{margin-top:0}
+.flist{display:grid;gap:12px;max-width:760px}
+.post{display:flex;gap:14px;border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surface)}
+.post p{margin:4px 0 8px;color:var(--muted)}
+.post small{color:var(--muted)}
+.note{border:2px dashed var(--c3);border-radius:12px;padding:12px 14px;color:var(--muted)}
+.fp{margin:14px 0;padding:14px;border:2px solid var(--blue);border-radius:12px}
+.fp p{margin:0 0 8px}
 /* Turn animations off for people who prefer reduced motion */
 @media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
 </style>
 </head>
 <body>
 <header class="top"><!-- TOP MENU: each tab link changes the URL hash (#about, #quiz, #progress, #submit) and the JS function route() shows that page -->
-<div class="wrap"><nav aria-label="Main"><a class="brand" href="#home">quizcode<span>.py</span></a><a class="pchip" id="pchip" href="#profile" aria-label="Guest profile"><span class="av sm"></span></a><button id="tgl" class="sw" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode"><svg class="dc" viewBox="0 0 72 34" aria-hidden="true"><g class="stars"><circle cx="12" cy="10" r="1.5"/><circle cx="22" cy="20" r="1.2"/><circle cx="16" cy="26" r="1"/><circle cx="30" cy="9" r="1"/><circle cx="36" cy="25" r="1.2"/><path d="M8 17h14M14 13h10M20 23h10"/></g><g class="clouds"><ellipse cx="52" cy="23" rx="9" ry="4"/><ellipse cx="58" cy="18" rx="6" ry="4"/><ellipse cx="46" cy="19" rx="5" ry="3"/></g></svg><span class="k"></span></button><div class="tabs"><a href="#home" data-p="home">Home</a><a href="#quiz" data-p="quiz">Python</a><a href="#maths" data-p="maths">Maths</a><a href="#progress" data-p="progress">Progress</a><a href="#submit" data-p="submit">Submit</a><a href="#feedback" data-p="feedback">Feedback</a><a href="#about" data-p="about">About</a></div></nav></div></header>
+<div class="wrap"><nav aria-label="Main"><a class="brand" href="#home">quizcode<span>.py</span></a><a class="pchip gchip" id="gchip" href="#settings" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></a><a class="pchip" id="pchip" href="#profile" aria-label="Guest profile"><span class="av sm"></span></a><button id="tgl" class="sw" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode"><svg class="dc" viewBox="0 0 72 34" aria-hidden="true"><g class="stars"><circle cx="12" cy="10" r="1.5"/><circle cx="22" cy="20" r="1.2"/><circle cx="16" cy="26" r="1"/><circle cx="30" cy="9" r="1"/><circle cx="36" cy="25" r="1.2"/><path d="M8 17h14M14 13h10M20 23h10"/></g><g class="clouds"><ellipse cx="52" cy="23" rx="9" ry="4"/><ellipse cx="58" cy="18" rx="6" ry="4"/><ellipse cx="46" cy="19" rx="5" ry="3"/></g></svg><span class="k"></span></button><div class="tabs"><a href="#home" data-p="home">Home</a><a href="#quiz" data-p="quiz">Python</a><a href="#maths" data-p="maths">Maths</a><a href="#progress" data-p="progress">Progress</a><a href="#feed" data-p="feed">Feed</a><a href="#submit" data-p="submit">Submit</a><a href="#feedback" data-p="feedback">Feedback</a><a href="#about" data-p="about">About</a></div></nav></div></header>
 <main>
 
 <!-- HOME PAGE (default): hero, numbers, features, topic shortcuts and call-to-action -->
@@ -320,14 +342,15 @@ main{padding-bottom:96px}
 <p class="lead">Last updated: 2 December 2026</p>
 <div class="grid">
 <div class="blk rv"><h2>Privacy Policy</h2><ul>
-<li>We do not ask you to create an account or a password. Your guest profile (a random ID and the name you choose) is stored only in your browser.</li>
+<li>We do not ask you to create an account or a password. Your guest profile (a random ID and the name you choose) and your settings are stored only in your browser.</li>
 <li>Your scores, progress and theme choice are saved only in your own browser. We cannot see them. Clearing your browser data or using Reset progress removes them.</li>
 <li>If you use the Submit or Feedback form, the details you type (name, handle, email, message) are sent to us through Formspree. We use them only to review your quiz or feedback.</li>
-<li>Vercel (hosting), Formspree (forms) and Google Fonts (fonts) may process basic technical data, such as your IP address, under their own policies.</li>
+<li>Vercel (hosting), Formspree (forms), Supabase (Feed database) and Google Fonts (fonts) may process basic technical data, such as your IP address, under their own policies.</li>
+<li>If you choose to post a score to the Feed, your display name, guest ID and score become public. You can ask us to remove a post.</li>
 <li>We do not sell your data and we do not show ads.</li></ul></div>
 <div class="blk rv"><h2>Terms of Use</h2><ul>
 <li>quizcode.py is made for learning and practice. We try to keep every question and explanation correct, but we cannot promise there are no mistakes. Please tell us if you find one.</li>
-<li>Do not misuse the forms with spam, abusive or illegal content.</li>
+<li>Do not misuse the forms or the Feed with spam, abusive or illegal content, and do not use offensive display names. We may remove posts.</li>
 <li>We may change or remove content on the website at any time.</li></ul></div>
 <div class="blk rv"><h2>Submission and Credit Policy</h2><ul>
 <li>Every submitted quiz is reviewed before use. We may edit it for clarity or reject it.</li>
@@ -344,6 +367,38 @@ main{padding-bottom:96px}
 <p class="lead">Practice arithmetic, percentages, algebra, geometry and number patterns. Pick a topic and level, then press start.</p>
 <div class="qgrid"><aside class="side"><div class="filters"><label>Topic<select id="mtp"><option>All</option></select></label><label>Level<select id="mlv"><option>All</option></select></label></div>
 <div class="chips"><span id="mbest">Best: 0%</span><span id="mstrk">Streak: 0</span></div></aside><section class="card" aria-live="polite" id="mapp"></section></div>
+</section>
+
+<!-- SETTINGS PAGE: every control saves instantly (see the SETTINGS block in the JavaScript) -->
+<section id="pg-settings" hidden>
+<h1 class="ph">Settings</h1>
+<p class="lead">Changes save instantly and stay in this browser.</p>
+<div class="grid">
+<div class="blk rv"><h2>Quiz</h2>
+<label class="srow">Time per question<select id="sti"><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option><option value="0">No timer</option></select></label>
+<label class="srow">Questions per round<select id="snq"><option value="5">5</option><option value="10">10</option><option value="15">15</option></select></label>
+<label class="srow">Show explanation automatically<input type="checkbox" id="sau"></label>
+<label class="srow">Sound effects<input type="checkbox" id="sso"></label>
+<label class="srow">Ask to post my score to the Feed<input type="checkbox" id="saf"></label></div>
+<div class="blk rv"><h2>Look and feel</h2>
+<label class="srow">Theme<select id="sth"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+<label class="srow">Text size<select id="ssz"><option value="small">Small</option><option value="normal">Normal</option><option value="large">Large</option></select></label>
+<label class="srow">Animations<input type="checkbox" id="san"></label>
+<label class="srow">Show calculator button<input type="checkbox" id="scl"></label></div>
+<div class="blk rv"><h2>Data</h2>
+<p>Your settings, progress and guest profile are saved only in this browser.</p>
+<div class="btns"><button class="btn" id="srs" type="button">Reset settings</button><button class="btn" id="sda" type="button">Delete all my data</button></div>
+<p id="smsg" role="status"></p></div>
+</div>
+</section>
+
+<!-- FEED PAGE: scores that players chose to post. Data comes from the FEED_URL database (see the FEED block in the JavaScript) -->
+<section id="pg-feed" hidden>
+<h1 class="ph">Feed</h1>
+<p class="lead">Scores that players chose to share. Finish a quiz and tap Yes, post to add yours.</p>
+<p class="note" id="fnote" hidden>Demo mode: the shared database is not connected yet, so posts are saved only on this device.</p>
+<div class="fbar"><label>Show <select id="ffil"><option value="all">All</option><option value="py">Python</option><option value="math">Maths</option></select></label><button class="btn" id="fref" type="button">Refresh</button></div>
+<div class="flist" id="flist"></div>
 </section>
 
 <!-- PROFILE PAGE: guest profile stored in this browser (no login). Logic: newGuest(), renderProfile(), backup code -->
@@ -388,7 +443,7 @@ main{padding-bottom:96px}
 <!-- QUIZ PAGE: topic/level filters, score chips and the quiz card -->
 <section id="pg-quiz" hidden>
 <h2>Python quiz</h2>
-<p class="lead">5 random questions, 45 seconds each. Skip any question you don’t know.</p>
+<p class="lead">Random questions on a timer. Skip any question you don’t know.</p>
 <div class="qgrid"><aside class="side"><div class="filters"><label>Topic<select id="ftp"><option>All</option></select></label><label>Level<select id="flv"><option>All</option></select></label></div>
 <div class="chips"><span id="best">Best: 0%</span><span id="strk">Streak: 0</span></div>
 </aside><section class="card" aria-live="polite" id="app"></section></div>
@@ -401,7 +456,7 @@ main{padding-bottom:96px}
 <a class="btn alt" id="ig" href="https://www.instagram.com/quizcode.py" target="_blank" rel="noopener">Follow on Instagram</a>
 <a class="btn" id="tg" href="https://t.me/quizcodepy" target="_blank" rel="noopener">Join on Telegram</a>
 </div>
-<div class="fl"><a href="#policies">Policies</a><a href="#feedback">Feedback</a></div>
+<div class="fl"><a href="#policies">Policies</a><a href="#settings">Settings</a><a href="#feedback">Feedback</a></div>
 </footer>
 </main>
 <!-- CALCULATOR: floating button (bottom right) + panel. Logic is in the JS functions calcKey(), cmp(), cdisp() -->
@@ -496,7 +551,16 @@ const MBANK=[
 {c:'The sum of all numbers from 1 to 100',o:['5050','5000','10100'],a:0,w:'Pair them up: 1 + 100, 2 + 99 and so on. That makes 50 pairs of 101, so 50 × 101 = 5050.',t:'Patterns',l:'Advanced'}
 ];
 // ===== QUIZ STATE. T=seconds per question, i=current question number, score, t=seconds left, tick=timer, Q=questions of this round =====
-const T=45;let i=0,score=0,t=T,tick=null,done=false,Q=[],sub="py"; // sub = which quiz is open: "py" (Python) or "math" (Maths)
+// ===== FEED SETTINGS: to share posts between ALL visitors, paste your Supabase Project URL and anon key here (see supabase-feed-setup.sql). Empty = demo mode (posts stay on this device) =====
+const FEED_URL="https://pvxnaxydoncdpghwsuhl.supabase.co",FEED_KEY="sb_publishable_nlPCfW3wwpCvo30D4WCzVg_8lOtvvGI";
+// New "sb_" keys go only in the apikey header. Old JWT-style keys also need the Authorization header
+const FH={apikey:FEED_KEY,"Content-Type":"application/json"};if(!FEED_KEY.startsWith("sb_"))FH.Authorization="Bearer "+FEED_KEY;
+// ===== SETTINGS (saved in localStorage "qset"). ST = current settings, DEF = defaults =====
+const DEF={timer:45,nq:5,sound:false,anim:true,size:"normal",auto:false,calc:true,askfeed:true};
+let ST={...DEF};try{ST={...DEF,...JSON.parse(localStorage.getItem("qset")||"{}")}}catch(e){}
+if(![0,30,45,60,90].includes(ST.timer))ST.timer=45;if(![5,10,15].includes(ST.nq))ST.nq=5;
+// T = seconds per question (0 = no timer)
+let T=ST.timer,i=0,score=0,t=T,tick=null,done=false,Q=[],sub="py"; // sub = which quiz is open: "py" (Python) or "math" (Maths)
 // Topic and level lists used by the dropdowns and the progress page
 const TP=["Basics","Strings","Lists","Loops","Functions","OOP"],LV=["Beginner","Intermediate","Advanced"],MTP=["Arithmetic","Percentages","Algebra","Geometry","Patterns"];
 // Load saved progress from the browser. hist=past quizzes, topics=accuracy per topic, best=best %, tp/lv=selected filters
@@ -513,7 +577,7 @@ function sh(a){a=a.slice();for(let n=a.length-1;n>0;n--){const m=Math.floor(Math
 // Start a new round: filter by topic/level, pick 5 random questions, shuffle their options, then show the first one
 // cb() = question bank of the open quiz
 function cb(){return sub==="math"?MBANK:BANK}
-function newRound(){i=0;score=0;streak=0;upd();Q=sh(cb().filter(q=>(tp==="All"||q.t===tp)&&(lv==="All"||q.l===lv))).slice(0,5).map(q=>{const c=q.o[q.a],o=sh(q.o);return{...q,o,a:o.indexOf(c)}});if(!Q.length){clearInterval(tick);app.innerHTML="<p>No questions for this mix yet. Try another topic or level.</p>";return}show()}
+function newRound(){i=0;score=0;streak=0;upd();Q=sh(cb().filter(q=>(tp==="All"||q.t===tp)&&(lv==="All"||q.l===lv))).slice(0,ST.nq).map(q=>{const c=q.o[q.a],o=sh(q.o);return{...q,o,a:o.indexOf(c)}});if(!Q.length){clearInterval(tick);app.innerHTML="<p>No questions for this mix yet. Try another topic or level.</p>";return}show()}
 // The quiz card element where questions are drawn
 let app=document.getElementById("app");
 // Makes text safe to show as HTML (so code like <class> displays correctly)
@@ -521,7 +585,7 @@ const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 // Draw the current question and options, then start the 45 second timer
 function show(){
  done=false;t=T;const q=Q[i];
- app.innerHTML=`<div class="bar"><span>Question ${i+1} of ${Q.length}: ${q.t} (${q.l})</span><span class="timer" id="tm">${T}s</span></div>
+ app.innerHTML=`<div class="bar"><span>Question ${i+1} of ${Q.length}: ${q.t} (${q.l})</span><span class="timer" id="tm">${T?T+"s":"No timer"}</span></div>
  <div class="track"><div class="fill" id="fl"></div></div>
  <pre>${esc(q.c)}</pre><p class="q">${sub==="math"?"What is the answer?":"What does this print?"}</p>
  <div class="opts">${q.o.map((x,k)=>`<button class="opt" data-k="${k}">${esc(x)}</button>`).join("")}</div>
@@ -529,21 +593,21 @@ function show(){
  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
  document.getElementById("sk").onclick=()=>{clearInterval(tick);if(i===Q.length-1)end();else{i++;show()}};
  clearInterval(tick);
- requestAnimationFrame(()=>{document.getElementById("fl").style.width="0%";document.getElementById("fl").style.transitionDuration=T+"s"});
- tick=setInterval(()=>{t--;const e=document.getElementById("tm");if(e)e.textContent=Math.max(t,0)+"s";if(t<=0)pick(-1)},1000);
+ if(T)requestAnimationFrame(()=>{document.getElementById("fl").style.width="0%";document.getElementById("fl").style.transitionDuration=T+"s"});
+ if(T)tick=setInterval(()=>{t--;const e=document.getElementById("tm");if(e)e.textContent=Math.max(t,0)+"s";if(t<=0)pick(-1)},1000);
 }
 // Runs when an option is clicked (k = option number, -1 means time ran out). Checks the answer, updates score, streak and topic stats, shows the explanation
 function pick(k){
  if(done)return;done=true;clearInterval(tick);
  const q=Q[i];
- if(k===q.a){score++;streak++}else streak=0;
+ if(k===q.a){score++;streak++}else streak=0;beep(k===q.a);
  const tt=topics[q.t]||(topics[q.t]={c:0,n:0});tt.n++;if(k===q.a)tt.c++;sv();
  upd();
  app.querySelectorAll(".opt").forEach((b,n)=>{b.disabled=true;if(n===q.a)b.classList.add("ok");else if(n===k)b.classList.add("bad")});
  const fl=document.getElementById("fl");fl.style.width=getComputedStyle(fl).width;fl.style.transition="none";
- const why=document.getElementById("why"),vd=k===q.a?"Correct.":k<0?"Time's up.":"Not quite.",full=`<b>${vd}</b> Answer: <code>${esc(q.o[q.a])}</code><br>${esc(q.w)}${q.d?"<br><br>"+esc(q.d):""}`;let open=false;why.innerHTML=`<b>${vd}</b>`;
+ const why=document.getElementById("why"),vd=k===q.a?"Correct.":k<0?"Time's up.":"Not quite.",full=`<b>${vd}</b> Answer: <code>${esc(q.o[q.a])}</code><br>${esc(q.w)}${q.d?"<br><br>"+esc(q.d):""}`;let open=ST.auto;why.innerHTML=open?full:`<b>${vd}</b>`;
  const last=i===Q.length-1;
- document.getElementById("nx").innerHTML=`<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn alt" id="ex">Show explanation</button><button class="btn" id="go">${last?"See my score":"Next question"}</button></div>`;
+ document.getElementById("nx").innerHTML=`<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn alt" id="ex">${ST.auto?"Hide":"Show"} explanation</button><button class="btn" id="go">${last?"See my score":"Next question"}</button></div>`;
  document.getElementById("ex").onclick=e=>{open=!open;why.innerHTML=open?full:`<b>${vd}</b>`;e.target.textContent=open?"Hide explanation":"Show explanation"};
  const g=document.getElementById("go");g.onclick=()=>{if(last)end();else{i++;show()}};g.focus();
 }
@@ -553,16 +617,18 @@ function end(){
  const msg=pc===100?"Perfect score! Show it off on your story.":pc>=60? `Solid. You know your ${sub==="math"?"maths":"Python"}.`:"Good start. Keep practicing.";
  if(pc>best)best=pc;hist.push({s:score,n:N,t:tp,l:lv,u:sub,d:Date.now()});hist=hist.slice(-30);prof.n=(prof.n||0)+1;sv();
  upd();if(pc===100)boom();
- app.innerHTML=`<div class="res"><p>Your score</p><b>${score}/${Q.length}</b><p class="rk">${rk}</p><p>${msg}</p><button class="btn" id="re">Play again</button> <button class="btn alt" id="shr">Share score</button></div>`;
+ app.innerHTML=`<div class="res"><p>Your score</p><b>${score}/${Q.length}</b><p class="rk">${rk}</p><p>${msg}</p>${ST.askfeed?`<div class="fp" id="fp"><p>Post your score to the Feed as <b>${esc(prof.name)}</b>?</p><button class="btn alt" id="fy" type="button">Yes, post</button> <button class="btn" id="fn" type="button">No thanks</button></div>`:""}<button class="btn" id="re">Play again</button> <button class="btn alt" id="shr">Share score</button></div>`;
  document.getElementById("re").onclick=newRound;
+ // Feed prompt: Yes posts the score, No just closes the box
+ const fy=document.getElementById("fy");if(fy){fy.onclick=async()=>{fy.disabled=true;document.getElementById("fp").innerHTML=await sendScore(score,N,rk)};document.getElementById("fn").onclick=()=>document.getElementById("fp").remove()}
  document.getElementById("shr").onclick=async e=>{const tx=`I scored ${score}/${N} on quizcode.py and got the rank ${rk}! Can you beat me? ${location.origin}/#${sub==="math"?"maths":"quiz"}`;try{if(navigator.share)await navigator.share({text:tx});else{await navigator.clipboard.writeText(tx);e.target.textContent="Copied!"}}catch(_){}};
 }
 // Page switcher: reads the URL hash and shows only that page. The quiz resets to the start screen when you leave it
-function route(){if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.startViewTransition(routeNow);else routeNow()}
-function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile","maths"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p==="quiz"&&sub!=="py")setSub("py");if(p==="maths"&&sub!=="math")setSub("math");if(p!=="quiz"&&p!=="maths")showStart();if(p==="home")document.querySelectorAll(".stat b").forEach(countUp);scrollTo(0,0)}
+function route(){if(ST.anim&&document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.startViewTransition(routeNow);else routeNow()}
+function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile","maths","settings","feed"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="settings")fillSet();if(p==="feed")renderFeed();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p==="quiz"&&sub!=="py")setSub("py");if(p==="maths"&&sub!=="math")setSub("math");if(p!=="quiz"&&p!=="maths")showStart();if(p==="home")document.querySelectorAll(".stat b").forEach(countUp);scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 // Confetti animation for a perfect score
-function boom(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#7cc4f0","#52b4ea","#f08a6b"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+function boom(){if(!ST.anim||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#7cc4f0","#52b4ea","#f08a6b"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
 // Python tips: one tip is chosen by the day number, so it changes daily
 const TIPS=["Use enumerate() to get the index and the value in a loop.","f-strings make formatting easy: f'Hi {name}'.","List comprehension: [x * 2 for x in nums] builds a list in one line.","zip() lets you loop over two lists together.","set() removes duplicates from a list.","Use with open(...) so the file closes automatically.","dict.get(key, default) avoids a KeyError."];
 document.getElementById("tip").textContent=TIPS[Math.floor(Date.now()/864e5)%TIPS.length];
@@ -594,7 +660,7 @@ function showStart(){clearInterval(tick);upd();const n=cb().filter(q=>(tp==="All
 app.innerHTML=n?`<div class="res"><p>Pick a topic and level above, then press start.</p><p>${n} question${n>1?"s":""} available. The timer starts only when you press the button.</p><button class="btn" id="st">Start quiz</button></div>`:`<div class="res"><p>No questions for this mix yet. Try another topic or level.</p></div>`;
 const b=document.getElementById("st");if(b)b.onclick=newRound}
 // Switch between dark and light theme, update the toggle icon and remember the choice
-function theme(t){document.documentElement.setAttribute("data-theme",t);const b=document.getElementById("tgl");b.setAttribute("aria-checked",t==="light");b.setAttribute("aria-label",t==="light"?"Switch to dark mode":"Switch to light mode");b.querySelector(".k").innerHTML=t==="light"?'<svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="13" fill="#ffd54a"/><circle cx="14" cy="14" r="7.5" fill="#fff3b0"/></svg>':'<svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="13" fill="#eaf5fd"/><circle cx="18.5" cy="12" r="5" fill="#0b1a2a"/><circle cx="20" cy="10.3" r="1.5" fill="#fff"/></svg>';try{localStorage.setItem("qtheme",t)}catch(e){}}
+function theme(t){document.documentElement.setAttribute("data-theme",t);const sl=document.getElementById("sth");if(sl)sl.value=t;const b=document.getElementById("tgl");b.setAttribute("aria-checked",t==="light");b.setAttribute("aria-label",t==="light"?"Switch to dark mode":"Switch to light mode");b.querySelector(".k").innerHTML=t==="light"?'<svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="13" fill="#ffd54a"/><circle cx="14" cy="14" r="7.5" fill="#fff3b0"/></svg>':'<svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="13" fill="#eaf5fd"/><circle cx="18.5" cy="12" r="5" fill="#0b1a2a"/><circle cx="20" cy="10.3" r="1.5" fill="#fff"/></svg>';try{localStorage.setItem("qtheme",t)}catch(e){}}
 let th="dark";try{th=localStorage.getItem("qtheme")||"dark"}catch(e){}
 theme(th);
 document.getElementById("tgl").onclick=()=>theme(document.documentElement.getAttribute("data-theme")==="light"?"dark":"light");
@@ -652,6 +718,29 @@ function tgc(){const c=document.getElementById("calc"),b=document.getElementById
 document.getElementById("cfab").onclick=tgc;
 // Keyboard: works while focus is on the calculator. Esc closes it
 addEventListener("keydown",e=>{const c=document.getElementById("calc");if(c.hidden)return;if(e.key==="Escape"){tgc();document.getElementById("cfab").focus();return}if(!(c.contains(e.target)||e.target.id==="cfab"))return;const m={"*":"\u00D7","/":"\u00F7","Enter":"=","=":"=","Backspace":"\u232B","Delete":"C","c":"C","C":"C","+":"+","-":"-",".":".","%":"%"},k=/^\d$/.test(e.key)?e.key:m[e.key];if(k){e.preventDefault();calcKey(k)}});
+// ===== SETTINGS: applySet() puts the settings into effect, fillSet() shows them in the controls, ss() saves them =====
+function ss(){try{localStorage.setItem("qset",JSON.stringify(ST))}catch(e){}}
+function applySet(){const d=document.documentElement;T=ST.timer;d.classList.toggle("noanim",!ST.anim);d.style.fontSize=({small:"90%",normal:"100%",large:"112%"})[ST.size]||"100%";document.getElementById("cfab").hidden=!ST.calc;if(!ST.calc&&!document.getElementById("calc").hidden)tgc();document.getElementById("sS").dataset.n=T;const em=document.querySelector("em.gt");if(em)em.textContent=T?T+" seconds":"no time"}
+function fillSet(){document.getElementById("sti").value=ST.timer;document.getElementById("snq").value=ST.nq;document.getElementById("sau").checked=ST.auto;document.getElementById("sso").checked=ST.sound;document.getElementById("saf").checked=ST.askfeed;document.getElementById("ssz").value=ST.size;document.getElementById("san").checked=ST.anim;document.getElementById("scl").checked=ST.calc;document.getElementById("sth").value=document.documentElement.getAttribute("data-theme")||"dark"}
+// Short sound for right / wrong answers (only when Sound effects is on)
+function beep(ok){if(!ST.sound)return;try{const A=window.AudioContext||window.webkitAudioContext,c=beep.c||(beep.c=new A()),o=c.createOscillator(),g=c.createGain();o.frequency.value=ok?660:220;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+(ok?.15:.3))}catch(e){}}
+// One listener for all settings controls
+document.getElementById("pg-settings").onchange=e=>{const v=e.target,m={sti:()=>ST.timer=+v.value,snq:()=>ST.nq=+v.value,sau:()=>ST.auto=v.checked,sso:()=>ST.sound=v.checked,saf:()=>ST.askfeed=v.checked,ssz:()=>ST.size=v.value,san:()=>ST.anim=v.checked,scl:()=>ST.calc=v.checked,sth:()=>theme(v.value)};(m[v.id]||(()=>{}))();ss();applySet();if(v.id==="sti"||v.id==="snq")showStart()};
+document.getElementById("srs").onclick=()=>{ST={...DEF};ss();applySet();theme("dark");fillSet();showStart();document.getElementById("smsg").textContent="Settings reset."};
+document.getElementById("sda").onclick=()=>{if(confirm("Delete all progress, your guest profile and settings?")){hist=[];topics={};best=0;prof=newGuest();sv();ST={...DEF};ss();applySet();theme("dark");fillSet();upd();updProf();document.getElementById("smsg").textContent="All data deleted."}};
+applySet();fillSet();
+// ===== FEED: functions that read and post scores (the FEED_URL and FEED_KEY settings are at the top of the script) =====
+// Read the latest posts (database, or this device in demo mode)
+async function feedGet(){if(!FEED_URL){try{return JSON.parse(localStorage.getItem("qfeed")||"[]")}catch(e){return[]}}const r=await fetch(FEED_URL+"/rest/v1/feed?select=*&order=created_at.desc&limit=50",{headers:FH});if(!r.ok)throw 0;return r.json()}
+// Add one post. Returns true when saved
+async function feedPost(p){if(!FEED_URL){const a=await feedGet();a.unshift({...p,created_at:new Date().toISOString()});localStorage.setItem("qfeed",JSON.stringify(a.slice(0,50)));return true}const r=await fetch(FEED_URL+"/rest/v1/feed",{method:"POST",headers:{...FH,Prefer:"return=minimal"},body:JSON.stringify(p)});return r.ok}
+// Called when the player taps "Yes, post". Posts under the guest name and ID. Waits 20 seconds between posts to reduce spam
+async function sendScore(score,N,rk){try{if(Date.now()-(+localStorage.getItem("qfl")||0)<20000)return"<p>Please wait a few seconds before posting again.</p>";const p={gid:prof.id,name:prof.name,score,total:N,subject:sub,topic:tp,level:lv,rank:rk};if(await feedPost(p)){localStorage.setItem("qfl",Date.now());return'<p>Posted to the Feed! <a href="#feed">See the Feed</a></p>'+(FEED_URL?"":"<p><small>Demo mode: only visible on this device.</small></p>")}}catch(e){}return"<p>Could not post. Try again later.</p>"}
+function ago(d){const m=Math.floor((Date.now()-new Date(d))/6e4);return m<1?"just now":m<60?m+" min ago":m<1440?Math.floor(m/60)+" h ago":Math.floor(m/1440)+" d ago"}
+function avc(id){return["var(--blue)","var(--yellow)","var(--c3)"][[...String(id)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3]}
+// Draw the Feed page. All text from the database goes through esc() so nobody can inject code
+async function renderFeed(){const el=document.getElementById("flist");el.textContent="Loading...";document.getElementById("fnote").hidden=!!FEED_URL;try{const f=document.getElementById("ffil").value,a=(await feedGet()).filter(x=>f==="all"||x.subject===f);el.innerHTML=a.length?a.map(x=>`<div class="post"><span class="av sm" style="background:${avc(x.gid)}">${esc(String(x.name)[0]||"G").toUpperCase()}</span><div><b>${esc(String(x.name))}</b> <small>#${esc(String(x.gid))}, ${ago(x.created_at)}</small><p>scored <b>${+x.score}/${+x.total}</b> (${Math.round(x.score/x.total*100)}%) in ${x.subject==="math"?"Maths":"Python"}, ${esc(String(x.topic))}, ${esc(String(x.level))}</p><span class="lvl">${esc(String(x.rank))}</span></div></div>`).join(""):"No posts yet. Play a quiz and post your score!"}catch(_){el.textContent="Could not load the feed. Try again."}}
+document.getElementById("ffil").onchange=renderFeed;document.getElementById("fref").onclick=renderFeed;
 // Clicking the logo goes to the Home page. If already there, scroll to the top
 document.querySelector(".brand").onclick=()=>{if(!location.hash||location.hash==="#home")scrollTo({top:0,behavior:"smooth"})};
 // Show the quiz start screen when the page loads
