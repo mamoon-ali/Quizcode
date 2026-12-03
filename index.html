@@ -232,13 +232,16 @@ main{padding-bottom:96px}
 .ckeys .op{background:var(--yellow);color:#000}
 .ckeys .eq{background:var(--blue);color:var(--bg)}
 .ckeys .cl{background:var(--c3);color:#000}
+/* Level progress bar on the profile page */
+.lvbar{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px;width:min(320px,100%)}
+.lvbar div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--yellow));border-radius:9px;transition:width .8s cubic-bezier(.22,1,.36,1)}
 /* Turn animations off for people who prefer reduced motion */
 @media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
 </style>
 </head>
 <body>
 <header class="top"><!-- TOP MENU: each tab link changes the URL hash (#about, #quiz, #progress, #submit) and the JS function route() shows that page -->
-<div class="wrap"><nav aria-label="Main"><a class="brand" href="#home">quizcode<span>.py</span></a><a class="pchip" id="pchip" href="#profile" aria-label="Guest profile"><span class="av sm"></span></a><button id="tgl" class="sw" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode"><svg class="dc" viewBox="0 0 72 34" aria-hidden="true"><g class="stars"><circle cx="12" cy="10" r="1.5"/><circle cx="22" cy="20" r="1.2"/><circle cx="16" cy="26" r="1"/><circle cx="30" cy="9" r="1"/><circle cx="36" cy="25" r="1.2"/><path d="M8 17h14M14 13h10M20 23h10"/></g><g class="clouds"><ellipse cx="52" cy="23" rx="9" ry="4"/><ellipse cx="58" cy="18" rx="6" ry="4"/><ellipse cx="46" cy="19" rx="5" ry="3"/></g></svg><span class="k"></span></button><div class="tabs"><a href="#home" data-p="home">Home</a><a href="#quiz" data-p="quiz">Quiz</a><a href="#progress" data-p="progress">Progress</a><a href="#submit" data-p="submit">Submit</a><a href="#feedback" data-p="feedback">Feedback</a><a href="#about" data-p="about">About</a></div></nav></div></header>
+<div class="wrap"><nav aria-label="Main"><a class="brand" href="#home">quizcode<span>.py</span></a><a class="pchip" id="pchip" href="#profile" aria-label="Guest profile"><span class="av sm"></span></a><button id="tgl" class="sw" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode"><svg class="dc" viewBox="0 0 72 34" aria-hidden="true"><g class="stars"><circle cx="12" cy="10" r="1.5"/><circle cx="22" cy="20" r="1.2"/><circle cx="16" cy="26" r="1"/><circle cx="30" cy="9" r="1"/><circle cx="36" cy="25" r="1.2"/><path d="M8 17h14M14 13h10M20 23h10"/></g><g class="clouds"><ellipse cx="52" cy="23" rx="9" ry="4"/><ellipse cx="58" cy="18" rx="6" ry="4"/><ellipse cx="46" cy="19" rx="5" ry="3"/></g></svg><span class="k"></span></button><div class="tabs"><a href="#home" data-p="home">Home</a><a href="#quiz" data-p="quiz">Python</a><a href="#maths" data-p="maths">Maths</a><a href="#progress" data-p="progress">Progress</a><a href="#submit" data-p="submit">Submit</a><a href="#feedback" data-p="feedback">Feedback</a><a href="#about" data-p="about">About</a></div></nav></div></header>
 <main>
 
 <!-- HOME PAGE (default): hero, numbers, features, topic shortcuts and call-to-action -->
@@ -260,8 +263,10 @@ main{padding-bottom:96px}
 <div class="feat rv"><h3>Learn from explanations</h3><p>Every answer comes with a clear reason, so you learn why, not just what.</p></div>
 <div class="feat rv"><h3>Track your progress</h3><p>See your accuracy by topic and how you improve over time.</p></div>
 </div>
-<h2 class="sec">Pick a topic</h2>
+<h2 class="sec">Python topics</h2>
 <div class="chipsrow" id="tchips"></div>
+<h2 class="sec">Maths topics</h2>
+<div class="chipsrow" id="mchips"></div>
 <div class="cta rv"><div><h2>Have a great Python question?</h2><p>Submit it and we may feature you in a reel.</p></div><a class="btn alt" href="#submit">Submit a quiz</a></div>
 </section>
 
@@ -333,11 +338,19 @@ main{padding-bottom:96px}
 </div>
 </section>
 
+<!-- MATHS PAGE: same quiz engine as the Python page, but with MBANK questions (see setSub) -->
+<section id="pg-maths" hidden>
+<h2>Maths quiz</h2>
+<p class="lead">Practice arithmetic, percentages, algebra, geometry and number patterns. Pick a topic and level, then press start.</p>
+<div class="qgrid"><aside class="side"><div class="filters"><label>Topic<select id="mtp"><option>All</option></select></label><label>Level<select id="mlv"><option>All</option></select></label></div>
+<div class="chips"><span id="mbest">Best: 0%</span><span id="mstrk">Streak: 0</span></div></aside><section class="card" aria-live="polite" id="mapp"></section></div>
+</section>
+
 <!-- PROFILE PAGE: guest profile stored in this browser (no login). Logic: newGuest(), renderProfile(), backup code -->
 <section id="pg-profile" hidden>
 <h1 class="ph">Guest profile</h1>
 <p class="lead">No sign-up needed. Your guest profile and progress stay in this browser. Use a backup code to move them to another device.</p>
-<div class="card pcard"><div class="av" id="pav"></div><div><label>Display name<input id="pname" maxlength="24"></label><button class="btn" id="psave" type="button">Save name</button><p>Level: <span class="lvl" id="plv"></span></p><p>Guest ID: <code id="pid"></code>, since <span id="psince"></span></p><p id="pmsg" role="status"></p></div></div>
+<div class="card pcard"><div class="av" id="pav"></div><div><label>Display name<input id="pname" maxlength="24"></label><button class="btn" id="psave" type="button">Save name</button><p>Level: <span class="lvl" id="plv"></span></p><div class="lvbar" role="img" aria-label="Level progress"><div id="plb"></div></div><small id="plt"></small><p>Guest ID: <code id="pid"></code>, since <span id="psince"></span></p><p id="pmsg" role="status"></p></div></div>
 <div class="stats4" id="pstats"></div>
 <div class="card pcard" style="display:block"><h2 style="margin-top:0">Backup code</h2><p>Create a code to save your progress, or paste a code to restore it.</p><textarea id="pcode" aria-label="Backup code"></textarea><div class="btns"><button class="btn alt" id="pexp" type="button">Create and copy code</button><button class="btn" id="pimp" type="button">Restore from code</button><button class="btn" id="prst" type="button">Reset profile</button></div></div>
 </section>
@@ -454,10 +467,38 @@ const TG=[['Lists','Intermediate'],['Basics','Beginner'],['Strings','Beginner'],
 const DT=['Assignment copies the reference, not the list. Use y = x.copy() or x[:] if you want an independent list.','Use // when you want an integer result. Python 2 used to do integer division, but Python 3 does not.','Negative indexes count from the end: -1 is the last item, -2 is the second last, and so on.','Python checks emptiness, not the meaning of the text. Only empty strings, 0, None and empty collections are falsy.','Use None as the default and create the list inside the function: if n is None: n = [].','Use 2 ** 3 or pow(2, 3). Do not confuse it with ^, which is bitwise XOR in Python.','len() works on strings, lists, tuples, dicts and sets.','Floor division rounds down, so -7 // 2 is -4, not -3.','A common use is checking even numbers: n % 2 == 0.','Without the comma, (1) is just the number 1 in brackets. Tuples cannot be changed after creation.','The same works for lists: [0] * 3 gives [0, 0, 0].','A slice is [start:stop:step]. The stop index is not included.','d[key] would raise a KeyError for a missing key, but get() returns None or the default you give.','The == operator compares values. The is operator compares identity, so 3 is 3.0 is False.','range(start, stop, step) never includes stop. The end parameter of print keeps the output on one line.','With no argument, split() cuts on any whitespace. join() does the opposite.','Empty list, tuple, dict, set, string, 0 and None are all falsy.','sorted() does not change the original. list.sort() sorts in place and returns None.','Compare with None using is: if x is None.','copy() is shallow. For nested lists use copy.deepcopy().'];
 // Copy those tags and explanations into the first 20 questions
 BANK.slice(0,20).forEach((q,n)=>{q.t=TG[n][0];q.l=TG[n][1];q.d=DT[n]});
+// ===== MATHS QUESTION BANK (same format as BANK, c = the problem). Add new maths questions here =====
+const MBANK=[
+{c:'48 + 27',o:['75','65','85'],a:0,w:'48 + 27 = 75.',t:'Arithmetic',l:'Beginner'},
+{c:'9 × 8',o:['72','81','64'],a:0,w:'9 × 8 = 72 (9 × 8 is one of the key times-table facts).',t:'Arithmetic',l:'Beginner'},
+{c:'144 ÷ 12 + 5',o:['17','12','29'],a:0,w:'Divide first: 144 ÷ 12 = 12, then 12 + 5 = 17.',t:'Arithmetic',l:'Intermediate'},
+{c:'5 + 3 × 4',o:['32','17','12'],a:1,w:'Multiplication comes before addition (BODMAS): 3 × 4 = 12, then 5 + 12 = 17.',t:'Arithmetic',l:'Intermediate'},
+{c:'(18 − 6) ÷ 3 × 2 + 1',o:['9','5','11'],a:0,w:'Brackets first: 12. Then 12 ÷ 3 = 4, 4 × 2 = 8, 8 + 1 = 9.',t:'Arithmetic',l:'Advanced'},
+{c:'10% of 250',o:['25','2.5','50'],a:0,w:'10% means divide by 10: 250 ÷ 10 = 25.',t:'Percentages',l:'Beginner'},
+{c:'50% of 90',o:['45','40','9'],a:0,w:'50% is half, and half of 90 is 45.',t:'Percentages',l:'Beginner'},
+{c:'20% of 350',o:['70','35','7'],a:0,w:'20% is 1/5, and 350 ÷ 5 = 70.',t:'Percentages',l:'Intermediate'},
+{c:'A shirt costs 800 and has 25% off. What is the new price?',o:['600','200','650'],a:0,w:'25% of 800 is 200, so the new price is 800 − 200 = 600.',t:'Percentages',l:'Intermediate'},
+{c:'A price rises by 10%, then falls by 10%. Compared with the start, the price is',o:['The same','1% lower','1% higher'],a:1,w:'Start at 100: it becomes 110, then 110 − 11 = 99. So it is 1% lower.',t:'Percentages',l:'Advanced'},
+{c:'If x + 5 = 12, what is x?',o:['7','17','5'],a:0,w:'Subtract 5 from both sides: x = 12 − 5 = 7.',t:'Algebra',l:'Beginner'},
+{c:'If 3x = 21, what is x?',o:['7','18','63'],a:0,w:'Divide both sides by 3: x = 21 ÷ 3 = 7.',t:'Algebra',l:'Beginner'},
+{c:'Solve 2x + 3 = 11',o:['x = 4','x = 7','x = 14'],a:0,w:'Subtract 3: 2x = 8. Then divide by 2: x = 4.',t:'Algebra',l:'Intermediate'},
+{c:'If a = 3 and b = 4, what is a² + b²?',o:['25','49','14'],a:0,w:'a² = 9 and b² = 16, so 9 + 16 = 25.',t:'Algebra',l:'Intermediate'},
+{c:'x² − 9 = 0 has the solutions',o:['x = 3 only','x = 3 and x = −3','x = 9'],a:1,w:'x² = 9, so x can be 3 or −3 because both give 9 when squared.',t:'Algebra',l:'Advanced'},
+{c:'Area of a rectangle that is 6 by 4',o:['24','20','10'],a:0,w:'Area = length × width = 6 × 4 = 24.',t:'Geometry',l:'Beginner'},
+{c:'The angles of a triangle add up to',o:['90°','180°','360°'],a:1,w:'The three angles of any triangle always add up to 180°.',t:'Geometry',l:'Beginner'},
+{c:'Area of a circle with radius 7 (use π = 22/7)',o:['154','44','49'],a:0,w:'Area = πr² = 22/7 × 7 × 7 = 154.',t:'Geometry',l:'Intermediate'},
+{c:'A right triangle has short sides 3 and 4. The long side (hypotenuse) is',o:['5','7','6'],a:0,w:'3² + 4² = 9 + 16 = 25, and the square root of 25 is 5.',t:'Geometry',l:'Intermediate'},
+{c:'The perimeter of a square is 36. Its area is',o:['81','36','324'],a:0,w:'Side = 36 ÷ 4 = 9, so area = 9 × 9 = 81.',t:'Geometry',l:'Advanced'},
+{c:'Next number: 2, 4, 6, 8, ?',o:['10','12','9'],a:0,w:'The numbers go up by 2 each time, so the next is 10.',t:'Patterns',l:'Beginner'},
+{c:'Next number: 5, 10, 20, 40, ?',o:['80','60','50'],a:0,w:'Each number is double the one before, so 40 × 2 = 80.',t:'Patterns',l:'Beginner'},
+{c:'Next number: 1, 4, 9, 16, ?',o:['25','20','36'],a:0,w:'These are square numbers: 1², 2², 3², 4². The next is 5² = 25.',t:'Patterns',l:'Intermediate'},
+{c:'Next number: 1, 1, 2, 3, 5, 8, ?',o:['11','13','12'],a:1,w:'Each number is the sum of the two before it (Fibonacci): 5 + 8 = 13.',t:'Patterns',l:'Intermediate'},
+{c:'The sum of all numbers from 1 to 100',o:['5050','5000','10100'],a:0,w:'Pair them up: 1 + 100, 2 + 99 and so on. That makes 50 pairs of 101, so 50 × 101 = 5050.',t:'Patterns',l:'Advanced'}
+];
 // ===== QUIZ STATE. T=seconds per question, i=current question number, score, t=seconds left, tick=timer, Q=questions of this round =====
-const T=45;let i=0,score=0,t=T,tick=null,done=false,Q=[];
+const T=45;let i=0,score=0,t=T,tick=null,done=false,Q=[],sub="py"; // sub = which quiz is open: "py" (Python) or "math" (Maths)
 // Topic and level lists used by the dropdowns and the progress page
-const TP=["Basics","Strings","Lists","Loops","Functions","OOP"],LV=["Beginner","Intermediate","Advanced"];
+const TP=["Basics","Strings","Lists","Loops","Functions","OOP"],LV=["Beginner","Intermediate","Advanced"],MTP=["Arithmetic","Percentages","Algebra","Geometry","Patterns"];
 // Load saved progress from the browser. hist=past quizzes, topics=accuracy per topic, best=best %, tp/lv=selected filters
 // prof = guest profile {id,name,since,n=quizzes played,set=name chosen by user}. Created automatically on the first visit
 let streak=0,best=0,hist=[],topics={},prof=null,tp="All",lv="All";try{const s=JSON.parse(localStorage.getItem("qprog")||"{}");hist=s.h||[];topics=s.t||{};best=s.b||0;prof=s.p||null}catch(e){}
@@ -466,13 +507,15 @@ if(!prof||!prof.id)prof=newGuest();
 // Save progress to the browser (localStorage)
 function sv(){try{localStorage.setItem("qprog",JSON.stringify({h:hist,t:topics,b:best,p:prof}))}catch(e){}}
 // Update the "Best" and "Streak" chips
-function upd(){document.getElementById("best").textContent="Best: "+best+"%";document.getElementById("strk").textContent="Streak: "+streak+(streak>=3?" \uD83D\uDD25":"")}
+function upd(){const b="Best: "+best+"%",k="Streak: "+streak+(streak>=3?" \uD83D\uDD25":"");[["best","strk"],["mbest","mstrk"]].forEach(([x,y])=>{document.getElementById(x).textContent=b;document.getElementById(y).textContent=k})}
 // Shuffle helper: returns a randomly ordered copy of an array
 function sh(a){a=a.slice();for(let n=a.length-1;n>0;n--){const m=Math.floor(Math.random()*(n+1));[a[n],a[m]]=[a[m],a[n]]}return a}
 // Start a new round: filter by topic/level, pick 5 random questions, shuffle their options, then show the first one
-function newRound(){i=0;score=0;streak=0;upd();Q=sh(BANK.filter(q=>(tp==="All"||q.t===tp)&&(lv==="All"||q.l===lv))).slice(0,5).map(q=>{const c=q.o[q.a],o=sh(q.o);return{...q,o,a:o.indexOf(c)}});if(!Q.length){clearInterval(tick);app.innerHTML="<p>No questions for this mix yet. Try another topic or level.</p>";return}show()}
+// cb() = question bank of the open quiz
+function cb(){return sub==="math"?MBANK:BANK}
+function newRound(){i=0;score=0;streak=0;upd();Q=sh(cb().filter(q=>(tp==="All"||q.t===tp)&&(lv==="All"||q.l===lv))).slice(0,5).map(q=>{const c=q.o[q.a],o=sh(q.o);return{...q,o,a:o.indexOf(c)}});if(!Q.length){clearInterval(tick);app.innerHTML="<p>No questions for this mix yet. Try another topic or level.</p>";return}show()}
 // The quiz card element where questions are drawn
-const app=document.getElementById("app");
+let app=document.getElementById("app");
 // Makes text safe to show as HTML (so code like <class> displays correctly)
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 // Draw the current question and options, then start the 45 second timer
@@ -480,7 +523,7 @@ function show(){
  done=false;t=T;const q=Q[i];
  app.innerHTML=`<div class="bar"><span>Question ${i+1} of ${Q.length}: ${q.t} (${q.l})</span><span class="timer" id="tm">${T}s</span></div>
  <div class="track"><div class="fill" id="fl"></div></div>
- <pre>${esc(q.c)}</pre><p class="q">What does this print?</p>
+ <pre>${esc(q.c)}</pre><p class="q">${sub==="math"?"What is the answer?":"What does this print?"}</p>
  <div class="opts">${q.o.map((x,k)=>`<button class="opt" data-k="${k}">${esc(x)}</button>`).join("")}</div>
  <p class="why" id="why"></p><div id="nx"><button class="btn alt" id="sk">Skip</button></div>`;
  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
@@ -506,17 +549,17 @@ function pick(k){
 }
 // Result screen: calculates percentage and rank, saves the quiz to history, confetti for 100%, share button
 function end(){
- const R=["Python Newbie","Script Kiddie","Code Learner","Pythonista","Python Ninja","Python Legend"];const N=Q.length,pc=Math.round(score/N*100),rk=R[Math.round(score/N*5)];
- const msg=pc===100?"Perfect score! Show it off on your story.":pc>=60?"Solid. You know your Python.":"Good start. Keep practicing.";
- if(pc>best)best=pc;hist.push({s:score,n:N,t:tp,l:lv,d:Date.now()});hist=hist.slice(-30);prof.n=(prof.n||0)+1;sv();
+ const R=sub==="math"?["Math Newbie","Number Cruncher","Problem Solver","Math Whiz","Math Ninja","Math Legend"]:["Python Newbie","Script Kiddie","Code Learner","Pythonista","Python Ninja","Python Legend"];const N=Q.length,pc=Math.round(score/N*100),rk=R[Math.round(score/N*5)];
+ const msg=pc===100?"Perfect score! Show it off on your story.":pc>=60? `Solid. You know your ${sub==="math"?"maths":"Python"}.`:"Good start. Keep practicing.";
+ if(pc>best)best=pc;hist.push({s:score,n:N,t:tp,l:lv,u:sub,d:Date.now()});hist=hist.slice(-30);prof.n=(prof.n||0)+1;sv();
  upd();if(pc===100)boom();
  app.innerHTML=`<div class="res"><p>Your score</p><b>${score}/${Q.length}</b><p class="rk">${rk}</p><p>${msg}</p><button class="btn" id="re">Play again</button> <button class="btn alt" id="shr">Share score</button></div>`;
  document.getElementById("re").onclick=newRound;
- document.getElementById("shr").onclick=async e=>{const tx=`I scored ${score}/${N} on quizcode.py and got the rank ${rk}! Can you beat me? ${location.origin}/#quiz`;try{if(navigator.share)await navigator.share({text:tx});else{await navigator.clipboard.writeText(tx);e.target.textContent="Copied!"}}catch(_){}};
+ document.getElementById("shr").onclick=async e=>{const tx=`I scored ${score}/${N} on quizcode.py and got the rank ${rk}! Can you beat me? ${location.origin}/#${sub==="math"?"maths":"quiz"}`;try{if(navigator.share)await navigator.share({text:tx});else{await navigator.clipboard.writeText(tx);e.target.textContent="Copied!"}}catch(_){}};
 }
 // Page switcher: reads the URL hash and shows only that page. The quiz resets to the start screen when you leave it
 function route(){if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.startViewTransition(routeNow);else routeNow()}
-function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p!=="quiz")showStart();if(p==="home")document.querySelectorAll(".stat b").forEach(countUp);scrollTo(0,0)}
+function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile","maths"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p==="quiz"&&sub!=="py")setSub("py");if(p==="maths"&&sub!=="math")setSub("math");if(p!=="quiz"&&p!=="maths")showStart();if(p==="home")document.querySelectorAll(".stat b").forEach(countUp);scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 // Confetti animation for a perfect score
 function boom(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#7cc4f0","#52b4ea","#f08a6b"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
@@ -533,17 +576,21 @@ if(!hist.length){el.innerHTML='<div class="card"><p>No quizzes played yet.</p><a
 const sum=h=>h.reduce((a,x)=>a+x.s,0)/Math.max(1,h.reduce((a,x)=>a+x.n,0))*100;
 const last=hist.slice(-5),prev=hist.slice(-10,-5),imp=prev.length?Math.round(sum(last)-sum(prev)):null;
 el.innerHTML=`<div class="stats"><div><b>${hist.length}</b>Quizzes played</div><div><b>${Math.round(sum(hist))}%</b>Average accuracy</div><div><b>${best}%</b>Best score</div><div><b>${imp===null?"-":(imp>0?"+":"")+imp+"%"}</b>Last 5 vs previous 5</div></div>
-<h2>Accuracy by topic</h2>${TP.map(t=>{const x=topics[t]||{c:0,n:0},p=x.n?Math.round(x.c/x.n*100):0;return `<div class="tr2"><span>${t}</span><div class="tk"><div style="width:${p}%"></div></div><b>${x.n?p+"%":"-"}</b></div>`}).join("")}
-<h2>Recent quizzes</h2><ul>${last.slice().reverse().map(h=>`<li>${new Date(h.d).toLocaleDateString()}: ${h.t}, ${h.l}, ${h.s}/${h.n}</li>`).join("")}</ul>
+<h2>Accuracy by topic</h2>${TP.concat(MTP).map(t=>{const x=topics[t]||{c:0,n:0},p=x.n?Math.round(x.c/x.n*100):0;return `<div class="tr2"><span>${t}</span><div class="tk"><div style="width:${p}%"></div></div><b>${x.n?p+"%":"-"}</b></div>`}).join("")}
+<h2>Recent quizzes</h2><ul>${last.slice().reverse().map(h=>`<li>${new Date(h.d).toLocaleDateString()}: ${h.u==="math"?"Maths":"Python"} ${h.t}, ${h.l}, ${h.s}/${h.n}</li>`).join("")}</ul>
 <button class="btn" id="rst">Reset progress</button>`;
 document.getElementById("rst").onclick=()=>{if(confirm("Delete all saved progress?")){hist=[];topics={};best=0;sv();upd();render()}}}
 // Fill the topic/level dropdowns and set what happens when they change (back to the start screen)
-[["ftp",TP],["flv",LV],["stp",TP],["slv",LV]].forEach(([id,a])=>{const s=document.getElementById(id);a.forEach(x=>s.add(new Option(x,x)))});
+[["ftp",TP],["flv",LV],["stp",TP],["slv",LV],["mtp",MTP],["mlv",LV]].forEach(([id,a])=>{const s=document.getElementById(id);a.forEach(x=>s.add(new Option(x,x)))});
 document.getElementById("ftp").onchange=e=>{tp=e.target.value;showStart()};
 document.getElementById("flv").onchange=e=>{lv=e.target.value;showStart()};
+document.getElementById("mtp").onchange=e=>{tp=e.target.value;showStart()};
+document.getElementById("mlv").onchange=e=>{lv=e.target.value;showStart()};
+// Switch between the Python quiz and the Maths quiz. Each page has its own card and filters, so we reset the start screen of both
+function setSub(x){clearInterval(tick);showStart();sub=x;app=document.getElementById(x==="math"?"mapp":"app");tp="All";lv="All";["ftp","flv","mtp","mlv"].forEach(id=>document.getElementById(id).value="All");showStart()}
 if(location.hash==="#progress")render();
 // Start screen of the quiz: shows how many questions match and a Start button. The timer does not start until the button is clicked
-function showStart(){clearInterval(tick);upd();const n=BANK.filter(q=>(tp==="All"||q.t===tp)&&(lv==="All"||q.l===lv)).length;
+function showStart(){clearInterval(tick);upd();const n=cb().filter(q=>(tp==="All"||q.t===tp)&&(lv==="All"||q.l===lv)).length;
 app.innerHTML=n?`<div class="res"><p>Pick a topic and level above, then press start.</p><p>${n} question${n>1?"s":""} available. The timer starts only when you press the button.</p><button class="btn" id="st">Start quiz</button></div>`:`<div class="res"><p>No questions for this mix yet. Try another topic or level.</p></div>`;
 const b=document.getElementById("st");if(b)b.onclick=newRound}
 // Switch between dark and light theme, update the toggle icon and remember the choice
@@ -557,13 +604,15 @@ ck.onchange=()=>{nm.required=ck.checked;document.getElementById("nl").textConten
 // Send the form to Formspree without leaving the page and show a thank-you message
 document.getElementById("qf").onsubmit=async e=>{e.preventDefault();const f=e.target,m=document.getElementById("fmsg"),b=document.getElementById("sbtn");b.disabled=true;m.textContent="Sending...";try{const r=await fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});if(r.ok){f.reset();ck.onchange();m.textContent="Thank you! Your quiz was sent. We will review it and may feature it in a reel."}else m.textContent="Something went wrong. Please try again."}catch(_){m.textContent="Could not send. Check your internet and try again."}b.disabled=false};
 // Home page numbers (taken from the real data) and the count-up animation
-document.getElementById("sQ").dataset.n=BANK.length;document.getElementById("sT").dataset.n=TP.length;document.getElementById("sL").dataset.n=LV.length;document.getElementById("sS").dataset.n=T;
+document.getElementById("sQ").dataset.n=BANK.length+MBANK.length;document.getElementById("sT").dataset.n=TP.length+MTP.length;document.getElementById("sL").dataset.n=LV.length;document.getElementById("sS").dataset.n=T;
 function countUp(el){const n=+el.dataset.n,t0=performance.now();(function f(t){const p=Math.min((t-t0)/900,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
 // Run once on first load if Home is the open page
 if(!document.getElementById("pg-home").hidden)document.querySelectorAll(".stat b").forEach(countUp);
 // Topic shortcuts on Home: clicking a topic selects it and opens the Quiz page
 const tc=document.getElementById("tchips");tc.innerHTML=TP.map(t=>`<a href="#quiz" data-tp="${t}">${t}</a>`).join("");
-tc.onclick=e=>{const t=e.target.dataset&&e.target.dataset.tp;if(t){tp=t;document.getElementById("ftp").value=t;showStart()}};
+const mc=document.getElementById("mchips");mc.innerHTML=MTP.map(t=>`<a href="#maths" data-tp="${t}">${t}</a>`).join("");
+mc.onclick=e=>{const t=e.target.dataset&&e.target.dataset.tp;if(t){if(sub!=="math")setSub("math");tp=t;document.getElementById("mtp").value=t;showStart()}};
+tc.onclick=e=>{const t=e.target.dataset&&e.target.dataset.tp;if(t){if(sub!=="py")setSub("py");tp=t;document.getElementById("ftp").value=t;showStart()}};
 // Feedback form: sends to Formspree and shows a thank-you message
 document.getElementById("fbf").onsubmit=async e=>{e.preventDefault();const f=e.target,m=document.getElementById("fbmsg"),b=document.getElementById("fbbtn");b.disabled=true;m.textContent="Sending...";try{const r=await fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});if(r.ok){f.reset();m.textContent="Thank you for your feedback!"}else m.textContent="Something went wrong. Please try again."}catch(_){m.textContent="Could not send. Check your internet and try again."}b.disabled=false};
 // Scroll reveal: elements with class "rv" fade and slide in when they come into view
@@ -573,13 +622,13 @@ document.querySelectorAll(".rv").forEach(el=>io?io.observe(el):el.classList.add(
 function pm(t){document.getElementById("pmsg").textContent=t}
 function updProf(){const c=["var(--blue)","var(--yellow)","var(--c3)"][[...prof.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3],i=(prof.name.trim()[0]||"G").toUpperCase();document.querySelectorAll(".av").forEach(a=>{a.textContent=i;a.style.background=c});document.getElementById("pchip").title=prof.name;document.querySelector(".eyebrow").textContent="Welcome, "+prof.name}
 function renderProfile(){updProf();const n=prof.n||0,tn=hist.reduce((a,x)=>a+x.n,0),avg=tn?Math.round(hist.reduce((a,x)=>a+x.s,0)/tn*100):0;
-document.getElementById("pname").value=prof.name;document.getElementById("pid").textContent=prof.id;document.getElementById("psince").textContent=new Date(prof.since).toLocaleDateString();document.getElementById("plv").textContent=n<5?"Rookie":n<15?"Learner":n<30?"Coder":"Pro";
+document.getElementById("pname").value=prof.name;document.getElementById("pid").textContent=prof.id;document.getElementById("psince").textContent=new Date(prof.since).toLocaleDateString();const LS=[["Rookie",0],["Learner",5],["Coder",15],["Pro",30]];let li=0;LS.forEach((x,k)=>{if(n>=x[1])li=k});const nx=LS[li+1];document.getElementById("plv").textContent=LS[li][0];document.getElementById("plb").style.width=(nx?Math.round((n-LS[li][1])/(nx[1]-LS[li][1])*100):100)+"%";document.getElementById("plt").textContent=nx?(n-LS[li][1])+" of "+(nx[1]-LS[li][1])+" quizzes to reach "+nx[0]:"Top level reached";
 document.getElementById("pstats").innerHTML=`<div class="stat"><b>${n}</b>Quizzes played</div><div class="stat"><b>${avg}%</b>Average accuracy</div><div class="stat"><b>${best}%</b>Best score</div><div class="stat"><b>${Object.keys(topics).length}</b>Topics practiced</div>`}
 // Save a custom display name (also pre-fills the Submit form)
 document.getElementById("psave").onclick=()=>{const v=document.getElementById("pname").value.trim().slice(0,24);if(v){prof.name=v;prof.set=true;sv();updProf();pm("Name saved.")}else pm("Please type a name.")};
 // Backup code = your profile and progress as text. Paste it on another device to restore
 document.getElementById("pexp").onclick=async()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify({h:hist,t:topics,b:best,p:prof})))),a=document.getElementById("pcode");a.value=c;try{await navigator.clipboard.writeText(c);pm("Backup code copied.")}catch(_){a.select();pm("Code created. Copy it from the box.")}};
-document.getElementById("pimp").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("pcode").value.trim()))));if(!Array.isArray(d.h)||!d.t||typeof d.t!=="object"||!d.p||!d.p.id)throw 0;hist=d.h.slice(-30).map(x=>({s:+x.s||0,n:+x.n||1,t:String(x.t),l:String(x.l),d:+x.d||0}));topics=d.t;best=+d.b||0;prof={id:String(d.p.id).slice(0,8),name:String(d.p.name||"Guest").slice(0,24),since:+d.p.since||Date.now(),n:+d.p.n||0,set:!!d.p.set};sv();renderProfile();upd();pm("Profile restored.")}catch(_){pm("This code is not valid.")}};
+document.getElementById("pimp").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("pcode").value.trim()))));if(!Array.isArray(d.h)||!d.t||typeof d.t!=="object"||!d.p||!d.p.id)throw 0;hist=d.h.slice(-30).map(x=>({s:+x.s||0,n:+x.n||1,t:String(x.t),l:String(x.l),u:x.u==="math"?"math":"py",d:+x.d||0}));topics=d.t;best=+d.b||0;prof={id:String(d.p.id).slice(0,8),name:String(d.p.name||"Guest").slice(0,24),since:+d.p.since||Date.now(),n:+d.p.n||0,set:!!d.p.set};sv();renderProfile();upd();pm("Profile restored.")}catch(_){pm("This code is not valid.")}};
 document.getElementById("prst").onclick=()=>{if(confirm("Delete this guest profile and all saved progress?")){hist=[];topics={};best=0;prof=newGuest();sv();renderProfile();upd();pm("New guest profile created.")}};
 sv();updProf();
 // ===== CALCULATOR: cv=number on screen, pv=previous number, op=pending operator, fresh=next digit starts a new number =====
