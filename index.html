@@ -84,9 +84,9 @@ nav button{font:600 1rem var(--sans);color:var(--ink);background:none;padding:8p
 nav button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 nav .sw{position:relative;width:62px;height:34px;padding:0;background:var(--surface);border:2px solid var(--blue);border-radius:99px;cursor:pointer;transition:background-color .3s}
 .sw .k{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;transition:transform .4s cubic-bezier(.4,0,.2,1)}
-nav .sw{width:58px;height:32px;border-width:3px;overflow:hidden;background:#0b1a2a;box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 25%,transparent),0 0 14px color-mix(in srgb,var(--blue) 55%,transparent),inset 0 3px 6px rgba(0,0,0,.6)}
+nav .sw{width:46px;height:26px;border-width:2px;overflow:hidden;background:#0b1a2a;box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 25%,transparent),0 0 14px color-mix(in srgb,var(--blue) 55%,transparent),inset 0 3px 6px rgba(0,0,0,.6)}
 :root[data-theme="light"] nav .sw{background:linear-gradient(180deg,#e3f3fd,#9fd3f2);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 20%,transparent),inset 0 3px 6px rgba(10,70,120,.25)}
-.sw .k{left:3px;top:2px;width:22px;height:22px;background:none;transform:translateX(24px);box-shadow:0 0 10px color-mix(in srgb,var(--blue) 60%,transparent)}
+.sw .k{left:2px;top:2px;width:18px;height:18px;background:none;transform:translateX(20px);box-shadow:0 0 10px color-mix(in srgb,var(--blue) 60%,transparent)}
 .sw[aria-checked=true] .k{transform:none}
 .sw .dc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .dc .stars{fill:#d6eefc;transition:opacity .4s}
@@ -127,10 +127,6 @@ section[id^="pg-"]:not([hidden]){animation:pg .5s cubic-bezier(.22,1,.36,1)}
 .tk div{height:100%;background:var(--blue)}
 /* ===== MENU LAYOUT: on phones the logo and toggle are on the first row, tabs below. On big screens: logo | tabs | toggle ===== */
 nav{gap:12px 10px}
-.brand{order:1}
-nav .sw{order:2;margin-left:auto}
-.tabs{order:3;flex-basis:100%;flex-wrap:wrap}
-@media (min-width:720px){.tabs{order:2;flex-basis:auto;margin-left:auto}nav .sw{order:3;margin-left:0}}
 .sw .k svg{width:100%;height:100%}
 /* ===== TAB HOVER / CLICK EFFECT: soft blue highlight on hover, solid blue for the open page ===== */
 .tabs a{transition:background-color .25s,border-color .25s,transform .2s}
@@ -202,11 +198,9 @@ h1.ph{font-size:clamp(2rem,5vw,3.4rem)}
 /* ===== GUEST PROFILE + MENU CHIP ===== */
 .av{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;font:800 1.8rem var(--mono);color:var(--bg);flex:none}
 .av.sm{width:34px;height:34px;font-size:1rem}
-.pchip{order:2;margin-left:auto;display:grid;place-items:center;border-radius:50%;text-decoration:none;border:2px solid var(--line);padding:2px;transition:border-color .25s}
+.pchip{display:grid;place-items:center;border-radius:50%;text-decoration:none;border:2px solid var(--line);padding:2px;transition:border-color .25s}
 .pchip:hover{border-color:var(--blue)}
 .pchip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-nav .sw{margin-left:0}
-@media (min-width:720px){.pchip{order:3;margin-left:0}}
 .pcard{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;max-width:760px;margin-bottom:24px}
 .pcard label{display:grid;gap:6px;font-weight:600}
 .pcard input,#pcode{font:400 1rem var(--sans);padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:min(320px,100%)}
@@ -240,7 +234,6 @@ main{padding-bottom:96px}
 .srow select{font:600 .95rem var(--mono);padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .srow input[type=checkbox]{width:22px;height:22px;accent-color:var(--blue);cursor:pointer}
 .gchip{width:38px;height:38px;color:var(--ink);padding:0}
-.pchip+.pchip{margin-left:0}
 .fab[hidden]{display:none}
 /* "Animations off" setting: removes motion everywhere except the timer line */
 .noanim *:not(.fill),.noanim *::before,.noanim *::after{animation:none!important;transition:none!important}
@@ -257,13 +250,45 @@ main{padding-bottom:96px}
 .note{border:2px dashed var(--c3);border-radius:12px;padding:12px 14px;color:var(--muted)}
 .fp{margin:14px 0;padding:14px;border:2px solid var(--blue);border-radius:12px}
 .fp p{margin:0 0 8px}
+/* ===== COMPACT MENU: account icon at the left, small toggle. On phones the pages open from a menu button and the bar hides while scrolling down ===== */
+nav{flex-wrap:nowrap;gap:10px;padding:8px 0}
+.brand{font-size:1.05rem}
+.tabs{margin-left:auto}
+.tg{display:contents}
+.th,.mo{display:none}
+nav .mbtn{display:none;place-items:center;width:34px;height:34px;padding:0;border-radius:10px;border:2px solid var(--line);color:var(--ink)}
+.av.sm{width:30px;height:30px;font-size:.9rem}
+.gchip{width:34px;height:34px}
+.top{transition:transform .3s}
+.top.hide{transform:translateY(-100%)}
+@media (max-width:719px){
+.gchip{margin-left:auto}
+nav .mbtn{display:grid}
+.wrap{padding:0 14px}
+main{padding:24px 16px 96px}
+.tabs{display:none;position:absolute;left:0;right:0;top:100%;margin:0;flex-direction:column;gap:14px;padding:14px 16px 18px;background:var(--bg);border-bottom:2px solid var(--line);max-height:70vh;overflow:auto}
+.tabs.open{display:flex}
+.tg{display:flex;flex-wrap:wrap;gap:8px}
+.th{display:block;flex-basis:100%;font:700 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mo{display:inline-block}
+}
 /* Turn animations off for people who prefer reduced motion */
 @media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
 </style>
 </head>
 <body>
 <header class="top"><!-- TOP MENU: each tab link changes the URL hash (#about, #quiz, #progress, #submit) and the JS function route() shows that page -->
-<div class="wrap"><nav aria-label="Main"><a class="brand" href="#home">quizcode<span>.py</span></a><a class="pchip gchip" id="gchip" href="#settings" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></a><a class="pchip" id="pchip" href="#profile" aria-label="Guest profile"><span class="av sm"></span></a><button id="tgl" class="sw" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode"><svg class="dc" viewBox="0 0 72 34" aria-hidden="true"><g class="stars"><circle cx="12" cy="10" r="1.5"/><circle cx="22" cy="20" r="1.2"/><circle cx="16" cy="26" r="1"/><circle cx="30" cy="9" r="1"/><circle cx="36" cy="25" r="1.2"/><path d="M8 17h14M14 13h10M20 23h10"/></g><g class="clouds"><ellipse cx="52" cy="23" rx="9" ry="4"/><ellipse cx="58" cy="18" rx="6" ry="4"/><ellipse cx="46" cy="19" rx="5" ry="3"/></g></svg><span class="k"></span></button><div class="tabs"><a href="#home" data-p="home">Home</a><a href="#quiz" data-p="quiz">Python</a><a href="#maths" data-p="maths">Maths</a><a href="#progress" data-p="progress">Progress</a><a href="#feed" data-p="feed">Feed</a><a href="#submit" data-p="submit">Submit</a><a href="#feedback" data-p="feedback">Feedback</a><a href="#about" data-p="about">About</a></div></nav></div></header>
+<div class="wrap"><nav aria-label="Main">
+<!-- Order: account icon (left), logo, page list, settings, theme toggle, menu button (phones only) -->
+<a class="pchip" id="pchip" href="#profile" aria-label="Guest profile"><span class="av sm"></span></a><a class="brand" href="#home">quizcode<span>.py</span></a>
+<div class="tabs" id="tabs">
+<div class="tg"><span class="th">Learn</span><a href="#home" data-p="home">Home</a><a href="#quiz" data-p="quiz">Python</a><a href="#maths" data-p="maths">Maths</a></div>
+<div class="tg"><span class="th">You</span><a href="#progress" data-p="progress">Progress</a><a href="#feed" data-p="feed">Feed</a></div>
+<div class="tg"><span class="th">Community</span><a href="#submit" data-p="submit">Submit</a><a href="#feedback" data-p="feedback">Feedback</a></div>
+<div class="tg"><span class="th">Info</span><a href="#about" data-p="about">About</a><a class="mo" href="#policies" data-p="policies">Policies</a></div>
+</div>
+<a class="pchip gchip" id="gchip" href="#settings" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></a><button id="tgl" class="sw" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode"><svg class="dc" viewBox="0 0 72 34" aria-hidden="true"><g class="stars"><circle cx="12" cy="10" r="1.5"/><circle cx="22" cy="20" r="1.2"/><circle cx="16" cy="26" r="1"/><circle cx="30" cy="9" r="1"/><circle cx="36" cy="25" r="1.2"/><path d="M8 17h14M14 13h10M20 23h10"/></g><g class="clouds"><ellipse cx="52" cy="23" rx="9" ry="4"/><ellipse cx="58" cy="18" rx="6" ry="4"/><ellipse cx="46" cy="19" rx="5" ry="3"/></g></svg><span class="k"></span></button><button class="mbtn" id="mbtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="tabs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</nav></div></header>
 <main>
 
 <!-- HOME PAGE (default): hero, numbers, features, topic shortcuts and call-to-action -->
@@ -584,44 +609,44 @@ let app=document.getElementById("app");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 // Draw the current question and options, then start the 45 second timer
 function show(){
-done=false;t=T;const q=Q[i];
-app.innerHTML=`<div class="bar"><span>Question ${i+1} of ${Q.length}: ${q.t} (${q.l})</span><span class="timer" id="tm">${T?T+"s":"No timer"}</span></div>
-<div class="track"><div class="fill" id="fl"></div></div>
-<pre>${esc(q.c)}</pre><p class="q">${sub==="math"?"What is the answer?":"What does this print?"}</p>
-<div class="opts">${q.o.map((x,k)=>`<button class="opt" data-k="${k}">${esc(x)}</button>`).join("")}</div>
-<p class="why" id="why"></p><div id="nx"><button class="btn alt" id="sk">Skip</button></div>`;
-app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
-document.getElementById("sk").onclick=()=>{clearInterval(tick);if(i===Q.length-1)end();else{i++;show()}};
-clearInterval(tick);
-if(T)requestAnimationFrame(()=>{document.getElementById("fl").style.width="0%";document.getElementById("fl").style.transitionDuration=T+"s"});
-if(T)tick=setInterval(()=>{t--;const e=document.getElementById("tm");if(e)e.textContent=Math.max(t,0)+"s";if(t<=0)pick(-1)},1000);
+ done=false;t=T;const q=Q[i];
+ app.innerHTML=`<div class="bar"><span>Question ${i+1} of ${Q.length}: ${q.t} (${q.l})</span><span class="timer" id="tm">${T?T+"s":"No timer"}</span></div>
+ <div class="track"><div class="fill" id="fl"></div></div>
+ <pre>${esc(q.c)}</pre><p class="q">${sub==="math"?"What is the answer?":"What does this print?"}</p>
+ <div class="opts">${q.o.map((x,k)=>`<button class="opt" data-k="${k}">${esc(x)}</button>`).join("")}</div>
+ <p class="why" id="why"></p><div id="nx"><button class="btn alt" id="sk">Skip</button></div>`;
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+ document.getElementById("sk").onclick=()=>{clearInterval(tick);if(i===Q.length-1)end();else{i++;show()}};
+ clearInterval(tick);
+ if(T)requestAnimationFrame(()=>{document.getElementById("fl").style.width="0%";document.getElementById("fl").style.transitionDuration=T+"s"});
+ if(T)tick=setInterval(()=>{t--;const e=document.getElementById("tm");if(e)e.textContent=Math.max(t,0)+"s";if(t<=0)pick(-1)},1000);
 }
 // Runs when an option is clicked (k = option number, -1 means time ran out). Checks the answer, updates score, streak and topic stats, shows the explanation
 function pick(k){
-if(done)return;done=true;clearInterval(tick);
-const q=Q[i];
-if(k===q.a){score++;streak++}else streak=0;beep(k===q.a);
-const tt=topics[q.t]||(topics[q.t]={c:0,n:0});tt.n++;if(k===q.a)tt.c++;sv();
-upd();
-app.querySelectorAll(".opt").forEach((b,n)=>{b.disabled=true;if(n===q.a)b.classList.add("ok");else if(n===k)b.classList.add("bad")});
-const fl=document.getElementById("fl");fl.style.width=getComputedStyle(fl).width;fl.style.transition="none";
-const why=document.getElementById("why"),vd=k===q.a?"Correct.":k<0?"Time's up.":"Not quite.",full=`<b>${vd}</b> Answer: <code>${esc(q.o[q.a])}</code><br>${esc(q.w)}${q.d?"<br><br>"+esc(q.d):""}`;let open=ST.auto;why.innerHTML=open?full:`<b>${vd}</b>`;
-const last=i===Q.length-1;
-document.getElementById("nx").innerHTML=`<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn alt" id="ex">${ST.auto?"Hide":"Show"} explanation</button><button class="btn" id="go">${last?"See my score":"Next question"}</button></div>`;
-document.getElementById("ex").onclick=e=>{open=!open;why.innerHTML=open?full:`<b>${vd}</b>`;e.target.textContent=open?"Hide explanation":"Show explanation"};
-const g=document.getElementById("go");g.onclick=()=>{if(last)end();else{i++;show()}};g.focus();
+ if(done)return;done=true;clearInterval(tick);
+ const q=Q[i];
+ if(k===q.a){score++;streak++}else streak=0;beep(k===q.a);
+ const tt=topics[q.t]||(topics[q.t]={c:0,n:0});tt.n++;if(k===q.a)tt.c++;sv();
+ upd();
+ app.querySelectorAll(".opt").forEach((b,n)=>{b.disabled=true;if(n===q.a)b.classList.add("ok");else if(n===k)b.classList.add("bad")});
+ const fl=document.getElementById("fl");fl.style.width=getComputedStyle(fl).width;fl.style.transition="none";
+ const why=document.getElementById("why"),vd=k===q.a?"Correct.":k<0?"Time's up.":"Not quite.",full=`<b>${vd}</b> Answer: <code>${esc(q.o[q.a])}</code><br>${esc(q.w)}${q.d?"<br><br>"+esc(q.d):""}`;let open=ST.auto;why.innerHTML=open?full:`<b>${vd}</b>`;
+ const last=i===Q.length-1;
+ document.getElementById("nx").innerHTML=`<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn alt" id="ex">${ST.auto?"Hide":"Show"} explanation</button><button class="btn" id="go">${last?"See my score":"Next question"}</button></div>`;
+ document.getElementById("ex").onclick=e=>{open=!open;why.innerHTML=open?full:`<b>${vd}</b>`;e.target.textContent=open?"Hide explanation":"Show explanation"};
+ const g=document.getElementById("go");g.onclick=()=>{if(last)end();else{i++;show()}};g.focus();
 }
 // Result screen: calculates percentage and rank, saves the quiz to history, confetti for 100%, share button
 function end(){
-const R=sub==="math"?["Math Newbie","Number Cruncher","Problem Solver","Math Whiz","Math Ninja","Math Legend"]:["Python Newbie","Script Kiddie","Code Learner","Pythonista","Python Ninja","Python Legend"];const N=Q.length,pc=Math.round(score/N*100),rk=R[Math.round(score/N*5)];
-const msg=pc===100?"Perfect score! Show it off on your story.":pc>=60? `Solid. You know your ${sub==="math"?"maths":"Python"}.`:"Good start. Keep practicing.";
-if(pc>best)best=pc;hist.push({s:score,n:N,t:tp,l:lv,u:sub,d:Date.now()});hist=hist.slice(-30);prof.n=(prof.n||0)+1;sv();
-upd();if(pc===100)boom();
-app.innerHTML=`<div class="res"><p>Your score</p><b>${score}/${Q.length}</b><p class="rk">${rk}</p><p>${msg}</p>${ST.askfeed?`<div class="fp" id="fp"><p>Post your score to the Feed as <b>${esc(prof.name)}</b>?</p><button class="btn alt" id="fy" type="button">Yes, post</button> <button class="btn" id="fn" type="button">No thanks</button></div>`:""}<button class="btn" id="re">Play again</button> <button class="btn alt" id="shr">Share score</button></div>`;
-document.getElementById("re").onclick=newRound;
-// Feed prompt: Yes posts the score, No just closes the box
-const fy=document.getElementById("fy");if(fy){fy.onclick=async()=>{fy.disabled=true;document.getElementById("fp").innerHTML=await sendScore(score,N,rk)};document.getElementById("fn").onclick=()=>document.getElementById("fp").remove()}
-document.getElementById("shr").onclick=async e=>{const tx=`I scored ${score}/${N} on quizcode.py and got the rank ${rk}! Can you beat me? ${location.origin}/#${sub==="math"?"maths":"quiz"}`;try{if(navigator.share)await navigator.share({text:tx});else{await navigator.clipboard.writeText(tx);e.target.textContent="Copied!"}}catch(_){}};
+ const R=sub==="math"?["Math Newbie","Number Cruncher","Problem Solver","Math Whiz","Math Ninja","Math Legend"]:["Python Newbie","Script Kiddie","Code Learner","Pythonista","Python Ninja","Python Legend"];const N=Q.length,pc=Math.round(score/N*100),rk=R[Math.round(score/N*5)];
+ const msg=pc===100?"Perfect score! Show it off on your story.":pc>=60? `Solid. You know your ${sub==="math"?"maths":"Python"}.`:"Good start. Keep practicing.";
+ if(pc>best)best=pc;hist.push({s:score,n:N,t:tp,l:lv,u:sub,d:Date.now()});hist=hist.slice(-30);prof.n=(prof.n||0)+1;sv();
+ upd();if(pc===100)boom();
+ app.innerHTML=`<div class="res"><p>Your score</p><b>${score}/${Q.length}</b><p class="rk">${rk}</p><p>${msg}</p>${ST.askfeed?`<div class="fp" id="fp"><p>Post your score to the Feed as <b>${esc(prof.name)}</b>?</p><button class="btn alt" id="fy" type="button">Yes, post</button> <button class="btn" id="fn" type="button">No thanks</button></div>`:""}<button class="btn" id="re">Play again</button> <button class="btn alt" id="shr">Share score</button></div>`;
+ document.getElementById("re").onclick=newRound;
+ // Feed prompt: Yes posts the score, No just closes the box
+ const fy=document.getElementById("fy");if(fy){fy.onclick=async()=>{fy.disabled=true;document.getElementById("fp").innerHTML=await sendScore(score,N,rk)};document.getElementById("fn").onclick=()=>document.getElementById("fp").remove()}
+ document.getElementById("shr").onclick=async e=>{const tx=`I scored ${score}/${N} on quizcode.py and got the rank ${rk}! Can you beat me? ${location.origin}/#${sub==="math"?"maths":"quiz"}`;try{if(navigator.share)await navigator.share({text:tx});else{await navigator.clipboard.writeText(tx);e.target.textContent="Copied!"}}catch(_){}};
 }
 // Page switcher: reads the URL hash and shows only that page. The quiz resets to the start screen when you leave it
 function route(){if(ST.anim&&document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.startViewTransition(routeNow);else routeNow()}
@@ -658,7 +683,6 @@ if(location.hash==="#progress")render();
 // Start screen of the quiz: shows how many questions match and a Start button. The timer does not start until the button is clicked
 function showStart(){clearInterval(tick);upd();const n=cb().filter(q=>(tp==="All"||q.t===tp)&&(lv==="All"||q.l===lv)).length;
 app.innerHTML=n?`<div class="res"><p>Pick a topic and level above, then press start.</p><p>${n} question${n>1?"s":""} available. The timer starts only when you press the button.</p><button class="btn" id="st">Start quiz</button></div>`:`<div class="res"><p>No questions for this mix yet. Try another topic or level.</p></div>`;
-const b=document.getElementById("st");if(b)b.onclick=newRound}
 // Look for the button inside the open quiz card only (the Python and Maths pages both have a Start button)
 const b=app.querySelector("#st");if(b)b.onclick=newRound}
 // Switch between dark and light theme, update the toggle icon and remember the choice
@@ -743,6 +767,15 @@ function avc(id){return["var(--blue)","var(--yellow)","var(--c3)"][[...String(id
 // Draw the Feed page. All text from the database goes through esc() so nobody can inject code
 async function renderFeed(){const el=document.getElementById("flist");el.textContent="Loading...";document.getElementById("fnote").hidden=!!FEED_URL;try{const f=document.getElementById("ffil").value,a=(await feedGet()).filter(x=>f==="all"||x.subject===f);el.innerHTML=a.length?a.map(x=>`<div class="post"><span class="av sm" style="background:${avc(x.gid)}">${esc(String(x.name)[0]||"G").toUpperCase()}</span><div><b>${esc(String(x.name))}</b> <small>#${esc(String(x.gid))}, ${ago(x.created_at)}</small><p>scored <b>${+x.score}/${+x.total}</b> (${Math.round(x.score/x.total*100)}%) in ${x.subject==="math"?"Maths":"Python"}, ${esc(String(x.topic))}, ${esc(String(x.level))}</p><span class="lvl">${esc(String(x.rank))}</span></div></div>`).join(""):"No posts yet. Play a quiz and post your score!"}catch(_){el.textContent="Could not load the feed. Try again."}}
 document.getElementById("ffil").onchange=renderFeed;document.getElementById("fref").onclick=renderFeed;
+// ===== PHONE MENU: the page list opens under the top bar and closes after you choose a page. The bar hides while scrolling down =====
+const mBtn=document.getElementById("mbtn"),tBar=document.getElementById("tabs");
+function menu(o){tBar.classList.toggle("open",o);mBtn.setAttribute("aria-expanded",o);mBtn.setAttribute("aria-label",o?"Close menu":"Open menu")}
+mBtn.onclick=()=>menu(!tBar.classList.contains("open"));
+tBar.onclick=e=>{if(e.target.closest("a"))menu(false)};
+addEventListener("hashchange",()=>menu(false));
+addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
+document.addEventListener("click",e=>{if(!e.target.closest("nav"))menu(false)});
+let lastY=0;addEventListener("scroll",()=>{const y=scrollY;document.querySelector(".top").classList.toggle("hide",innerWidth<720&&y>lastY&&y>80&&!tBar.classList.contains("open"));lastY=y},{passive:true});
 // Clicking the logo goes to the Home page. If already there, scroll to the top
 document.querySelector(".brand").onclick=()=>{if(!location.hash||location.hash==="#home")scrollTo({top:0,behavior:"smooth"})};
 // Show the quiz start screen when the page loads
