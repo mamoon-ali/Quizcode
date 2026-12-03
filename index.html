@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='22' font-weight='700' text-anchor='middle' fill='%2300bfff'%3Eq.py%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b1e'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='22' font-weight='700' text-anchor='middle' fill='%238b7bff'%3Eq.py%3C/text%3E%3C/svg%3E">
 <title>quizcode.py – daily Python quiz</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* ===== THEME COLORS (dark is default). Change colors here. --blue is the sky blue accent ===== */
-:root{--bg:#000;--surface:#0a0f14;--ink:#fff;--muted:#a9bcc8;--blue:#00bfff;--yellow:#00bfff;--ok:#4be08a;--bad:#ff7b72;--line:#1f3442;
+/* ===== THEME COLORS (dark is default). Tri-color palette: --blue = violet, --yellow = teal, --c3 = coral. Change colors here ===== */
+:root{--bg:#0a0b1e;--surface:#12132e;--ink:#fff;--muted:#a9acd4;--blue:#8b7bff;--yellow:#22e0b8;--c3:#ff7a59;--ok:#4be08a;--bad:#ff7b72;--line:#2a2c55;
 --sans:"Bricolage Grotesque",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 /* ===== BASIC PAGE LAYOUT ===== */
@@ -74,23 +74,23 @@ li{margin:6px 0}
 /* ===== QUIZ PAGE: score chips, rank text and confetti ===== */
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;font:.9rem var(--mono)}
 .chips span{border:2px solid var(--line);border-radius:99px;padding:4px 12px}
-.rk{font:700 1.3rem var(--mono);color:var(--blue);margin:0}
+.rk{font:700 1.3rem var(--mono);color:var(--c3);margin:0}
 .cf{position:fixed;top:-14px;width:9px;height:14px;z-index:20;pointer-events:none;animation:fall 2.4s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(var(--r))}}
 /* ===== LIGHT THEME: only the colors change when data-theme="light" ===== */
-:root[data-theme="light"]{--bg:#fff;--surface:#f3f9fd;--ink:#0a1620;--muted:#4a6272;--blue:#0077b6;--yellow:#00bfff;--ok:#1b7a43;--bad:#b3261e;--line:#cfdde6;color-scheme:light}
+:root[data-theme="light"]{--bg:#fff;--surface:#f6f4ff;--ink:#14122e;--muted:#5a5878;--blue:#5b3df5;--yellow:#12c9a4;--c3:#e8502f;--ok:#1b7a43;--bad:#b3261e;--line:#dcd9f5;color-scheme:light}
 /* ===== THEME TOGGLE SWITCH (sun / moon slider) ===== */
 nav button{font:600 1rem var(--sans);color:var(--ink);background:none;padding:8px 16px;border-radius:99px;border:2px solid var(--blue);cursor:pointer}
 nav button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 nav .sw{position:relative;width:62px;height:34px;padding:0;background:var(--surface);border:2px solid var(--blue);border-radius:99px;cursor:pointer;transition:background-color .3s}
 .sw .k{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;transition:transform .4s cubic-bezier(.4,0,.2,1)}
-nav .sw{width:58px;height:32px;border-width:3px;overflow:hidden;background:#06121a;box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 25%,transparent),0 0 14px color-mix(in srgb,var(--blue) 55%,transparent),inset 0 3px 6px rgba(0,0,0,.6)}
-:root[data-theme="light"] nav .sw{background:linear-gradient(180deg,#d9f2ff,#8fd6ff);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 20%,transparent),inset 0 3px 6px rgba(0,60,100,.25)}
+nav .sw{width:58px;height:32px;border-width:3px;overflow:hidden;background:#0e0a24;box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 25%,transparent),0 0 14px color-mix(in srgb,var(--blue) 55%,transparent),inset 0 3px 6px rgba(0,0,0,.6)}
+:root[data-theme="light"] nav .sw{background:linear-gradient(180deg,#efe9ff,#b9a9ff);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 20%,transparent),inset 0 3px 6px rgba(40,20,120,.25)}
 .sw .k{left:3px;top:2px;width:22px;height:22px;background:none;transform:translateX(24px);box-shadow:0 0 10px color-mix(in srgb,var(--blue) 60%,transparent)}
 .sw[aria-checked=true] .k{transform:none}
 .sw .dc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.dc .stars{fill:#bfeaff;transition:opacity .4s}
-.dc .stars path{fill:none;stroke:#6fd0ff;stroke-width:1.4;stroke-linecap:round}
+.dc .stars{fill:#d8fff6;transition:opacity .4s}
+.dc .stars path{fill:none;stroke:#22e0b8;stroke-width:1.4;stroke-linecap:round}
 .dc .clouds{fill:#fff;opacity:0;transition:opacity .4s}
 .sw[aria-checked=true] .stars{opacity:0}
 .sw[aria-checked=true] .clouds{opacity:1}
@@ -140,7 +140,7 @@ nav .sw{order:2;margin-left:auto}
 /* ===== PAGE CHANGE: smooth crossfade between pages (browsers that support View Transitions) ===== */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
 /* ===== WEBSITE LAYOUT: full-width sticky top bar, wide content, hero, cards grid, quiz sidebar ===== */
-body{background-image:radial-gradient(60rem 28rem at 85% -8%,color-mix(in srgb,var(--blue) 20%,transparent),transparent);background-repeat:no-repeat}
+body{background-image:radial-gradient(60rem 28rem at 85% -8%,color-mix(in srgb,var(--blue) 22%,transparent),transparent),radial-gradient(45rem 26rem at -5% 55%,color-mix(in srgb,var(--yellow) 12%,transparent),transparent);background-repeat:no-repeat}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 nav{margin:0;padding:12px 0}
@@ -169,14 +169,14 @@ pre{font-size:1.15rem}
 .opt{font-size:1.1rem;padding:14px 18px}
 }
 /* ===== EXTRAS: gradient text, numbers, feature cards, topic chips, call-to-action band, policies ===== */
-em.gt{font-style:normal;background:linear-gradient(90deg,var(--blue),#7fe0ff,var(--blue));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+em.gt{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--c3),var(--yellow),var(--blue));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
 @keyframes shine{to{background-position:300% 0}}
 h1.ph{font-size:clamp(2rem,5vw,3.4rem)}
-.eyebrow{font:700 .9rem var(--mono);color:var(--blue);margin:0 0 12px;letter-spacing:.08em;text-transform:uppercase}
+.eyebrow{font:700 .9rem var(--mono);color:var(--c3);margin:0 0 12px;letter-spacing:.08em;text-transform:uppercase}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .stats4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:48px}
 .stat,.feat{position:relative;border:2px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--surface);color:var(--muted)}
-.stat b{display:block;font:800 2.4rem var(--mono);color:var(--blue)}
+.stat b{display:block;font:800 2.4rem var(--mono);color:var(--c3)}
 .feat h3{margin:0 0 6px;color:var(--ink);font-size:1.2rem}
 .feat p{margin:0}
 .sec{margin-top:56px}
@@ -197,22 +197,48 @@ h1.ph{font-size:clamp(2rem,5vw,3.4rem)}
 .rv:nth-child(2){transition-delay:.08s}
 .rv:nth-child(3){transition-delay:.16s}
 .rv:nth-child(4){transition-delay:.24s}
-/* Light spot that follows the pointer inside cards */
 .blk,.card{position:relative}
-.stat::after,.feat::after,.blk::after,.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--blue) 18%,transparent),transparent)}
-.stat:hover::after,.feat:hover::after,.blk:hover::after,.card:hover::after{opacity:1}
-/* Pointer glow and ring (created by JavaScript) */
-.glow{position:fixed;left:0;top:0;width:400px;height:400px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--blue) 24%,transparent),transparent 65%)}
-.ring{position:fixed;left:0;top:0;width:28px;height:28px;border:2px solid var(--blue);border-radius:50%;pointer-events:none;z-index:50;transition:width .2s,height .2s,margin .2s,background-color .2s}
-.ring.big{width:48px;height:48px;margin:-10px 0 0 -10px;background:color-mix(in srgb,var(--blue) 15%,transparent)}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}em.gt{animation:none}}
+/* ===== GUEST PROFILE + MENU CHIP ===== */
+.av{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;font:800 1.8rem var(--mono);color:var(--bg);flex:none}
+.av.sm{width:34px;height:34px;font-size:1rem}
+.pchip{order:2;margin-left:auto;display:grid;place-items:center;border-radius:50%;text-decoration:none;border:2px solid var(--line);padding:2px;transition:border-color .25s}
+.pchip:hover{border-color:var(--blue)}
+.pchip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+nav .sw{margin-left:0}
+@media (min-width:720px){.pchip{order:3;margin-left:0}}
+.pcard{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;max-width:760px;margin-bottom:24px}
+.pcard label{display:grid;gap:6px;font-weight:600}
+.pcard input,#pcode{font:400 1rem var(--sans);padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:min(320px,100%)}
+#pcode{display:block;width:100%;font:400 .85rem var(--mono);min-height:90px;margin:10px 0}
+.pcard .btn{margin-top:10px}
+.pcard code{font-family:var(--mono);color:var(--blue)}
+.pcard p{margin:10px 0 0}
+.lvl{display:inline-block;padding:2px 12px;border-radius:99px;background:var(--c3);color:#000;font:700 .85rem var(--mono)}
+#pg-profile .stats4{margin:0 0 24px}
+main{padding-bottom:96px}
+/* ===== CALCULATOR (floating, bottom right) ===== */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:54px;height:54px;border-radius:50%;border:0;background:var(--yellow);color:#000;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .2s}
+.fab:hover{transform:scale(1.08)}
+.fab:focus-visible,.calc button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.calc{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:40;width:min(290px,calc(100vw - 32px));padding:14px;background:var(--surface);border:2px solid var(--blue);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.4);animation:pg .25s ease}
+.cd{background:var(--bg);border-radius:10px;padding:10px 12px;text-align:right;margin-bottom:10px;min-height:68px;font-family:var(--mono)}
+.cd small{display:block;color:var(--muted);min-height:1.2em}
+.cd span{font-size:1.8rem;font-weight:700;word-break:break-all}
+.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ckeys button{font:700 1.1rem var(--mono);padding:12px 0;border:0;border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;transition:transform .1s,filter .2s}
+.ckeys button:hover{filter:brightness(1.25)}
+.ckeys button:active{transform:scale(.94)}
+.ckeys .op{background:var(--yellow);color:#000}
+.ckeys .eq{background:var(--blue);color:var(--bg)}
+.ckeys .cl{background:var(--c3);color:#000}
 /* Turn animations off for people who prefer reduced motion */
 @media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
 </style>
 </head>
 <body>
 <header class="top"><!-- TOP MENU: each tab link changes the URL hash (#about, #quiz, #progress, #submit) and the JS function route() shows that page -->
-<div class="wrap"><nav aria-label="Main"><a class="brand" href="#home">quizcode<span>.py</span></a><button id="tgl" class="sw" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode"><svg class="dc" viewBox="0 0 72 34" aria-hidden="true"><g class="stars"><circle cx="12" cy="10" r="1.5"/><circle cx="22" cy="20" r="1.2"/><circle cx="16" cy="26" r="1"/><circle cx="30" cy="9" r="1"/><circle cx="36" cy="25" r="1.2"/><path d="M8 17h14M14 13h10M20 23h10"/></g><g class="clouds"><ellipse cx="52" cy="23" rx="9" ry="4"/><ellipse cx="58" cy="18" rx="6" ry="4"/><ellipse cx="46" cy="19" rx="5" ry="3"/></g></svg><span class="k"></span></button><div class="tabs"><a href="#home" data-p="home">Home</a><a href="#quiz" data-p="quiz">Quiz</a><a href="#progress" data-p="progress">Progress</a><a href="#submit" data-p="submit">Submit</a><a href="#feedback" data-p="feedback">Feedback</a><a href="#about" data-p="about">About</a></div></nav></div></header>
+<div class="wrap"><nav aria-label="Main"><a class="brand" href="#home">quizcode<span>.py</span></a><a class="pchip" id="pchip" href="#profile" aria-label="Guest profile"><span class="av sm"></span></a><button id="tgl" class="sw" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode"><svg class="dc" viewBox="0 0 72 34" aria-hidden="true"><g class="stars"><circle cx="12" cy="10" r="1.5"/><circle cx="22" cy="20" r="1.2"/><circle cx="16" cy="26" r="1"/><circle cx="30" cy="9" r="1"/><circle cx="36" cy="25" r="1.2"/><path d="M8 17h14M14 13h10M20 23h10"/></g><g class="clouds"><ellipse cx="52" cy="23" rx="9" ry="4"/><ellipse cx="58" cy="18" rx="6" ry="4"/><ellipse cx="46" cy="19" rx="5" ry="3"/></g></svg><span class="k"></span></button><div class="tabs"><a href="#home" data-p="home">Home</a><a href="#quiz" data-p="quiz">Quiz</a><a href="#progress" data-p="progress">Progress</a><a href="#submit" data-p="submit">Submit</a><a href="#feedback" data-p="feedback">Feedback</a><a href="#about" data-p="about">About</a></div></nav></div></header>
 <main>
 
 <!-- HOME PAGE (default): hero, numbers, features, topic shortcuts and call-to-action -->
@@ -289,7 +315,7 @@ h1.ph{font-size:clamp(2rem,5vw,3.4rem)}
 <p class="lead">Last updated: 2 December 2026</p>
 <div class="grid">
 <div class="blk rv"><h2>Privacy Policy</h2><ul>
-<li>We do not ask you to create an account or a password.</li>
+<li>We do not ask you to create an account or a password. Your guest profile (a random ID and the name you choose) is stored only in your browser.</li>
 <li>Your scores, progress and theme choice are saved only in your own browser. We cannot see them. Clearing your browser data or using Reset progress removes them.</li>
 <li>If you use the Submit or Feedback form, the details you type (name, handle, email, message) are sent to us through Formspree. We use them only to review your quiz or feedback.</li>
 <li>Vercel (hosting), Formspree (forms) and Google Fonts (fonts) may process basic technical data, such as your IP address, under their own policies.</li>
@@ -305,6 +331,15 @@ h1.ph{font-size:clamp(2rem,5vw,3.4rem)}
 <li>By submitting, you allow us to use your quiz in our reels, posts and on this website. You can ask us to remove it later.</li></ul></div>
 <div class="blk rv"><h2>Contact</h2><p>Message us using the Instagram or Telegram buttons in the footer, or use the Feedback page.</p></div>
 </div>
+</section>
+
+<!-- PROFILE PAGE: guest profile stored in this browser (no login). Logic: newGuest(), renderProfile(), backup code -->
+<section id="pg-profile" hidden>
+<h1 class="ph">Guest profile</h1>
+<p class="lead">No sign-up needed. Your guest profile and progress stay in this browser. Use a backup code to move them to another device.</p>
+<div class="card pcard"><div class="av" id="pav"></div><div><label>Display name<input id="pname" maxlength="24"></label><button class="btn" id="psave" type="button">Save name</button><p>Level: <span class="lvl" id="plv"></span></p><p>Guest ID: <code id="pid"></code>, since <span id="psince"></span></p><p id="pmsg" role="status"></p></div></div>
+<div class="stats4" id="pstats"></div>
+<div class="card pcard" style="display:block"><h2 style="margin-top:0">Backup code</h2><p>Create a code to save your progress, or paste a code to restore it.</p><textarea id="pcode" aria-label="Backup code"></textarea><div class="btns"><button class="btn alt" id="pexp" type="button">Create and copy code</button><button class="btn" id="pimp" type="button">Restore from code</button><button class="btn" id="prst" type="button">Reset profile</button></div></div>
 </section>
 
 <!-- SUBMIT PAGE: form data goes to Formspree and arrives in your email -->
@@ -356,6 +391,9 @@ h1.ph{font-size:clamp(2rem,5vw,3.4rem)}
 <div class="fl"><a href="#policies">Policies</a><a href="#feedback">Feedback</a></div>
 </footer>
 </main>
+<!-- CALCULATOR: floating button (bottom right) + panel. Logic is in the JS functions calcKey(), cmp(), cdisp() -->
+<button class="fab" id="cfab" type="button" aria-expanded="false" aria-controls="calc" aria-label="Open calculator"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></button>
+<div class="calc" id="calc" hidden role="dialog" aria-label="Calculator"><div class="cd"><small id="cprev"></small><span id="cval">0</span></div><div class="ckeys" id="ckeys"></div></div>
 <!-- ===== JAVASCRIPT STARTS HERE ===== -->
 <script>
 // ===== QUESTION BANK. c=code, o=options, a=index of correct option (0,1,2), w=short reason, d=detailed explanation, t=topic, l=level. Add new questions in this list =====
@@ -421,9 +459,12 @@ const T=45;let i=0,score=0,t=T,tick=null,done=false,Q=[];
 // Topic and level lists used by the dropdowns and the progress page
 const TP=["Basics","Strings","Lists","Loops","Functions","OOP"],LV=["Beginner","Intermediate","Advanced"];
 // Load saved progress from the browser. hist=past quizzes, topics=accuracy per topic, best=best %, tp/lv=selected filters
-let streak=0,best=0,hist=[],topics={},tp="All",lv="All";try{const s=JSON.parse(localStorage.getItem("qprog")||"{}");hist=s.h||[];topics=s.t||{};best=s.b||0}catch(e){}
+// prof = guest profile {id,name,since,n=quizzes played,set=name chosen by user}. Created automatically on the first visit
+let streak=0,best=0,hist=[],topics={},prof=null,tp="All",lv="All";try{const s=JSON.parse(localStorage.getItem("qprog")||"{}");hist=s.h||[];topics=s.t||{};best=s.b||0;prof=s.p||null}catch(e){}
+function newGuest(){const id=Math.random().toString(36).slice(2,8).toUpperCase();return{id,name:"Guest "+id,since:Date.now()}}
+if(!prof||!prof.id)prof=newGuest();
 // Save progress to the browser (localStorage)
-function sv(){try{localStorage.setItem("qprog",JSON.stringify({h:hist,t:topics,b:best}))}catch(e){}}
+function sv(){try{localStorage.setItem("qprog",JSON.stringify({h:hist,t:topics,b:best,p:prof}))}catch(e){}}
 // Update the "Best" and "Streak" chips
 function upd(){document.getElementById("best").textContent="Best: "+best+"%";document.getElementById("strk").textContent="Streak: "+streak+(streak>=3?" \uD83D\uDD25":"")}
 // Shuffle helper: returns a randomly ordered copy of an array
@@ -467,7 +508,7 @@ function pick(k){
 function end(){
  const R=["Python Newbie","Script Kiddie","Code Learner","Pythonista","Python Ninja","Python Legend"];const N=Q.length,pc=Math.round(score/N*100),rk=R[Math.round(score/N*5)];
  const msg=pc===100?"Perfect score! Show it off on your story.":pc>=60?"Solid. You know your Python.":"Good start. Keep practicing.";
- if(pc>best)best=pc;hist.push({s:score,n:N,t:tp,l:lv,d:Date.now()});hist=hist.slice(-30);sv();
+ if(pc>best)best=pc;hist.push({s:score,n:N,t:tp,l:lv,d:Date.now()});hist=hist.slice(-30);prof.n=(prof.n||0)+1;sv();
  upd();if(pc===100)boom();
  app.innerHTML=`<div class="res"><p>Your score</p><b>${score}/${Q.length}</b><p class="rk">${rk}</p><p>${msg}</p><button class="btn" id="re">Play again</button> <button class="btn alt" id="shr">Share score</button></div>`;
  document.getElementById("re").onclick=newRound;
@@ -475,10 +516,10 @@ function end(){
 }
 // Page switcher: reads the URL hash and shows only that page. The quiz resets to the start screen when you leave it
 function route(){if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.startViewTransition(routeNow);else routeNow()}
-function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p!=="quiz")showStart();if(p==="home")document.querySelectorAll(".stat b").forEach(countUp);scrollTo(0,0)}
+function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p!=="quiz")showStart();if(p==="home")document.querySelectorAll(".stat b").forEach(countUp);scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 // Confetti animation for a perfect score
-function boom(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#00bfff","#7fd8ff","#4be08a"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+function boom(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#8b7bff","#22e0b8","#ff7a59"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
 // Python tips: one tip is chosen by the day number, so it changes daily
 const TIPS=["Use enumerate() to get the index and the value in a loop.","f-strings make formatting easy: f'Hi {name}'.","List comprehension: [x * 2 for x in nums] builds a list in one line.","zip() lets you loop over two lists together.","set() removes duplicates from a list.","Use with open(...) so the file closes automatically.","dict.get(key, default) avoids a KeyError."];
 document.getElementById("tip").textContent=TIPS[Math.floor(Date.now()/864e5)%TIPS.length];
@@ -506,7 +547,7 @@ function showStart(){clearInterval(tick);upd();const n=BANK.filter(q=>(tp==="All
 app.innerHTML=n?`<div class="res"><p>Pick a topic and level above, then press start.</p><p>${n} question${n>1?"s":""} available. The timer starts only when you press the button.</p><button class="btn" id="st">Start quiz</button></div>`:`<div class="res"><p>No questions for this mix yet. Try another topic or level.</p></div>`;
 const b=document.getElementById("st");if(b)b.onclick=newRound}
 // Switch between dark and light theme, update the toggle icon and remember the choice
-function theme(t){document.documentElement.setAttribute("data-theme",t);const b=document.getElementById("tgl");b.setAttribute("aria-checked",t==="light");b.setAttribute("aria-label",t==="light"?"Switch to dark mode":"Switch to light mode");b.querySelector(".k").innerHTML=t==="light"?'<svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="13" fill="#ffd54a"/><circle cx="14" cy="14" r="7.5" fill="#fff3b0"/></svg>':'<svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="13" fill="#e6f7ff"/><circle cx="18.5" cy="12" r="5" fill="#06121a"/><circle cx="20" cy="10.3" r="1.5" fill="#fff"/></svg>';try{localStorage.setItem("qtheme",t)}catch(e){}}
+function theme(t){document.documentElement.setAttribute("data-theme",t);const b=document.getElementById("tgl");b.setAttribute("aria-checked",t==="light");b.setAttribute("aria-label",t==="light"?"Switch to dark mode":"Switch to light mode");b.querySelector(".k").innerHTML=t==="light"?'<svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="13" fill="#ffd54a"/><circle cx="14" cy="14" r="7.5" fill="#fff3b0"/></svg>':'<svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="13" fill="#f1edff"/><circle cx="18.5" cy="12" r="5" fill="#0e0a24"/><circle cx="20" cy="10.3" r="1.5" fill="#fff"/></svg>';try{localStorage.setItem("qtheme",t)}catch(e){}}
 let th="dark";try{th=localStorage.getItem("qtheme")||"dark"}catch(e){}
 theme(th);
 document.getElementById("tgl").onclick=()=>theme(document.documentElement.getAttribute("data-theme")==="light"?"dark":"light");
@@ -528,12 +569,40 @@ document.getElementById("fbf").onsubmit=async e=>{e.preventDefault();const f=e.t
 // Scroll reveal: elements with class "rv" fade and slide in when they come into view
 const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12}):null;
 document.querySelectorAll(".rv").forEach(el=>io?io.observe(el):el.classList.add("in"));
-// Pointer follow (only for mouse devices): a soft glow and a ring trail the cursor, cards get a light spot under it
-if(matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
-const g=document.createElement("div"),r=document.createElement("div");g.className="glow";r.className="ring";document.body.append(g,r);
-let x=innerWidth/2,y=innerHeight/2,gx=x,gy=y,rx=x,ry=y;
-addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY;const el=e.target;r.classList.toggle("big",!!(el.closest&&el.closest("a,button,select,input,textarea,label")));const c=el.closest&&el.closest(".blk,.feat,.card,.stat");if(c){const b=c.getBoundingClientRect();c.style.setProperty("--mx",(x-b.left)+"px");c.style.setProperty("--my",(y-b.top)+"px")}});
-(function loop(){gx+=(x-gx)*.08;gy+=(y-gy)*.08;rx+=(x-rx)*.22;ry+=(y-ry)*.22;g.style.transform=`translate(${gx-200}px,${gy-200}px)`;r.style.transform=`translate(${rx-14}px,${ry-14}px)`;requestAnimationFrame(loop)})()}
+// ===== GUEST PROFILE: avatar color comes from the ID (tri-color), level comes from quizzes played =====
+function pm(t){document.getElementById("pmsg").textContent=t}
+function updProf(){const c=["var(--blue)","var(--yellow)","var(--c3)"][[...prof.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3],i=(prof.name.trim()[0]||"G").toUpperCase();document.querySelectorAll(".av").forEach(a=>{a.textContent=i;a.style.background=c});document.getElementById("pchip").title=prof.name;document.querySelector(".eyebrow").textContent="Welcome, "+prof.name}
+function renderProfile(){updProf();const n=prof.n||0,tn=hist.reduce((a,x)=>a+x.n,0),avg=tn?Math.round(hist.reduce((a,x)=>a+x.s,0)/tn*100):0;
+document.getElementById("pname").value=prof.name;document.getElementById("pid").textContent=prof.id;document.getElementById("psince").textContent=new Date(prof.since).toLocaleDateString();document.getElementById("plv").textContent=n<5?"Rookie":n<15?"Learner":n<30?"Coder":"Pro";
+document.getElementById("pstats").innerHTML=`<div class="stat"><b>${n}</b>Quizzes played</div><div class="stat"><b>${avg}%</b>Average accuracy</div><div class="stat"><b>${best}%</b>Best score</div><div class="stat"><b>${Object.keys(topics).length}</b>Topics practiced</div>`}
+// Save a custom display name (also pre-fills the Submit form)
+document.getElementById("psave").onclick=()=>{const v=document.getElementById("pname").value.trim().slice(0,24);if(v){prof.name=v;prof.set=true;sv();updProf();pm("Name saved.")}else pm("Please type a name.")};
+// Backup code = your profile and progress as text. Paste it on another device to restore
+document.getElementById("pexp").onclick=async()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify({h:hist,t:topics,b:best,p:prof})))),a=document.getElementById("pcode");a.value=c;try{await navigator.clipboard.writeText(c);pm("Backup code copied.")}catch(_){a.select();pm("Code created. Copy it from the box.")}};
+document.getElementById("pimp").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("pcode").value.trim()))));if(!Array.isArray(d.h)||!d.t||typeof d.t!=="object"||!d.p||!d.p.id)throw 0;hist=d.h.slice(-30).map(x=>({s:+x.s||0,n:+x.n||1,t:String(x.t),l:String(x.l),d:+x.d||0}));topics=d.t;best=+d.b||0;prof={id:String(d.p.id).slice(0,8),name:String(d.p.name||"Guest").slice(0,24),since:+d.p.since||Date.now(),n:+d.p.n||0,set:!!d.p.set};sv();renderProfile();upd();pm("Profile restored.")}catch(_){pm("This code is not valid.")}};
+document.getElementById("prst").onclick=()=>{if(confirm("Delete this guest profile and all saved progress?")){hist=[];topics={};best=0;prof=newGuest();sv();renderProfile();upd();pm("New guest profile created.")}};
+sv();updProf();
+// ===== CALCULATOR: cv=number on screen, pv=previous number, op=pending operator, fresh=next digit starts a new number =====
+const KEYS=["C","\u232B","%","\u00F7","7","8","9","\u00D7","4","5","6","-","1","2","3","+","\u00B1","0",".","="];
+let cv="0",pv=null,op=null,fresh=false;
+document.getElementById("ckeys").innerHTML=KEYS.map(k=>`<button type="button" class="${"\u00F7\u00D7-+".includes(k)?"op":k==="="?"eq":k==="C"?"cl":""}" data-k="${k}">${k==="-"?"\u2212":k}</button>`).join("");
+function cdisp(){document.getElementById("cval").textContent=cv;document.getElementById("cprev").textContent=op?pv+" "+op:""}
+function cmp(){const a=pv,b=+cv,r=op==="+"?a+b:op==="-"?a-b:op==="\u00D7"?a*b:op==="\u00F7"?a/b:b;return isFinite(r)?String(Math.round(r*1e10)/1e10):"Error"}
+function calcKey(k){if(cv==="Error"&&k!=="C"){cv="0";pv=null;op=null}
+if(/^\d$/.test(k)){cv=fresh||cv==="0"?k:(cv.length<14?cv+k:cv);fresh=false}
+else if(k==="."){if(fresh){cv="0.";fresh=false}else if(!cv.includes("."))cv+="."}
+else if(k==="C"){cv="0";pv=null;op=null;fresh=false}
+else if(k==="\u232B"){if(!fresh)cv=cv.length>1?cv.slice(0,-1):"0"}
+else if(k==="\u00B1"){cv=cv==="0"?cv:String(-cv)}
+else if(k==="%"){cv=String(Math.round(cv/100*1e10)/1e10)}
+else{if(op&&!fresh)cv=cmp();pv=cv==="Error"?null:+cv;op=k==="="||cv==="Error"?null:k;fresh=true}
+cdisp()}
+document.getElementById("ckeys").onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)calcKey(k)};
+// Open / close the calculator panel
+function tgc(){const c=document.getElementById("calc"),b=document.getElementById("cfab");c.hidden=!c.hidden;b.setAttribute("aria-expanded",!c.hidden);b.setAttribute("aria-label",c.hidden?"Open calculator":"Close calculator")}
+document.getElementById("cfab").onclick=tgc;
+// Keyboard: works while focus is on the calculator. Esc closes it
+addEventListener("keydown",e=>{const c=document.getElementById("calc");if(c.hidden)return;if(e.key==="Escape"){tgc();document.getElementById("cfab").focus();return}if(!(c.contains(e.target)||e.target.id==="cfab"))return;const m={"*":"\u00D7","/":"\u00F7","Enter":"=","=":"=","Backspace":"\u232B","Delete":"C","c":"C","C":"C","+":"+","-":"-",".":".","%":"%"},k=/^\d$/.test(e.key)?e.key:m[e.key];if(k){e.preventDefault();calcKey(k)}});
 // Clicking the logo goes to the Home page. If already there, scroll to the top
 document.querySelector(".brand").onclick=()=>{if(!location.hash||location.hash==="#home")scrollTo({top:0,behavior:"smooth"})};
 // Show the quiz start screen when the page loads
