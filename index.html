@@ -1,281 +1,752 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MovieVault</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='22' font-weight='700' text-anchor='middle' fill='%237cc4f0'%3Eq.py%3C/text%3E%3C/svg%3E">
+<title>quizcode.py – daily Python quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* ===== THEME COLORS (dark is default). Palette: --blue = soft sky blue (text, borders), --yellow = sky blue (buttons), --c3 = soft coral. Change colors here ===== */
+:root{--bg:#0b1220;--surface:#121b2c;--ink:#e9eef7;--muted:#9aa9bf;--blue:#7cc4f0;--yellow:#52b4ea;--c3:#f08a6b;--ok:#4be08a;--bad:#ff7b72;--line:#24334b;
+--sans:"Bricolage Grotesque",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+/* ===== BASIC PAGE LAYOUT ===== */
+*{box-sizing:border-box}
+html{height:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+main{max-width:880px;margin:0 auto;padding:40px 20px 56px}
+h1{font-size:clamp(2.4rem,8vw,4.4rem);line-height:1;margin:0 0 14px;font-weight:800;letter-spacing:-.03em}
+h1 span{font-family:var(--mono);font-weight:700;background:var(--yellow);color:#000;padding:0 .12em;border-radius:6px}
+.lead{max-width:52ch;color:var(--muted);font-size:1.1rem;margin:0 0 28px}
+/* Card box used for the quiz, form and progress */
+.card{background:var(--surface);border:2px solid var(--blue);border-radius:14px;padding:22px;box-shadow:6px 6px 0 var(--blue)}
+/* ===== QUIZ CARD: top bar, timer, timer line ===== */
+.bar{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.9rem;margin-bottom:12px;color:var(--muted)}
+.timer{font-weight:700;color:var(--ink);background:var(--yellow);color:#000;padding:2px 10px;border-radius:99px}
+.track{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:16px}
+.fill{height:100%;width:100%;background:var(--blue);transition:width 1s linear}
+/* Code block shown inside each question */
+pre{margin:0 0 16px;padding:16px;background:var(--bg);border-left:5px solid var(--blue);border-radius:8px;font:400 1rem/1.6 var(--mono);overflow-x:auto}
+.q{font-weight:600;margin:0 0 12px}
+/* ===== ANSWER OPTIONS (green = correct, red = wrong) ===== */
+.opts{display:grid;gap:10px}
+.opt{font:600 1rem var(--mono);text-align:left;padding:12px 14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;cursor:pointer}
+.opt:hover:enabled{border-color:var(--blue)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent)}
+/* Explanation text shown after answering */
+.why{margin:14px 0 0;min-height:1.5em;color:var(--muted)}
+/* ===== BUTTONS ===== */
+.btn{display:inline-block;font:700 1rem var(--sans);background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:12px 20px;cursor:pointer;text-decoration:none;margin-top:14px}
+.btn.alt{background:var(--yellow);color:#000}
+/* Result screen at the end of a quiz */
+.res{text-align:center;padding:12px 0}
+.res b{display:block;font:800 3.4rem var(--mono)}
+/* ===== FOOTER (Instagram and Telegram buttons) ===== */
+footer{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;color:var(--muted)}
+footer p{margin:0;max-width:40ch}
+/* ===== TOP MENU (logo + tabs) ===== */
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:36px;flex-wrap:wrap}
+.brand{font:700 1.1rem var(--mono);color:var(--ink);text-decoration:none}
+.brand span{color:var(--blue)}
+.tabs{display:flex;gap:6px}
+.tabs a{color:var(--ink);text-decoration:none;font-weight:600;padding:8px 16px;border-radius:99px;border:2px solid var(--line)}
+.tabs a[aria-current=page]{background:var(--yellow);color:#000;border-color:var(--yellow)}
+.tabs a:focus-visible,.brand:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* ===== TEXT STYLES ===== */
+h2{font-size:1.5rem;margin:36px 0 10px;letter-spacing:-.01em}
+#pg-quiz h2{margin-top:0}
+p,li{max-width:62ch}
+ul,ol{padding-left:1.2em}
+li{margin:6px 0}
+#pg-about p,#pg-about li{color:var(--muted)}
+/* ===== ABOUT PAGE: typing terminal and tip box ===== */
+.term{margin:28px 0 0;border:2px solid var(--blue);border-radius:12px;background:var(--surface);overflow:hidden;max-width:520px;box-shadow:6px 6px 0 var(--blue)}
+.term .tb{padding:8px 14px;border-bottom:2px solid var(--line);font:.8rem var(--mono);color:var(--muted)}
+.term pre{margin:0;padding:16px;min-height:92px;font:400 1.05rem/1.6 var(--mono);color:var(--ink);background:none;border:0}
+#tp::after{content:"\258C";color:var(--blue);animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.tipc{margin-top:28px;padding:16px 18px;border-left:5px solid var(--yellow);background:var(--surface);border-radius:8px}
+.tipc b{font-family:var(--mono);color:var(--blue)}
+#pg-about .tipc p{color:var(--ink);margin:6px 0 0}
+/* ===== QUIZ PAGE: score chips, rank text and confetti ===== */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;font:.9rem var(--mono)}
+.chips span{border:2px solid var(--line);border-radius:99px;padding:4px 12px}
+.rk{font:700 1.3rem var(--mono);color:var(--c3);margin:0}
+.cf{position:fixed;top:-14px;width:9px;height:14px;z-index:20;pointer-events:none;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(var(--r))}}
+/* ===== LIGHT THEME: only the colors change when data-theme="light" ===== */
+:root[data-theme="light"]{--bg:#fff;--surface:#f2f8fc;--ink:#13202e;--muted:#566a7d;--blue:#1f7fb8;--yellow:#4db4e8;--c3:#d9603e;--ok:#1b7a43;--bad:#b3261e;--line:#d3e2ee;color-scheme:light}
+/* ===== THEME TOGGLE SWITCH (sun / moon slider) ===== */
+nav button{font:600 1rem var(--sans);color:var(--ink);background:none;padding:8px 16px;border-radius:99px;border:2px solid var(--blue);cursor:pointer}
+nav button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+nav .sw{position:relative;width:62px;height:34px;padding:0;background:var(--surface);border:2px solid var(--blue);border-radius:99px;cursor:pointer;transition:background-color .3s}
+.sw .k{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+nav .sw{width:58px;height:32px;border-width:3px;overflow:hidden;background:#0b1a2a;box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 25%,transparent),0 0 14px color-mix(in srgb,var(--blue) 55%,transparent),inset 0 3px 6px rgba(0,0,0,.6)}
+:root[data-theme="light"] nav .sw{background:linear-gradient(180deg,#e3f3fd,#9fd3f2);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 20%,transparent),inset 0 3px 6px rgba(10,70,120,.25)}
+.sw .k{left:3px;top:2px;width:22px;height:22px;background:none;transform:translateX(24px);box-shadow:0 0 10px color-mix(in srgb,var(--blue) 60%,transparent)}
+.sw[aria-checked=true] .k{transform:none}
+.sw .dc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dc .stars{fill:#d6eefc;transition:opacity .4s}
+.dc .stars path{fill:none;stroke:#7cc4f0;stroke-width:1.4;stroke-linecap:round}
+.dc .clouds{fill:#fff;opacity:0;transition:opacity .4s}
+.sw[aria-checked=true] .stars{opacity:0}
+.sw[aria-checked=true] .clouds{opacity:1}
+/* ===== ANIMATIONS: smooth color change, page fade-in, question fade-in ===== */
+body,.card,.term,.tipc,.filters select,.stats div{transition:background-color .35s,color .35s,border-color .35s}
+@keyframes pg{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+section[id^="pg-"]:not([hidden]){animation:pg .5s cubic-bezier(.22,1,.36,1)}
+#app>*{animation:pg .3s ease both}
+/* ===== SUBMIT FORM ===== */
+.fm{display:grid;gap:14px;max-width:560px}
+.fm label{display:grid;gap:6px;font-weight:600}
+.fm input,.fm select,.fm textarea{font:400 1rem var(--sans);padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.fm textarea{font-family:var(--mono);resize:vertical}
+.fm input:focus-visible,.fm select:focus-visible,.fm textarea:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.fm .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fm .ck{display:flex;align-items:center;gap:10px;font-weight:400}
+.fm .ck input{width:auto}
+.fm .btn{justify-self:start;margin-top:0}
+/* .hp = hidden spam trap field. Real users never see it, bots fill it */
+.hp{position:absolute;left:-9999px;width:0;height:0;opacity:0}
+#fmsg{margin:0;min-height:1.4em;color:var(--muted)}
+/* ===== TOPIC / LEVEL DROPDOWNS ===== */
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.filters label{font:.9rem var(--mono);color:var(--muted)}
+.filters select{font:600 .95rem var(--mono);margin-left:6px;padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.why code{font-family:var(--mono);color:var(--blue);font-weight:700}
+/* ===== PROGRESS PAGE: stat boxes and topic bars ===== */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stats div{border:2px solid var(--line);border-radius:12px;padding:14px;color:var(--muted)}
+.stats b{display:block;font:800 1.8rem var(--mono);color:var(--ink)}
+.tr2{display:grid;grid-template-columns:90px 1fr 48px;gap:10px;align-items:center;margin:8px 0;font-family:var(--mono)}
+.tr2 b{text-align:right}
+.tk{height:10px;background:var(--line);border-radius:9px;overflow:hidden}
+.tk div{height:100%;background:var(--blue)}
+/* ===== MENU LAYOUT: on phones the logo and toggle are on the first row, tabs below. On big screens: logo | tabs | toggle ===== */
+nav{gap:12px 10px}
+.brand{order:1}
+nav .sw{order:2;margin-left:auto}
+.tabs{order:3;flex-basis:100%;flex-wrap:wrap}
+@media (min-width:720px){.tabs{order:2;flex-basis:auto;margin-left:auto}nav .sw{order:3;margin-left:0}}
+.sw .k svg{width:100%;height:100%}
+/* ===== TAB HOVER / CLICK EFFECT: soft blue highlight on hover, solid blue for the open page ===== */
+.tabs a{transition:background-color .25s,border-color .25s,transform .2s}
+.tabs a:hover{background:color-mix(in srgb,var(--blue) 16%,transparent);border-color:var(--blue)}
+.tabs a:active{transform:scale(.95)}
+.tabs a[aria-current=page]:hover{background:var(--yellow);border-color:var(--yellow)}
+/* ===== PAGE CHANGE: smooth crossfade between pages (browsers that support View Transitions) ===== */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+/* ===== WEBSITE LAYOUT: full-width sticky top bar, wide content, hero, cards grid, quiz sidebar ===== */
+body{background-image:radial-gradient(60rem 28rem at 85% -8%,color-mix(in srgb,var(--blue) 22%,transparent),transparent),radial-gradient(45rem 26rem at -5% 55%,color-mix(in srgb,var(--yellow) 12%,transparent),transparent);background-repeat:no-repeat}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{margin:0;padding:12px 0}
+main{max-width:1120px;padding:40px 24px 56px}
+.hero{display:grid;gap:32px;align-items:center}
+.term{max-width:none;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:48px}
+.blk{border:2px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--surface)}
+.blk h2{margin-top:0}
+.qgrid{display:grid;gap:20px}
+.side .filters{flex-direction:column}
+.side .filters label{display:grid;gap:6px}
+.side .filters select{margin-left:0;width:100%}
+.fm{max-width:760px}
+footer{border-top:2px solid var(--line);padding-top:28px;margin-top:56px}
+/* Desktop (wide screens) */
+@media (min-width:900px){
+.hero{grid-template-columns:1.15fr .85fr;gap:56px;min-height:60vh}
+h1{font-size:clamp(3.4rem,6.5vw,5.6rem)}
+.lead{font-size:1.25rem}
+.qgrid{grid-template-columns:290px 1fr;align-items:start;gap:28px}
+.side{position:sticky;top:96px}
+.card{padding:32px}
+pre{font-size:1.15rem}
+.opts{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.opt{font-size:1.1rem;padding:14px 18px}
 }
-
-body {
-    background: #101114;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-
-header {
-    padding: 30px;
-    text-align: center;
-    background: #191a20;
-    border-bottom: 1px solid #333;
-}
-
-header h1 {
-    color: #c5a7ff;
-    font-size: 30px;
-}
-
-header p {
-    color: #999;
-    margin-top: 8px;
-}
-
-.container {
-    max-width: 900px;
-    margin: 35px auto;
-    padding: 15px;
-}
-
-.card {
-    background: #191a20;
-    padding: 25px;
-    border-radius: 12px;
-    margin-bottom: 25px;
-}
-
-h2 {
-    margin-bottom: 20px;
-}
-
-input, select {
-    width: 100%;
-    padding: 13px;
-    margin-bottom: 12px;
-    background: #25262e;
-    color: white;
-    border: 1px solid #444;
-    border-radius: 7px;
-    outline: none;
-}
-
-button {
-    padding: 12px 18px;
-    background: #c5a7ff;
-    color: #17121f;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-button:hover {
-    background: #d7c5ff;
-}
-
-.movie {
-    background: #25262e;
-    padding: 17px;
-    margin-top: 12px;
-    border-radius: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-}
-
-.movie h3 {
-    margin-bottom: 8px;
-}
-
-.movie p {
-    color: #aaa;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.delete {
-    background: #e46d78;
-    color: white;
-}
-
-.empty {
-    color: #888;
-    text-align: center;
-    padding: 25px 0;
-}
-
-@media(max-width: 500px) {
-    .movie {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-}
+/* ===== EXTRAS: gradient text, numbers, feature cards, topic chips, call-to-action band, policies ===== */
+em.gt{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--c3),var(--yellow),var(--blue));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+h1.ph{font-size:clamp(2rem,5vw,3.4rem)}
+.eyebrow{font:700 .9rem var(--mono);color:var(--c3);margin:0 0 12px;letter-spacing:.08em;text-transform:uppercase}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.stats4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:48px}
+.stat,.feat{position:relative;border:2px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--surface);color:var(--muted)}
+.stat b{display:block;font:800 2.4rem var(--mono);color:var(--c3)}
+.feat h3{margin:0 0 6px;color:var(--ink);font-size:1.2rem}
+.feat p{margin:0}
+.sec{margin-top:56px}
+.chipsrow{display:flex;flex-wrap:wrap;gap:10px}
+.chipsrow a{padding:10px 18px;border:2px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;font:600 1rem var(--mono);transition:border-color .25s,background-color .25s,transform .25s}
+.chipsrow a:hover{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 16%,transparent);transform:translateY(-3px)}
+.cta{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-top:56px;padding:28px;border:2px solid var(--blue);border-radius:16px;background:linear-gradient(120deg,color-mix(in srgb,var(--blue) 20%,var(--surface)),var(--surface))}
+.cta h2{margin:0 0 6px}
+.cta p{margin:0;color:var(--muted)}
+.btn{transition:transform .2s,box-shadow .2s}
+.btn:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 6px 0 var(--blue)}
+.fl{flex-basis:100%;display:flex;gap:18px}
+.fl a{color:var(--muted)}
+.fl a:hover{color:var(--blue)}
+/* Scroll reveal (class rv + in) */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+.rv:nth-child(2){transition-delay:.08s}
+.rv:nth-child(3){transition-delay:.16s}
+.rv:nth-child(4){transition-delay:.24s}
+.blk,.card{position:relative}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}em.gt{animation:none}}
+/* ===== GUEST PROFILE + MENU CHIP ===== */
+.av{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;font:800 1.8rem var(--mono);color:var(--bg);flex:none}
+.av.sm{width:34px;height:34px;font-size:1rem}
+.pchip{order:2;margin-left:auto;display:grid;place-items:center;border-radius:50%;text-decoration:none;border:2px solid var(--line);padding:2px;transition:border-color .25s}
+.pchip:hover{border-color:var(--blue)}
+.pchip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+nav .sw{margin-left:0}
+@media (min-width:720px){.pchip{order:3;margin-left:0}}
+.pcard{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;max-width:760px;margin-bottom:24px}
+.pcard label{display:grid;gap:6px;font-weight:600}
+.pcard input,#pcode{font:400 1rem var(--sans);padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:min(320px,100%)}
+#pcode{display:block;width:100%;font:400 .85rem var(--mono);min-height:90px;margin:10px 0}
+.pcard .btn{margin-top:10px}
+.pcard code{font-family:var(--mono);color:var(--blue)}
+.pcard p{margin:10px 0 0}
+.lvl{display:inline-block;padding:2px 12px;border-radius:99px;background:var(--c3);color:#000;font:700 .85rem var(--mono)}
+#pg-profile .stats4{margin:0 0 24px}
+main{padding-bottom:96px}
+/* ===== CALCULATOR (floating, bottom right) ===== */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:54px;height:54px;border-radius:50%;border:0;background:var(--yellow);color:#000;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .2s}
+.fab:hover{transform:scale(1.08)}
+.fab:focus-visible,.calc button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.calc{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:40;width:min(290px,calc(100vw - 32px));padding:14px;background:var(--surface);border:2px solid var(--blue);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.4);animation:pg .25s ease}
+.cd{background:var(--bg);border-radius:10px;padding:10px 12px;text-align:right;margin-bottom:10px;min-height:68px;font-family:var(--mono)}
+.cd small{display:block;color:var(--muted);min-height:1.2em}
+.cd span{font-size:1.8rem;font-weight:700;word-break:break-all}
+.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ckeys button{font:700 1.1rem var(--mono);padding:12px 0;border:0;border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;transition:transform .1s,filter .2s}
+.ckeys button:hover{filter:brightness(1.25)}
+.ckeys button:active{transform:scale(.94)}
+.ckeys .op{background:var(--yellow);color:#000}
+.ckeys .eq{background:var(--blue);color:var(--bg)}
+.ckeys .cl{background:var(--c3);color:#000}
+/* Level progress bar on the profile page */
+.lvbar{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px;width:min(320px,100%)}
+.lvbar div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--yellow));border-radius:9px;transition:width .8s cubic-bezier(.22,1,.36,1)}
+/* ===== SETTINGS PAGE and extra menu button ===== */
+.srow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600;cursor:pointer}
+.srow select{font:600 .95rem var(--mono);padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.srow input[type=checkbox]{width:22px;height:22px;accent-color:var(--blue);cursor:pointer}
+.gchip{width:38px;height:38px;color:var(--ink);padding:0}
+.pchip+.pchip{margin-left:0}
+.fab[hidden]{display:none}
+/* "Animations off" setting: removes motion everywhere except the timer line */
+.noanim *:not(.fill),.noanim *::before,.noanim *::after{animation:none!important;transition:none!important}
+.noanim .rv{opacity:1;transform:none}
+/* ===== FEED ===== */
+.fbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.fbar label{font:.9rem var(--mono);color:var(--muted)}
+.fbar select{font:600 .95rem var(--mono);margin-left:6px;padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.fbar .btn{margin-top:0}
+.flist{display:grid;gap:12px;max-width:760px}
+.post{display:flex;gap:14px;border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surface)}
+.post p{margin:4px 0 8px;color:var(--muted)}
+.post small{color:var(--muted)}
+.note{border:2px dashed var(--c3);border-radius:12px;padding:12px 14px;color:var(--muted)}
+.fp{margin:14px 0;padding:14px;border:2px solid var(--blue);border-radius:12px}
+.fp p{margin:0 0 8px}
+/* Turn animations off for people who prefer reduced motion */
+@media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
 </style>
 </head>
-
 <body>
+<header class="top"><!-- TOP MENU: each tab link changes the URL hash (#about, #quiz, #progress, #submit) and the JS function route() shows that page -->
+<div class="wrap"><nav aria-label="Main"><a class="brand" href="#home">quizcode<span>.py</span></a><a class="pchip gchip" id="gchip" href="#settings" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></a><a class="pchip" id="pchip" href="#profile" aria-label="Guest profile"><span class="av sm"></span></a><button id="tgl" class="sw" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode"><svg class="dc" viewBox="0 0 72 34" aria-hidden="true"><g class="stars"><circle cx="12" cy="10" r="1.5"/><circle cx="22" cy="20" r="1.2"/><circle cx="16" cy="26" r="1"/><circle cx="30" cy="9" r="1"/><circle cx="36" cy="25" r="1.2"/><path d="M8 17h14M14 13h10M20 23h10"/></g><g class="clouds"><ellipse cx="52" cy="23" rx="9" ry="4"/><ellipse cx="58" cy="18" rx="6" ry="4"/><ellipse cx="46" cy="19" rx="5" ry="3"/></g></svg><span class="k"></span></button><div class="tabs"><a href="#home" data-p="home">Home</a><a href="#quiz" data-p="quiz">Python</a><a href="#maths" data-p="maths">Maths</a><a href="#progress" data-p="progress">Progress</a><a href="#feed" data-p="feed">Feed</a><a href="#submit" data-p="submit">Submit</a><a href="#feedback" data-p="feedback">Feedback</a><a href="#about" data-p="about">About</a></div></nav></div></header>
+<main>
 
-<header>
-    <h1>MovieVault 🎬</h1>
-    <p>Your shared movie collection</p>
-</header>
-
-<div class="container">
-
-    <section class="card">
-        <h2>Add a Movie</h2>
-
-        <input type="text" id="movieName"
-        placeholder="Enter movie name">
-
-        <input type="number" id="movieYear"
-        placeholder="Release year">
-
-        <select id="movieStatus">
-            <option value="To Watch">To Watch</option>
-            <option value="Watching">Watching</option>
-            <option value="Watched">Watched</option>
-            <option value="Recommended">Recommended</option>
-        </select>
-
-        <select id="addedBy">
-            <option value="You">You</option>
-            <option value="Friend">Friend</option>
-        </select>
-
-        <button onclick="addMovie()">+ Add Movie</button>
-    </section>
-
-    <section class="card">
-        <h2>Our Collection</h2>
-
-        <input type="text" id="search"
-        placeholder="Search movies..."
-        oninput="displayMovies()">
-
-        <div id="movieList"></div>
-    </section>
-
+<!-- HOME PAGE (default): hero, numbers, features, topic shortcuts and call-to-action -->
+<section id="pg-home">
+<div class="hero"><div>
+<p class="eyebrow">Daily Python quizzes</p>
+<h1>Learn Python in <em class="gt">45 seconds</em>.</h1>
+<p class="lead">Pick a topic, beat the timer and learn from clear explanations. A little practice every day makes you a better coder.</p>
+<div class="btns"><a class="btn alt" href="#quiz">Start quiz</a><a class="btn" href="#submit">Submit a quiz</a></div>
+</div><div>
+<div class="term" aria-hidden="true"><div class="tb">python 3</div><pre id="tp"></pre></div>
+<div class="tipc"><b>Python tip of the day</b><p id="tip"></p></div>
+</div></div>
+<!-- Numbers are filled by JavaScript from the real data (see countUp) -->
+<div class="stats4"><div class="stat rv"><b id="sQ">0</b>Questions</div><div class="stat rv"><b id="sT">0</b>Topics</div><div class="stat rv"><b id="sL">0</b>Levels</div><div class="stat rv"><b id="sS">0</b>Seconds per question</div></div>
+<h2 class="sec">Why quizcode.py?</h2>
+<div class="grid" style="margin-top:0">
+<div class="feat rv"><h3>Short and fast</h3><p>One question at a time with a timer. Perfect for a quick break.</p></div>
+<div class="feat rv"><h3>Learn from explanations</h3><p>Every answer comes with a clear reason, so you learn why, not just what.</p></div>
+<div class="feat rv"><h3>Track your progress</h3><p>See your accuracy by topic and how you improve over time.</p></div>
 </div>
+<h2 class="sec">Python topics</h2>
+<div class="chipsrow" id="tchips"></div>
+<h2 class="sec">Maths topics</h2>
+<div class="chipsrow" id="mchips"></div>
+<div class="cta rv"><div><h2>Have a great Python question?</h2><p>Submit it and we may feature you in a reel.</p></div><a class="btn alt" href="#submit">Submit a quiz</a></div>
+</section>
 
+<!-- ABOUT PAGE (last tab) -->
+<section id="pg-about" hidden>
+<h1 class="ph">About quizcode<span>.py</span></h1>
+<p class="lead">Everything about the page, the quizzes and how we work.</p>
+
+<div class="grid"><div class="blk rv"><h2>What is quizcode.py?</h2>
+<p>quizcode.py is a Python quiz page on Instagram and Telegram. We post short reels with a code snippet, a countdown timer and the answer, so you can test yourself in under 30 seconds.</p></div>
+<div class="blk rv"><h2>What you get</h2>
+<ul>
+<li>Short reels with one Python question each</li>
+<li>A timer, so you practice thinking fast</li>
+<li>A clear explanation for every answer</li>
+<li>A quiz on this website with random questions every round</li>
+</ul></div>
+<div class="blk rv"><h2>How it works</h2>
+<ol>
+<li>Watch a quiz reel on Instagram.</li>
+<li>Solve it before the timer ends.</li>
+<li>Check the answer and read the explanation.</li>
+<li>Play more questions on the Quiz page of this website.</li>
+</ol></div>
+<div class="blk rv"><h2>Who it’s for</h2>
+<p>Beginners and students learning Python, and anyone who wants quick daily practice for exams or interviews.</p></div>
+<div class="blk rv"><h2>Join us</h2>
+<p>Follow the page on Instagram and join the Telegram channel using the buttons below. Share your score in the comments.</p></div>
+</div>
+</section>
+
+<!-- FEEDBACK PAGE: goes to the same Formspree inbox, subject says "Website feedback" -->
+<section id="pg-feedback" hidden>
+<h2>Feedback</h2>
+<p class="lead">Found a bug or a wrong answer, or have an idea? Tell us.</p>
+<form class="card fm" id="fbf" action="https://formspree.io/f/xyewrdqz" method="POST">
+<label>Your name (optional)<input name="name" maxlength="60"></label>
+<label>Email (optional, only if you want a reply)<input type="email" name="email" maxlength="80"></label>
+<div class="row"><label>Type<select name="type"><option>Idea</option><option>Bug</option><option>Wrong answer</option><option>Other</option></select></label><label>Rating<select name="rating"><option>5 - Loved it</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label></div>
+<label>Message<textarea name="message" rows="5" required maxlength="800"></textarea></label>
+<input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="_subject" value="Website feedback - quizcode.py">
+<button class="btn" type="submit" id="fbbtn">Send feedback</button>
+<p id="fbmsg" role="status">Thanks for helping us improve.</p>
+</form>
+</section>
+
+<!-- POLICIES PAGE: privacy, terms and submission policy (linked from the footer) -->
+<section id="pg-policies" hidden>
+<h1 class="ph">Policies</h1>
+<p class="lead">Last updated: 2 December 2026</p>
+<div class="grid">
+<div class="blk rv"><h2>Privacy Policy</h2><ul>
+<li>We do not ask you to create an account or a password. Your guest profile (a random ID and the name you choose) and your settings are stored only in your browser.</li>
+<li>Your scores, progress and theme choice are saved only in your own browser. We cannot see them. Clearing your browser data or using Reset progress removes them.</li>
+<li>If you use the Submit or Feedback form, the details you type (name, handle, email, message) are sent to us through Formspree. We use them only to review your quiz or feedback.</li>
+<li>Vercel (hosting), Formspree (forms), Supabase (Feed database) and Google Fonts (fonts) may process basic technical data, such as your IP address, under their own policies.</li>
+<li>If you choose to post a score to the Feed, your display name, guest ID and score become public. You can ask us to remove a post.</li>
+<li>We do not sell your data and we do not show ads.</li></ul></div>
+<div class="blk rv"><h2>Terms of Use</h2><ul>
+<li>quizcode.py is made for learning and practice. We try to keep every question and explanation correct, but we cannot promise there are no mistakes. Please tell us if you find one.</li>
+<li>Do not misuse the forms or the Feed with spam, abusive or illegal content, and do not use offensive display names. We may remove posts.</li>
+<li>We may change or remove content on the website at any time.</li></ul></div>
+<div class="blk rv"><h2>Submission and Credit Policy</h2><ul>
+<li>Every submitted quiz is reviewed before use. We may edit it for clarity or reject it.</li>
+<li>Only submit questions you wrote yourself or have the right to share. Do not copy from books, courses or other pages.</li>
+<li>If you tick "You can use my name in the reel", we may credit the name or handle you entered. If you do not tick it, we will not name you.</li>
+<li>By submitting, you allow us to use your quiz in our reels, posts and on this website. You can ask us to remove it later.</li></ul></div>
+<div class="blk rv"><h2>Contact</h2><p>Message us using the Instagram or Telegram buttons in the footer, or use the Feedback page.</p></div>
+</div>
+</section>
+
+<!-- MATHS PAGE: same quiz engine as the Python page, but with MBANK questions (see setSub) -->
+<section id="pg-maths" hidden>
+<h2>Maths quiz</h2>
+<p class="lead">Practice arithmetic, percentages, algebra, geometry and number patterns. Pick a topic and level, then press start.</p>
+<div class="qgrid"><aside class="side"><div class="filters"><label>Topic<select id="mtp"><option>All</option></select></label><label>Level<select id="mlv"><option>All</option></select></label></div>
+<div class="chips"><span id="mbest">Best: 0%</span><span id="mstrk">Streak: 0</span></div></aside><section class="card" aria-live="polite" id="mapp"></section></div>
+</section>
+
+<!-- SETTINGS PAGE: every control saves instantly (see the SETTINGS block in the JavaScript) -->
+<section id="pg-settings" hidden>
+<h1 class="ph">Settings</h1>
+<p class="lead">Changes save instantly and stay in this browser.</p>
+<div class="grid">
+<div class="blk rv"><h2>Quiz</h2>
+<label class="srow">Time per question<select id="sti"><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option><option value="0">No timer</option></select></label>
+<label class="srow">Questions per round<select id="snq"><option value="5">5</option><option value="10">10</option><option value="15">15</option></select></label>
+<label class="srow">Show explanation automatically<input type="checkbox" id="sau"></label>
+<label class="srow">Sound effects<input type="checkbox" id="sso"></label>
+<label class="srow">Ask to post my score to the Feed<input type="checkbox" id="saf"></label></div>
+<div class="blk rv"><h2>Look and feel</h2>
+<label class="srow">Theme<select id="sth"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+<label class="srow">Text size<select id="ssz"><option value="small">Small</option><option value="normal">Normal</option><option value="large">Large</option></select></label>
+<label class="srow">Animations<input type="checkbox" id="san"></label>
+<label class="srow">Show calculator button<input type="checkbox" id="scl"></label></div>
+<div class="blk rv"><h2>Data</h2>
+<p>Your settings, progress and guest profile are saved only in this browser.</p>
+<div class="btns"><button class="btn" id="srs" type="button">Reset settings</button><button class="btn" id="sda" type="button">Delete all my data</button></div>
+<p id="smsg" role="status"></p></div>
+</div>
+</section>
+
+<!-- FEED PAGE: scores that players chose to post. Data comes from the FEED_URL database (see the FEED block in the JavaScript) -->
+<section id="pg-feed" hidden>
+<h1 class="ph">Feed</h1>
+<p class="lead">Scores that players chose to share. Finish a quiz and tap Yes, post to add yours.</p>
+<p class="note" id="fnote" hidden>Demo mode: the shared database is not connected yet, so posts are saved only on this device.</p>
+<div class="fbar"><label>Show <select id="ffil"><option value="all">All</option><option value="py">Python</option><option value="math">Maths</option></select></label><button class="btn" id="fref" type="button">Refresh</button></div>
+<div class="flist" id="flist"></div>
+</section>
+
+<!-- PROFILE PAGE: guest profile stored in this browser (no login). Logic: newGuest(), renderProfile(), backup code -->
+<section id="pg-profile" hidden>
+<h1 class="ph">Guest profile</h1>
+<p class="lead">No sign-up needed. Your guest profile and progress stay in this browser. Use a backup code to move them to another device.</p>
+<div class="card pcard"><div class="av" id="pav"></div><div><label>Display name<input id="pname" maxlength="24"></label><button class="btn" id="psave" type="button">Save name</button><p>Level: <span class="lvl" id="plv"></span></p><div class="lvbar" role="img" aria-label="Level progress"><div id="plb"></div></div><small id="plt"></small><p>Guest ID: <code id="pid"></code>, since <span id="psince"></span></p><p id="pmsg" role="status"></p></div></div>
+<div class="stats4" id="pstats"></div>
+<div class="card pcard" style="display:block"><h2 style="margin-top:0">Backup code</h2><p>Create a code to save your progress, or paste a code to restore it.</p><textarea id="pcode" aria-label="Backup code"></textarea><div class="btns"><button class="btn alt" id="pexp" type="button">Create and copy code</button><button class="btn" id="pimp" type="button">Restore from code</button><button class="btn" id="prst" type="button">Reset profile</button></div></div>
+</section>
+
+<!-- SUBMIT PAGE: form data goes to Formspree and arrives in your email -->
+<section id="pg-submit" hidden>
+<h2>Submit a quiz</h2>
+<p class="lead">Got a good Python question? Send it here. If we use it in a reel, we will give you credit by name.</p>
+<!-- Change the action link below if you create a new Formspree form -->
+<form class="card fm" id="qf" action="https://formspree.io/f/xyewrdqz" method="POST">
+<label><span id="nl">Your name or Instagram handle (optional)</span><input name="name" id="nm" maxlength="60" autocomplete="name"></label>
+<div class="row"><label>Topic<select name="topic" id="stp"></select></label><label>Level<select name="level" id="slv"></select></label></div>
+<label>Question (add the code if there is any)<textarea name="question" rows="5" required maxlength="800"></textarea></label>
+<label>Option A<input name="option_a" required maxlength="80"></label>
+<label>Option B<input name="option_b" required maxlength="80"></label>
+<label>Option C<input name="option_c" required maxlength="80"></label>
+<label>Correct answer<select name="correct"><option>A</option><option>B</option><option>C</option></select></label>
+<label>Explanation<textarea name="explanation" rows="3" required maxlength="500"></textarea></label>
+<label class="ck"><input type="checkbox" name="credit" value="yes">You can use my name in the reel</label>
+<!-- Hidden spam trap and email subject for Formspree -->
+<input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="_subject" value="New quiz submission - quizcode.py">
+<button class="btn" type="submit" id="sbtn">Submit quiz</button>
+<p id="fmsg" role="status">Every quiz is reviewed before we use it. Please do not share personal details.</p>
+</form>
+</section>
+
+<!-- PROGRESS PAGE (filled by the render() function in the JavaScript) -->
+<section id="pg-progress" hidden>
+<h2>Your progress</h2>
+<p class="lead">Your scores are saved on this device. Play more quizzes to see how you improve.</p>
+<div id="prog"></div>
+</section>
+
+<!-- QUIZ PAGE: topic/level filters, score chips and the quiz card -->
+<section id="pg-quiz" hidden>
+<h2>Python quiz</h2>
+<p class="lead">Random questions on a timer. Skip any question you don’t know.</p>
+<div class="qgrid"><aside class="side"><div class="filters"><label>Topic<select id="ftp"><option>All</option></select></label><label>Level<select id="flv"><option>All</option></select></label></div>
+<div class="chips"><span id="best">Best: 0%</span><span id="strk">Streak: 0</span></div>
+</aside><section class="card" aria-live="polite" id="app"></section></div>
+</section>
+
+<!-- FOOTER: social links. Update the href links here if they change -->
+<footer>
+<p>New quiz reels every day. Follow us and share your score in the comments.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<a class="btn alt" id="ig" href="https://www.instagram.com/quizcode.py" target="_blank" rel="noopener">Follow on Instagram</a>
+<a class="btn" id="tg" href="https://t.me/quizcodepy" target="_blank" rel="noopener">Join on Telegram</a>
+</div>
+<div class="fl"><a href="#policies">Policies</a><a href="#settings">Settings</a><a href="#feedback">Feedback</a></div>
+</footer>
+</main>
+<!-- CALCULATOR: floating button (bottom right) + panel. Logic is in the JS functions calcKey(), cmp(), cdisp() -->
+<button class="fab" id="cfab" type="button" aria-expanded="false" aria-controls="calc" aria-label="Open calculator"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></button>
+<div class="calc" id="calc" hidden role="dialog" aria-label="Calculator"><div class="cd"><small id="cprev"></small><span id="cval">0</span></div><div class="ckeys" id="ckeys"></div></div>
+<!-- ===== JAVASCRIPT STARTS HERE ===== -->
 <script>
-
-let movies = JSON.parse(
-    localStorage.getItem("movievault")
-) || [];
-
-function saveMovies() {
-    localStorage.setItem(
-        "movievault",
-        JSON.stringify(movies)
-    );
+// ===== QUESTION BANK. c=code, o=options, a=index of correct option (0,1,2), w=short reason, d=detailed explanation, t=topic, l=level. Add new questions in this list =====
+const BANK=[
+{c:"x = [1, 2, 3]\ny = x\ny.append(4)\nprint(len(x))",o:["3","4","Error"],a:1,w:"y and x point to the same list, so append changes both."},
+{c:"print(type(5 / 2))",o:["<class 'int'>","<class 'float'>","<class 'str'>"],a:1,w:"The / operator always returns a float in Python 3."},
+{c:"s = \"python\"\nprint(s[-1])",o:["p","n","Error"],a:1,w:"Index -1 is the last character."},
+{c:"print(bool(\"\"), bool(\"0\"))",o:["False True","False False","True True"],a:0,w:"An empty string is falsy. The string \"0\" is not empty, so it is truthy."},
+{c:"def f(n=[]):\n    n.append(1)\n    return n\nf()\nprint(f())",o:["[1]","[1, 1]","Error"],a:1,w:"The default list is created once and reused on every call."},
+{c:"print(2 ** 3)",o:["6","8","9"],a:1,w:"The ** operator means power, so 2 ** 3 is 8."},
+{c:"print(len(\"hello\"))",o:["4","5","6"],a:1,w:"len() counts every character, and hello has 5."},
+{c:"print(10 // 3)",o:["3","3.33","4"],a:0,w:"// is floor division. It drops the decimal part."},
+{c:"print(10 % 3)",o:["0","1","3"],a:1,w:"% gives the remainder. 10 divided by 3 leaves 1."},
+{c:"print(type((1,)))",o:["<class 'int'>","<class 'tuple'>","<class 'list'>"],a:1,w:"The trailing comma is what makes it a tuple."},
+{c:"print(\"a\" * 3)",o:["a3","aaa","Error"],a:1,w:"Multiplying a string repeats it."},
+{c:"print([1, 2, 3][1:])",o:["[1, 2]","[2, 3]","[3]"],a:1,w:"The slice [1:] starts at index 1 and goes to the end."},
+{c:"d = {\"a\": 1}\nprint(d.get(\"b\", 0))",o:["None","0","KeyError"],a:1,w:"get() returns the default value when the key is missing."},
+{c:"print(3 == 3.0)",o:["True","False","Error"],a:0,w:"Python compares the values, and 3 equals 3.0."},
+{c:"for i in range(3):\n    print(i, end=\" \")",o:["1 2 3","0 1 2","0 1 2 3"],a:1,w:"range(3) gives 0, 1, 2. It stops before 3."},
+{c:"print(\"a,b,c\".split(\",\"))",o:["['a', 'b', 'c']","['a,b,c']","a b c"],a:0,w:"split() breaks the string at every comma and returns a list."},
+{c:"print(bool([]))",o:["True","False","None"],a:1,w:"An empty list is falsy."},
+{c:"print(sorted(\"cab\"))",o:["cab","['a', 'b', 'c']","abc"],a:1,w:"sorted() always returns a list, even for a string."},
+{c:"print(type(None))",o:["<class 'None'>","<class 'NoneType'>","<class 'null'>"],a:1,w:"None is the only value of the type NoneType."},
+{c:"a = [1, 2]\nb = a.copy()\nb.append(3)\nprint(a)",o:["[1, 2]","[1, 2, 3]","Error"],a:0,w:"copy() makes a new list, so changing b does not change a."},
+{c:'for i in range(1, 10, 3):\n    print(i, end=" ")',o:['1 4 7','1 4 7 10','1 3 6 9'],a:0,w:'The step is 3, and 10 is not included.',d:'range(1, 10, 3) gives 1, 4, 7. The next value would be 10, but range stops before the stop number.',t:'Loops',l:'Intermediate'},
+{c:'for i in range(3):\n    pass\nprint(i)',o:['2','3','Error'],a:0,w:'The loop variable stays alive after the loop.',d:'After the loop ends, i keeps its last value, which is 2. The pass statement does nothing and is only a placeholder.',t:'Loops',l:'Advanced'},
+{c:'n = 0\nwhile n < 3:\n    n += 1\nelse:\n    print("done", n)',o:['done 3','done 2','Nothing'],a:0,w:'The else block runs when the loop ends without break.',d:'The while condition becomes false when n is 3, so else runs. If the loop had used break, else would be skipped.',t:'Loops',l:'Advanced'},
+{c:'def add(a, b=2):\n    return a + b\nprint(add(3))',o:['5','3','Error'],a:0,w:'b uses its default value 2.',d:'Default arguments are used when the caller does not pass a value. So add(3) becomes 3 + 2.',t:'Functions',l:'Beginner'},
+{c:'def f(*args):\n    return len(args)\nprint(f(1, 2, 3))',o:['1','3','Error'],a:1,w:'*args collects all extra arguments into a tuple.',d:'Inside the function, args is (1, 2, 3), so len(args) is 3. Use **kwargs to collect keyword arguments.',t:'Functions',l:'Intermediate'},
+{c:'f = lambda x: x * 2\nprint(list(map(f, [1, 2, 3])))',o:['[2, 4, 6]','[1, 2, 3, 1, 2, 3]','Error'],a:0,w:'map() applies the function to every item.',d:'map() returns a lazy iterator, so list() is needed to see the result. A lambda is a small one-line function.',t:'Functions',l:'Intermediate'},
+{c:'class Dog:\n    def __init__(self, name):\n        self.name = name\nd = Dog("Rex")\nprint(d.name)',o:['Rex','name','Error'],a:0,w:'__init__ runs when the object is created.',d:'self.name = name stores the value on the object. Each object keeps its own copy of the attribute.',t:'OOP',l:'Beginner'},
+{c:'class A:\n    def hi(self):\n        return "A"\nclass B(A):\n    pass\nprint(B().hi())',o:['A','B','Error'],a:0,w:'B inherits the method hi from A.',d:'Inheritance lets a child class reuse the parent class code. B can also override hi with its own version.',t:'OOP',l:'Intermediate'},
+{c:'class A:\n    x = 1\na = A()\na.x = 5\nprint(A.x, a.x)',o:['1 5','5 5','1 1'],a:0,w:'Setting a.x creates an instance attribute.',d:'A.x is a class attribute shared by all objects. Assigning a.x only creates a new attribute on that one object and shadows the class one.',t:'OOP',l:'Advanced'},
+{c:'print([i for i in range(5) if i % 2])',o:['[0, 2, 4]','[1, 3]','[1, 3, 5]'],a:1,w:'The if keeps only the odd numbers.',d:'i % 2 is 1 (truthy) for odd numbers and 0 (falsy) for even ones. range(5) stops at 4.',t:'Lists',l:'Intermediate'},
+{c:'print(0.1 + 0.2 == 0.3)',o:['True','False','Error'],a:1,w:'Floats are stored in binary, so small errors appear.',d:'0.1 + 0.2 is 0.30000000000000004. Use math.isclose(a, b) to compare floats safely.',t:'Basics',l:'Advanced'},
+{c:'a = [[0]] * 2\na[0].append(1)\nprint(a)',o:['[[0, 1], [0]]','[[0, 1], [0, 1]]','[[0], [0]]'],a:1,w:'Both items point to the same inner list.',d:'[[0]] * 2 repeats the reference, not the list. Use [[0] for _ in range(2)] to get separate lists.',t:'Lists',l:'Advanced'},
+{c:'print("hello world".title())',o:['Hello world','Hello World','HELLO WORLD'],a:1,w:'title() capitalizes the first letter of every word.',d:'capitalize() would change only the first letter of the whole string, and upper() would change every letter.',t:'Strings',l:'Beginner'},
+{c:'print("a-b-c".replace("-", ""))',o:['a b c','abc','a-b-c'],a:1,w:'replace() swaps every "-" with an empty string.',d:'Strings cannot be changed in place. replace() returns a new string, so the original stays the same unless you save the result.',t:'Strings',l:'Intermediate'},
+{c:'print("python"[::-1])',o:['nohtyp','python','Error'],a:0,w:'A step of -1 reads the string backwards.',d:'The slice [start:stop:step] with step -1 walks from the end to the start. This is the shortest way to reverse a string.',t:'Strings',l:'Intermediate'},
+{c:'total = 0\nfor n in [1, 2, 3]:\n    total += n\nprint(total)',o:['5','6','123'],a:1,w:'The loop adds 1, 2 and 3 to total.',d:'total += n means total = total + n. After the loop, total is 0 + 1 + 2 + 3 = 6.',t:'Loops',l:'Beginner'},
+{c:'for i in range(5):\n    if i == 3:\n        break\n    print(i, end=" ")',o:['0 1 2','0 1 2 3','0 1 2 4'],a:0,w:'break stops the loop completely when i is 3.',d:'The print line runs for 0, 1 and 2. When i becomes 3, break ends the loop before printing.',t:'Loops',l:'Intermediate'},
+{c:'for i in range(4):\n    if i == 2:\n        continue\n    print(i, end=" ")',o:['0 1 3','0 1 2 3','0 1'],a:0,w:'continue skips only the current round.',d:'When i is 2, continue jumps to the next round without printing. The loop then carries on with 3.',t:'Loops',l:'Intermediate'},
+{c:'def greet(name):\n    return "Hi " + name\nprint(greet("Sam"))',o:['Hi Sam','greet','None'],a:0,w:'The function returns the joined text.',d:'return sends a value back to the caller. print() then shows that returned value.',t:'Functions',l:'Beginner'},
+{c:'def f():\n    print("hi")\nx = f()\nprint(x)',o:['hi, then None','hi','None'],a:0,w:'A function without return gives back None.',d:'f() prints hi while running. Since it has no return statement, x becomes None, and print(x) shows None.',t:'Functions',l:'Intermediate'},
+{c:'x = 10\ndef f():\n    x = 5\nf()\nprint(x)',o:['5','10','Error'],a:1,w:'The x inside f() is a separate local variable.',d:'Assigning inside a function creates a local variable. To change the global one you would need the global keyword.',t:'Functions',l:'Advanced'},
+{c:'class Cat:\n    sound = "meow"\nprint(Cat.sound)',o:['meow','sound','Error'],a:0,w:'sound is a class attribute.',d:'Class attributes belong to the class and can be read without creating an object.',t:'OOP',l:'Beginner'},
+{c:'class P:\n    def __str__(self):\n        return "P!"\nprint(P())',o:['P!','<P object>','Error'],a:0,w:'__str__ decides what print() shows for an object.',d:'Without __str__, Python prints something like <__main__.P object at 0x...>. Defining it gives a readable text.',t:'OOP',l:'Intermediate'},
+{c:'class A:\n    def __init__(self):\n        self.n = 1\na = A()\nb = a\nb.n = 9\nprint(a.n)',o:['1','9','Error'],a:1,w:'a and b point to the same object.',d:'b = a does not copy the object. Both names refer to one object, so changing b.n also changes a.n.',t:'OOP',l:'Intermediate'},
+{c:'class A:\n    def f(self):\n        return "A"\nclass B(A):\n    def f(self):\n        return super().f() + "B"\nprint(B().f())',o:['B','AB','BA'],a:1,w:'super().f() calls the parent method first.',d:'B.f() runs A.f(), which returns "A", then adds "B". So the result is AB.',t:'OOP',l:'Advanced'},
+{c:'print("a" in "banana", "z" in "banana")',o:['True False','False True','True True'],a:0,w:'The in operator checks if text exists inside a string.',d:'in works for strings, lists, tuples, sets and dictionary keys. It returns True or False.',t:'Basics',l:'Beginner'},
+{c:'a, b = 1, 2\na, b = b, a\nprint(a, b)',o:['1 2','2 1','2 2'],a:1,w:'Python can swap two values in one line.',d:'The right side (b, a) is built first as a tuple, then unpacked into a and b. No temporary variable is needed.',t:'Basics',l:'Intermediate'},
+{c:'nums = [3, 1, 2]\nnums.sort()\nprint(nums)',o:['[3, 1, 2]','[1, 2, 3]','None'],a:1,w:'sort() sorts the list in place.',d:'sort() changes the original list. If you want a new sorted list, use sorted(nums).',t:'Lists',l:'Beginner'},
+{c:'print([1, 2, 3] + [4])',o:['[1, 2, 3, 4]','[5, 6, 7]','Error'],a:0,w:'The + operator joins two lists.',d:'It does not add the numbers. It creates a new list with all items from both lists.',t:'Lists',l:'Beginner'},
+{c:'x = [1, 2, 3]\nprint(x.sort())',o:['[1, 2, 3]','None','Error'],a:1,w:'sort() returns None because it changes the list in place.',d:'A common mistake is writing x = x.sort(), which sets x to None. Use sorted(x) when you need the result.',t:'Lists',l:'Intermediate'}
+];
+// Topic + level tags and detailed explanations for the first 20 questions (same order as above)
+const TG=[['Lists','Intermediate'],['Basics','Beginner'],['Strings','Beginner'],['Basics','Intermediate'],['Functions','Advanced'],['Basics','Beginner'],['Strings','Beginner'],['Basics','Beginner'],['Basics','Beginner'],['Lists','Intermediate'],['Strings','Beginner'],['Lists','Beginner'],['Lists','Beginner'],['Basics','Intermediate'],['Loops','Beginner'],['Strings','Beginner'],['Lists','Beginner'],['Strings','Intermediate'],['Basics','Intermediate'],['Lists','Intermediate']];
+const DT=['Assignment copies the reference, not the list. Use y = x.copy() or x[:] if you want an independent list.','Use // when you want an integer result. Python 2 used to do integer division, but Python 3 does not.','Negative indexes count from the end: -1 is the last item, -2 is the second last, and so on.','Python checks emptiness, not the meaning of the text. Only empty strings, 0, None and empty collections are falsy.','Use None as the default and create the list inside the function: if n is None: n = [].','Use 2 ** 3 or pow(2, 3). Do not confuse it with ^, which is bitwise XOR in Python.','len() works on strings, lists, tuples, dicts and sets.','Floor division rounds down, so -7 // 2 is -4, not -3.','A common use is checking even numbers: n % 2 == 0.','Without the comma, (1) is just the number 1 in brackets. Tuples cannot be changed after creation.','The same works for lists: [0] * 3 gives [0, 0, 0].','A slice is [start:stop:step]. The stop index is not included.','d[key] would raise a KeyError for a missing key, but get() returns None or the default you give.','The == operator compares values. The is operator compares identity, so 3 is 3.0 is False.','range(start, stop, step) never includes stop. The end parameter of print keeps the output on one line.','With no argument, split() cuts on any whitespace. join() does the opposite.','Empty list, tuple, dict, set, string, 0 and None are all falsy.','sorted() does not change the original. list.sort() sorts in place and returns None.','Compare with None using is: if x is None.','copy() is shallow. For nested lists use copy.deepcopy().'];
+// Copy those tags and explanations into the first 20 questions
+BANK.slice(0,20).forEach((q,n)=>{q.t=TG[n][0];q.l=TG[n][1];q.d=DT[n]});
+// ===== MATHS QUESTION BANK (same format as BANK, c = the problem). Add new maths questions here =====
+const MBANK=[
+{c:'48 + 27',o:['75','65','85'],a:0,w:'48 + 27 = 75.',t:'Arithmetic',l:'Beginner'},
+{c:'9 × 8',o:['72','81','64'],a:0,w:'9 × 8 = 72 (9 × 8 is one of the key times-table facts).',t:'Arithmetic',l:'Beginner'},
+{c:'144 ÷ 12 + 5',o:['17','12','29'],a:0,w:'Divide first: 144 ÷ 12 = 12, then 12 + 5 = 17.',t:'Arithmetic',l:'Intermediate'},
+{c:'5 + 3 × 4',o:['32','17','12'],a:1,w:'Multiplication comes before addition (BODMAS): 3 × 4 = 12, then 5 + 12 = 17.',t:'Arithmetic',l:'Intermediate'},
+{c:'(18 − 6) ÷ 3 × 2 + 1',o:['9','5','11'],a:0,w:'Brackets first: 12. Then 12 ÷ 3 = 4, 4 × 2 = 8, 8 + 1 = 9.',t:'Arithmetic',l:'Advanced'},
+{c:'10% of 250',o:['25','2.5','50'],a:0,w:'10% means divide by 10: 250 ÷ 10 = 25.',t:'Percentages',l:'Beginner'},
+{c:'50% of 90',o:['45','40','9'],a:0,w:'50% is half, and half of 90 is 45.',t:'Percentages',l:'Beginner'},
+{c:'20% of 350',o:['70','35','7'],a:0,w:'20% is 1/5, and 350 ÷ 5 = 70.',t:'Percentages',l:'Intermediate'},
+{c:'A shirt costs 800 and has 25% off. What is the new price?',o:['600','200','650'],a:0,w:'25% of 800 is 200, so the new price is 800 − 200 = 600.',t:'Percentages',l:'Intermediate'},
+{c:'A price rises by 10%, then falls by 10%. Compared with the start, the price is',o:['The same','1% lower','1% higher'],a:1,w:'Start at 100: it becomes 110, then 110 − 11 = 99. So it is 1% lower.',t:'Percentages',l:'Advanced'},
+{c:'If x + 5 = 12, what is x?',o:['7','17','5'],a:0,w:'Subtract 5 from both sides: x = 12 − 5 = 7.',t:'Algebra',l:'Beginner'},
+{c:'If 3x = 21, what is x?',o:['7','18','63'],a:0,w:'Divide both sides by 3: x = 21 ÷ 3 = 7.',t:'Algebra',l:'Beginner'},
+{c:'Solve 2x + 3 = 11',o:['x = 4','x = 7','x = 14'],a:0,w:'Subtract 3: 2x = 8. Then divide by 2: x = 4.',t:'Algebra',l:'Intermediate'},
+{c:'If a = 3 and b = 4, what is a² + b²?',o:['25','49','14'],a:0,w:'a² = 9 and b² = 16, so 9 + 16 = 25.',t:'Algebra',l:'Intermediate'},
+{c:'x² − 9 = 0 has the solutions',o:['x = 3 only','x = 3 and x = −3','x = 9'],a:1,w:'x² = 9, so x can be 3 or −3 because both give 9 when squared.',t:'Algebra',l:'Advanced'},
+{c:'Area of a rectangle that is 6 by 4',o:['24','20','10'],a:0,w:'Area = length × width = 6 × 4 = 24.',t:'Geometry',l:'Beginner'},
+{c:'The angles of a triangle add up to',o:['90°','180°','360°'],a:1,w:'The three angles of any triangle always add up to 180°.',t:'Geometry',l:'Beginner'},
+{c:'Area of a circle with radius 7 (use π = 22/7)',o:['154','44','49'],a:0,w:'Area = πr² = 22/7 × 7 × 7 = 154.',t:'Geometry',l:'Intermediate'},
+{c:'A right triangle has short sides 3 and 4. The long side (hypotenuse) is',o:['5','7','6'],a:0,w:'3² + 4² = 9 + 16 = 25, and the square root of 25 is 5.',t:'Geometry',l:'Intermediate'},
+{c:'The perimeter of a square is 36. Its area is',o:['81','36','324'],a:0,w:'Side = 36 ÷ 4 = 9, so area = 9 × 9 = 81.',t:'Geometry',l:'Advanced'},
+{c:'Next number: 2, 4, 6, 8, ?',o:['10','12','9'],a:0,w:'The numbers go up by 2 each time, so the next is 10.',t:'Patterns',l:'Beginner'},
+{c:'Next number: 5, 10, 20, 40, ?',o:['80','60','50'],a:0,w:'Each number is double the one before, so 40 × 2 = 80.',t:'Patterns',l:'Beginner'},
+{c:'Next number: 1, 4, 9, 16, ?',o:['25','20','36'],a:0,w:'These are square numbers: 1², 2², 3², 4². The next is 5² = 25.',t:'Patterns',l:'Intermediate'},
+{c:'Next number: 1, 1, 2, 3, 5, 8, ?',o:['11','13','12'],a:1,w:'Each number is the sum of the two before it (Fibonacci): 5 + 8 = 13.',t:'Patterns',l:'Intermediate'},
+{c:'The sum of all numbers from 1 to 100',o:['5050','5000','10100'],a:0,w:'Pair them up: 1 + 100, 2 + 99 and so on. That makes 50 pairs of 101, so 50 × 101 = 5050.',t:'Patterns',l:'Advanced'}
+];
+// ===== QUIZ STATE. T=seconds per question, i=current question number, score, t=seconds left, tick=timer, Q=questions of this round =====
+// ===== FEED SETTINGS: to share posts between ALL visitors, paste your Supabase Project URL and anon key here (see supabase-feed-setup.sql). Empty = demo mode (posts stay on this device) =====
+const FEED_URL="https://pvxnaxydoncdpghwsuhl.supabase.co",FEED_KEY="sb_publishable_nlPCfW3wwpCvo30D4WCzVg_8lOtvvGI";
+// New "sb_" keys go only in the apikey header. Old JWT-style keys also need the Authorization header
+const FH={apikey:FEED_KEY,"Content-Type":"application/json"};if(!FEED_KEY.startsWith("sb_"))FH.Authorization="Bearer "+FEED_KEY;
+// ===== SETTINGS (saved in localStorage "qset"). ST = current settings, DEF = defaults =====
+const DEF={timer:45,nq:5,sound:false,anim:true,size:"normal",auto:false,calc:true,askfeed:true};
+let ST={...DEF};try{ST={...DEF,...JSON.parse(localStorage.getItem("qset")||"{}")}}catch(e){}
+if(![0,30,45,60,90].includes(ST.timer))ST.timer=45;if(![5,10,15].includes(ST.nq))ST.nq=5;
+// T = seconds per question (0 = no timer)
+let T=ST.timer,i=0,score=0,t=T,tick=null,done=false,Q=[],sub="py"; // sub = which quiz is open: "py" (Python) or "math" (Maths)
+// Topic and level lists used by the dropdowns and the progress page
+const TP=["Basics","Strings","Lists","Loops","Functions","OOP"],LV=["Beginner","Intermediate","Advanced"],MTP=["Arithmetic","Percentages","Algebra","Geometry","Patterns"];
+// Load saved progress from the browser. hist=past quizzes, topics=accuracy per topic, best=best %, tp/lv=selected filters
+// prof = guest profile {id,name,since,n=quizzes played,set=name chosen by user}. Created automatically on the first visit
+let streak=0,best=0,hist=[],topics={},prof=null,tp="All",lv="All";try{const s=JSON.parse(localStorage.getItem("qprog")||"{}");hist=s.h||[];topics=s.t||{};best=s.b||0;prof=s.p||null}catch(e){}
+function newGuest(){const id=Math.random().toString(36).slice(2,8).toUpperCase();return{id,name:"Guest "+id,since:Date.now()}}
+if(!prof||!prof.id)prof=newGuest();
+// Save progress to the browser (localStorage)
+function sv(){try{localStorage.setItem("qprog",JSON.stringify({h:hist,t:topics,b:best,p:prof}))}catch(e){}}
+// Update the "Best" and "Streak" chips
+function upd(){const b="Best: "+best+"%",k="Streak: "+streak+(streak>=3?" \uD83D\uDD25":"");[["best","strk"],["mbest","mstrk"]].forEach(([x,y])=>{document.getElementById(x).textContent=b;document.getElementById(y).textContent=k})}
+// Shuffle helper: returns a randomly ordered copy of an array
+function sh(a){a=a.slice();for(let n=a.length-1;n>0;n--){const m=Math.floor(Math.random()*(n+1));[a[n],a[m]]=[a[m],a[n]]}return a}
+// Start a new round: filter by topic/level, pick 5 random questions, shuffle their options, then show the first one
+// cb() = question bank of the open quiz
+function cb(){return sub==="math"?MBANK:BANK}
+function newRound(){i=0;score=0;streak=0;upd();Q=sh(cb().filter(q=>(tp==="All"||q.t===tp)&&(lv==="All"||q.l===lv))).slice(0,ST.nq).map(q=>{const c=q.o[q.a],o=sh(q.o);return{...q,o,a:o.indexOf(c)}});if(!Q.length){clearInterval(tick);app.innerHTML="<p>No questions for this mix yet. Try another topic or level.</p>";return}show()}
+// The quiz card element where questions are drawn
+let app=document.getElementById("app");
+// Makes text safe to show as HTML (so code like <class> displays correctly)
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+// Draw the current question and options, then start the 45 second timer
+function show(){
+done=false;t=T;const q=Q[i];
+app.innerHTML=`<div class="bar"><span>Question ${i+1} of ${Q.length}: ${q.t} (${q.l})</span><span class="timer" id="tm">${T?T+"s":"No timer"}</span></div>
+<div class="track"><div class="fill" id="fl"></div></div>
+<pre>${esc(q.c)}</pre><p class="q">${sub==="math"?"What is the answer?":"What does this print?"}</p>
+<div class="opts">${q.o.map((x,k)=>`<button class="opt" data-k="${k}">${esc(x)}</button>`).join("")}</div>
+<p class="why" id="why"></p><div id="nx"><button class="btn alt" id="sk">Skip</button></div>`;
+app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+document.getElementById("sk").onclick=()=>{clearInterval(tick);if(i===Q.length-1)end();else{i++;show()}};
+clearInterval(tick);
+if(T)requestAnimationFrame(()=>{document.getElementById("fl").style.width="0%";document.getElementById("fl").style.transitionDuration=T+"s"});
+if(T)tick=setInterval(()=>{t--;const e=document.getElementById("tm");if(e)e.textContent=Math.max(t,0)+"s";if(t<=0)pick(-1)},1000);
 }
-
-function addMovie() {
-
-    let name = document.getElementById("movieName").value.trim();
-    let year = document.getElementById("movieYear").value;
-    let status = document.getElementById("movieStatus").value;
-    let addedBy = document.getElementById("addedBy").value;
-
-    if (name === "") {
-        alert("Please enter movie name!");
-        return;
-    }
-
-    let movie = {
-        id: Date.now(),
-        name: name,
-        year: year,
-        status: status,
-        addedBy: addedBy
-    };
-
-    movies.push(movie);
-
-    saveMovies();
-    displayMovies();
-
-    document.getElementById("movieName").value = "";
-    document.getElementById("movieYear").value = "";
+// Runs when an option is clicked (k = option number, -1 means time ran out). Checks the answer, updates score, streak and topic stats, shows the explanation
+function pick(k){
+if(done)return;done=true;clearInterval(tick);
+const q=Q[i];
+if(k===q.a){score++;streak++}else streak=0;beep(k===q.a);
+const tt=topics[q.t]||(topics[q.t]={c:0,n:0});tt.n++;if(k===q.a)tt.c++;sv();
+upd();
+app.querySelectorAll(".opt").forEach((b,n)=>{b.disabled=true;if(n===q.a)b.classList.add("ok");else if(n===k)b.classList.add("bad")});
+const fl=document.getElementById("fl");fl.style.width=getComputedStyle(fl).width;fl.style.transition="none";
+const why=document.getElementById("why"),vd=k===q.a?"Correct.":k<0?"Time's up.":"Not quite.",full=`<b>${vd}</b> Answer: <code>${esc(q.o[q.a])}</code><br>${esc(q.w)}${q.d?"<br><br>"+esc(q.d):""}`;let open=ST.auto;why.innerHTML=open?full:`<b>${vd}</b>`;
+const last=i===Q.length-1;
+document.getElementById("nx").innerHTML=`<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn alt" id="ex">${ST.auto?"Hide":"Show"} explanation</button><button class="btn" id="go">${last?"See my score":"Next question"}</button></div>`;
+document.getElementById("ex").onclick=e=>{open=!open;why.innerHTML=open?full:`<b>${vd}</b>`;e.target.textContent=open?"Hide explanation":"Show explanation"};
+const g=document.getElementById("go");g.onclick=()=>{if(last)end();else{i++;show()}};g.focus();
 }
-
-function displayMovies() {
-
-    let movieList = document.getElementById("movieList");
-
-    let search = document.getElementById("search")
-    .value.toLowerCase();
-
-    movieList.innerHTML = "";
-
-    let filtered = movies.filter(movie =>
-        movie.name.toLowerCase().includes(search)
-    );
-
-    if (filtered.length === 0) {
-        movieList.innerHTML =
-        '<div class="empty">No movies found 🎬</div>';
-        return;
-    }
-
-    filtered.forEach(movie => {
-
-        movieList.innerHTML += `
-            <div class="movie">
-
-                <div>
-                    <h3>${escapeHTML(movie.name)}</h3>
-
-                    <p>
-                        ${escapeHTML(movie.year || "Year unknown")}
-                        <br>
-                        Status: ${escapeHTML(movie.status)}
-                        <br>
-                        Added by: ${escapeHTML(movie.addedBy)}
-                    </p>
-                </div>
-
-                <button class="delete"
-                onclick="deleteMovie(${movie.id})">
-                    Delete
-                </button>
-
-            </div>
-        `;
-
-    });
+// Result screen: calculates percentage and rank, saves the quiz to history, confetti for 100%, share button
+function end(){
+const R=sub==="math"?["Math Newbie","Number Cruncher","Problem Solver","Math Whiz","Math Ninja","Math Legend"]:["Python Newbie","Script Kiddie","Code Learner","Pythonista","Python Ninja","Python Legend"];const N=Q.length,pc=Math.round(score/N*100),rk=R[Math.round(score/N*5)];
+const msg=pc===100?"Perfect score! Show it off on your story.":pc>=60? `Solid. You know your ${sub==="math"?"maths":"Python"}.`:"Good start. Keep practicing.";
+if(pc>best)best=pc;hist.push({s:score,n:N,t:tp,l:lv,u:sub,d:Date.now()});hist=hist.slice(-30);prof.n=(prof.n||0)+1;sv();
+upd();if(pc===100)boom();
+app.innerHTML=`<div class="res"><p>Your score</p><b>${score}/${Q.length}</b><p class="rk">${rk}</p><p>${msg}</p>${ST.askfeed?`<div class="fp" id="fp"><p>Post your score to the Feed as <b>${esc(prof.name)}</b>?</p><button class="btn alt" id="fy" type="button">Yes, post</button> <button class="btn" id="fn" type="button">No thanks</button></div>`:""}<button class="btn" id="re">Play again</button> <button class="btn alt" id="shr">Share score</button></div>`;
+document.getElementById("re").onclick=newRound;
+// Feed prompt: Yes posts the score, No just closes the box
+const fy=document.getElementById("fy");if(fy){fy.onclick=async()=>{fy.disabled=true;document.getElementById("fp").innerHTML=await sendScore(score,N,rk)};document.getElementById("fn").onclick=()=>document.getElementById("fp").remove()}
+document.getElementById("shr").onclick=async e=>{const tx=`I scored ${score}/${N} on quizcode.py and got the rank ${rk}! Can you beat me? ${location.origin}/#${sub==="math"?"maths":"quiz"}`;try{if(navigator.share)await navigator.share({text:tx});else{await navigator.clipboard.writeText(tx);e.target.textContent="Copied!"}}catch(_){}};
 }
-
-function deleteMovie(id) {
-
-    movies = movies.filter(movie =>
-        movie.id !== id
-    );
-
-    saveMovies();
-    displayMovies();
-}
-
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
-}
-
-displayMovies();
-
+// Page switcher: reads the URL hash and shows only that page. The quiz resets to the start screen when you leave it
+function route(){if(ST.anim&&document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.startViewTransition(routeNow);else routeNow()}
+function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile","maths","settings","feed"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="settings")fillSet();if(p==="feed")renderFeed();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p==="quiz"&&sub!=="py")setSub("py");if(p==="maths"&&sub!=="math")setSub("math");if(p!=="quiz"&&p!=="maths")showStart();if(p==="home")document.querySelectorAll(".stat b").forEach(countUp);scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+// Confetti animation for a perfect score
+function boom(){if(!ST.anim||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#7cc4f0","#52b4ea","#f08a6b"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+// Python tips: one tip is chosen by the day number, so it changes daily
+const TIPS=["Use enumerate() to get the index and the value in a loop.","f-strings make formatting easy: f'Hi {name}'.","List comprehension: [x * 2 for x in nums] builds a list in one line.","zip() lets you loop over two lists together.","set() removes duplicates from a list.","Use with open(...) so the file closes automatically.","dict.get(key, default) avoids a KeyError."];
+document.getElementById("tip").textContent=TIPS[Math.floor(Date.now()/864e5)%TIPS.length];
+// Snippets typed in the About page terminal (code, output)
+const SN=[['print("Hello, quizcode!")','Hello, quizcode!'],['print(2 ** 10)','1024'],['print("py" * 3)','pypypy'],['print(len([1, 2, 3]))','3']];
+// Typing animation for the terminal on the About page
+(function(){const el=document.getElementById("tp"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;let s=0;function run(){const [c,o]=SN[s++%SN.length];if(rm){el.textContent=">>> "+c+"\n"+o;return}let n=0;el.textContent=">>> ";const iv=setInterval(()=>{n++;el.textContent=">>> "+c.slice(0,n);if(n>=c.length){clearInterval(iv);setTimeout(()=>{el.textContent=">>> "+c+"\n"+o;setTimeout(run,2200)},500)}},60)}run()})();
+// Builds the Progress page from saved history (stats, topic bars, recent quizzes, reset button)
+function render(){const el=document.getElementById("prog");
+if(!hist.length){el.innerHTML='<div class="card"><p>No quizzes played yet.</p><a class="btn alt" href="#quiz">Play your first quiz</a></div>';return}
+const sum=h=>h.reduce((a,x)=>a+x.s,0)/Math.max(1,h.reduce((a,x)=>a+x.n,0))*100;
+const last=hist.slice(-5),prev=hist.slice(-10,-5),imp=prev.length?Math.round(sum(last)-sum(prev)):null;
+el.innerHTML=`<div class="stats"><div><b>${hist.length}</b>Quizzes played</div><div><b>${Math.round(sum(hist))}%</b>Average accuracy</div><div><b>${best}%</b>Best score</div><div><b>${imp===null?"-":(imp>0?"+":"")+imp+"%"}</b>Last 5 vs previous 5</div></div>
+<h2>Accuracy by topic</h2>${TP.concat(MTP).map(t=>{const x=topics[t]||{c:0,n:0},p=x.n?Math.round(x.c/x.n*100):0;return `<div class="tr2"><span>${t}</span><div class="tk"><div style="width:${p}%"></div></div><b>${x.n?p+"%":"-"}</b></div>`}).join("")}
+<h2>Recent quizzes</h2><ul>${last.slice().reverse().map(h=>`<li>${new Date(h.d).toLocaleDateString()}: ${h.u==="math"?"Maths":"Python"} ${h.t}, ${h.l}, ${h.s}/${h.n}</li>`).join("")}</ul>
+<button class="btn" id="rst">Reset progress</button>`;
+document.getElementById("rst").onclick=()=>{if(confirm("Delete all saved progress?")){hist=[];topics={};best=0;sv();upd();render()}}}
+// Fill the topic/level dropdowns and set what happens when they change (back to the start screen)
+[["ftp",TP],["flv",LV],["stp",TP],["slv",LV],["mtp",MTP],["mlv",LV]].forEach(([id,a])=>{const s=document.getElementById(id);a.forEach(x=>s.add(new Option(x,x)))});
+document.getElementById("ftp").onchange=e=>{tp=e.target.value;showStart()};
+document.getElementById("flv").onchange=e=>{lv=e.target.value;showStart()};
+document.getElementById("mtp").onchange=e=>{tp=e.target.value;showStart()};
+document.getElementById("mlv").onchange=e=>{lv=e.target.value;showStart()};
+// Switch between the Python quiz and the Maths quiz. Each page has its own card and filters, so we reset the start screen of both
+function setSub(x){clearInterval(tick);showStart();sub=x;app=document.getElementById(x==="math"?"mapp":"app");tp="All";lv="All";["ftp","flv","mtp","mlv"].forEach(id=>document.getElementById(id).value="All");showStart()}
+if(location.hash==="#progress")render();
+// Start screen of the quiz: shows how many questions match and a Start button. The timer does not start until the button is clicked
+function showStart(){clearInterval(tick);upd();const n=cb().filter(q=>(tp==="All"||q.t===tp)&&(lv==="All"||q.l===lv)).length;
+app.innerHTML=n?`<div class="res"><p>Pick a topic and level above, then press start.</p><p>${n} question${n>1?"s":""} available. The timer starts only when you press the button.</p><button class="btn" id="st">Start quiz</button></div>`:`<div class="res"><p>No questions for this mix yet. Try another topic or level.</p></div>`;
+const b=document.getElementById("st");if(b)b.onclick=newRound}
+// Look for the button inside the open quiz card only (the Python and Maths pages both have a Start button)
+const b=app.querySelector("#st");if(b)b.onclick=newRound}
+// Switch between dark and light theme, update the toggle icon and remember the choice
+function theme(t){document.documentElement.setAttribute("data-theme",t);const sl=document.getElementById("sth");if(sl)sl.value=t;const b=document.getElementById("tgl");b.setAttribute("aria-checked",t==="light");b.setAttribute("aria-label",t==="light"?"Switch to dark mode":"Switch to light mode");b.querySelector(".k").innerHTML=t==="light"?'<svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="13" fill="#ffd54a"/><circle cx="14" cy="14" r="7.5" fill="#fff3b0"/></svg>':'<svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="13" fill="#eaf5fd"/><circle cx="18.5" cy="12" r="5" fill="#0b1a2a"/><circle cx="20" cy="10.3" r="1.5" fill="#fff"/></svg>';try{localStorage.setItem("qtheme",t)}catch(e){}}
+let th="dark";try{th=localStorage.getItem("qtheme")||"dark"}catch(e){}
+theme(th);
+document.getElementById("tgl").onclick=()=>theme(document.documentElement.getAttribute("data-theme")==="light"?"dark":"light");
+// If "use my name" is ticked, the name field becomes required
+const ck=document.querySelector("[name=credit]"),nm=document.getElementById("nm");
+ck.onchange=()=>{nm.required=ck.checked;document.getElementById("nl").textContent=ck.checked?"Your name or Instagram handle (required)":"Your name or Instagram handle (optional)"};
+// Send the form to Formspree without leaving the page and show a thank-you message
+document.getElementById("qf").onsubmit=async e=>{e.preventDefault();const f=e.target,m=document.getElementById("fmsg"),b=document.getElementById("sbtn");b.disabled=true;m.textContent="Sending...";try{const r=await fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});if(r.ok){f.reset();ck.onchange();m.textContent="Thank you! Your quiz was sent. We will review it and may feature it in a reel."}else m.textContent="Something went wrong. Please try again."}catch(_){m.textContent="Could not send. Check your internet and try again."}b.disabled=false};
+// Home page numbers (taken from the real data) and the count-up animation
+document.getElementById("sQ").dataset.n=BANK.length+MBANK.length;document.getElementById("sT").dataset.n=TP.length+MTP.length;document.getElementById("sL").dataset.n=LV.length;document.getElementById("sS").dataset.n=T;
+function countUp(el){const n=+el.dataset.n,t0=performance.now();(function f(t){const p=Math.min((t-t0)/900,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+// Run once on first load if Home is the open page
+if(!document.getElementById("pg-home").hidden)document.querySelectorAll(".stat b").forEach(countUp);
+// Topic shortcuts on Home: clicking a topic selects it and opens the Quiz page
+const tc=document.getElementById("tchips");tc.innerHTML=TP.map(t=>`<a href="#quiz" data-tp="${t}">${t}</a>`).join("");
+const mc=document.getElementById("mchips");mc.innerHTML=MTP.map(t=>`<a href="#maths" data-tp="${t}">${t}</a>`).join("");
+mc.onclick=e=>{const t=e.target.dataset&&e.target.dataset.tp;if(t){if(sub!=="math")setSub("math");tp=t;document.getElementById("mtp").value=t;showStart()}};
+tc.onclick=e=>{const t=e.target.dataset&&e.target.dataset.tp;if(t){if(sub!=="py")setSub("py");tp=t;document.getElementById("ftp").value=t;showStart()}};
+// Feedback form: sends to Formspree and shows a thank-you message
+document.getElementById("fbf").onsubmit=async e=>{e.preventDefault();const f=e.target,m=document.getElementById("fbmsg"),b=document.getElementById("fbbtn");b.disabled=true;m.textContent="Sending...";try{const r=await fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});if(r.ok){f.reset();m.textContent="Thank you for your feedback!"}else m.textContent="Something went wrong. Please try again."}catch(_){m.textContent="Could not send. Check your internet and try again."}b.disabled=false};
+// Scroll reveal: elements with class "rv" fade and slide in when they come into view
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll(".rv").forEach(el=>io?io.observe(el):el.classList.add("in"));
+// ===== GUEST PROFILE: avatar color comes from the ID (tri-color), level comes from quizzes played =====
+function pm(t){document.getElementById("pmsg").textContent=t}
+function updProf(){const c=["var(--blue)","var(--yellow)","var(--c3)"][[...prof.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3],i=(prof.name.trim()[0]||"G").toUpperCase();document.querySelectorAll(".av").forEach(a=>{a.textContent=i;a.style.background=c});document.getElementById("pchip").title=prof.name;document.querySelector(".eyebrow").textContent="Welcome, "+prof.name}
+function renderProfile(){updProf();const n=prof.n||0,tn=hist.reduce((a,x)=>a+x.n,0),avg=tn?Math.round(hist.reduce((a,x)=>a+x.s,0)/tn*100):0;
+document.getElementById("pname").value=prof.name;document.getElementById("pid").textContent=prof.id;document.getElementById("psince").textContent=new Date(prof.since).toLocaleDateString();const LS=[["Rookie",0],["Learner",5],["Coder",15],["Pro",30]];let li=0;LS.forEach((x,k)=>{if(n>=x[1])li=k});const nx=LS[li+1];document.getElementById("plv").textContent=LS[li][0];document.getElementById("plb").style.width=(nx?Math.round((n-LS[li][1])/(nx[1]-LS[li][1])*100):100)+"%";document.getElementById("plt").textContent=nx?(n-LS[li][1])+" of "+(nx[1]-LS[li][1])+" quizzes to reach "+nx[0]:"Top level reached";
+document.getElementById("pstats").innerHTML=`<div class="stat"><b>${n}</b>Quizzes played</div><div class="stat"><b>${avg}%</b>Average accuracy</div><div class="stat"><b>${best}%</b>Best score</div><div class="stat"><b>${Object.keys(topics).length}</b>Topics practiced</div>`}
+// Save a custom display name (also pre-fills the Submit form)
+document.getElementById("psave").onclick=()=>{const v=document.getElementById("pname").value.trim().slice(0,24);if(v){prof.name=v;prof.set=true;sv();updProf();pm("Name saved.")}else pm("Please type a name.")};
+// Backup code = your profile and progress as text. Paste it on another device to restore
+document.getElementById("pexp").onclick=async()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify({h:hist,t:topics,b:best,p:prof})))),a=document.getElementById("pcode");a.value=c;try{await navigator.clipboard.writeText(c);pm("Backup code copied.")}catch(_){a.select();pm("Code created. Copy it from the box.")}};
+document.getElementById("pimp").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("pcode").value.trim()))));if(!Array.isArray(d.h)||!d.t||typeof d.t!=="object"||!d.p||!d.p.id)throw 0;hist=d.h.slice(-30).map(x=>({s:+x.s||0,n:+x.n||1,t:String(x.t),l:String(x.l),u:x.u==="math"?"math":"py",d:+x.d||0}));topics=d.t;best=+d.b||0;prof={id:String(d.p.id).slice(0,8),name:String(d.p.name||"Guest").slice(0,24),since:+d.p.since||Date.now(),n:+d.p.n||0,set:!!d.p.set};sv();renderProfile();upd();pm("Profile restored.")}catch(_){pm("This code is not valid.")}};
+document.getElementById("prst").onclick=()=>{if(confirm("Delete this guest profile and all saved progress?")){hist=[];topics={};best=0;prof=newGuest();sv();renderProfile();upd();pm("New guest profile created.")}};
+sv();updProf();
+// ===== CALCULATOR: cv=number on screen, pv=previous number, op=pending operator, fresh=next digit starts a new number =====
+const KEYS=["C","\u232B","%","\u00F7","7","8","9","\u00D7","4","5","6","-","1","2","3","+","\u00B1","0",".","="];
+let cv="0",pv=null,op=null,fresh=false;
+document.getElementById("ckeys").innerHTML=KEYS.map(k=>`<button type="button" class="${"\u00F7\u00D7-+".includes(k)?"op":k==="="?"eq":k==="C"?"cl":""}" data-k="${k}">${k==="-"?"\u2212":k}</button>`).join("");
+function cdisp(){document.getElementById("cval").textContent=cv;document.getElementById("cprev").textContent=op?pv+" "+op:""}
+function cmp(){const a=pv,b=+cv,r=op==="+"?a+b:op==="-"?a-b:op==="\u00D7"?a*b:op==="\u00F7"?a/b:b;return isFinite(r)?String(Math.round(r*1e10)/1e10):"Error"}
+function calcKey(k){if(cv==="Error"&&k!=="C"){cv="0";pv=null;op=null}
+if(/^\d$/.test(k)){cv=fresh||cv==="0"?k:(cv.length<14?cv+k:cv);fresh=false}
+else if(k==="."){if(fresh){cv="0.";fresh=false}else if(!cv.includes("."))cv+="."}
+else if(k==="C"){cv="0";pv=null;op=null;fresh=false}
+else if(k==="\u232B"){if(!fresh)cv=cv.length>1?cv.slice(0,-1):"0"}
+else if(k==="\u00B1"){cv=cv==="0"?cv:String(-cv)}
+else if(k==="%"){cv=String(Math.round(cv/100*1e10)/1e10)}
+else{if(op&&!fresh)cv=cmp();pv=cv==="Error"?null:+cv;op=k==="="||cv==="Error"?null:k;fresh=true}
+cdisp()}
+document.getElementById("ckeys").onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)calcKey(k)};
+// Open / close the calculator panel
+function tgc(){const c=document.getElementById("calc"),b=document.getElementById("cfab");c.hidden=!c.hidden;b.setAttribute("aria-expanded",!c.hidden);b.setAttribute("aria-label",c.hidden?"Open calculator":"Close calculator")}
+document.getElementById("cfab").onclick=tgc;
+// Keyboard: works while focus is on the calculator. Esc closes it
+addEventListener("keydown",e=>{const c=document.getElementById("calc");if(c.hidden)return;if(e.key==="Escape"){tgc();document.getElementById("cfab").focus();return}if(!(c.contains(e.target)||e.target.id==="cfab"))return;const m={"*":"\u00D7","/":"\u00F7","Enter":"=","=":"=","Backspace":"\u232B","Delete":"C","c":"C","C":"C","+":"+","-":"-",".":".","%":"%"},k=/^\d$/.test(e.key)?e.key:m[e.key];if(k){e.preventDefault();calcKey(k)}});
+// ===== SETTINGS: applySet() puts the settings into effect, fillSet() shows them in the controls, ss() saves them =====
+function ss(){try{localStorage.setItem("qset",JSON.stringify(ST))}catch(e){}}
+function applySet(){const d=document.documentElement;T=ST.timer;d.classList.toggle("noanim",!ST.anim);d.style.fontSize=({small:"90%",normal:"100%",large:"112%"})[ST.size]||"100%";document.getElementById("cfab").hidden=!ST.calc;if(!ST.calc&&!document.getElementById("calc").hidden)tgc();document.getElementById("sS").dataset.n=T;const em=document.querySelector("em.gt");if(em)em.textContent=T?T+" seconds":"no time"}
+function fillSet(){document.getElementById("sti").value=ST.timer;document.getElementById("snq").value=ST.nq;document.getElementById("sau").checked=ST.auto;document.getElementById("sso").checked=ST.sound;document.getElementById("saf").checked=ST.askfeed;document.getElementById("ssz").value=ST.size;document.getElementById("san").checked=ST.anim;document.getElementById("scl").checked=ST.calc;document.getElementById("sth").value=document.documentElement.getAttribute("data-theme")||"dark"}
+// Short sound for right / wrong answers (only when Sound effects is on)
+function beep(ok){if(!ST.sound)return;try{const A=window.AudioContext||window.webkitAudioContext,c=beep.c||(beep.c=new A()),o=c.createOscillator(),g=c.createGain();o.frequency.value=ok?660:220;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+(ok?.15:.3))}catch(e){}}
+// One listener for all settings controls
+document.getElementById("pg-settings").onchange=e=>{const v=e.target,m={sti:()=>ST.timer=+v.value,snq:()=>ST.nq=+v.value,sau:()=>ST.auto=v.checked,sso:()=>ST.sound=v.checked,saf:()=>ST.askfeed=v.checked,ssz:()=>ST.size=v.value,san:()=>ST.anim=v.checked,scl:()=>ST.calc=v.checked,sth:()=>theme(v.value)};(m[v.id]||(()=>{}))();ss();applySet();if(v.id==="sti"||v.id==="snq")showStart()};
+document.getElementById("srs").onclick=()=>{ST={...DEF};ss();applySet();theme("dark");fillSet();showStart();document.getElementById("smsg").textContent="Settings reset."};
+document.getElementById("sda").onclick=()=>{if(confirm("Delete all progress, your guest profile and settings?")){hist=[];topics={};best=0;prof=newGuest();sv();ST={...DEF};ss();applySet();theme("dark");fillSet();upd();updProf();document.getElementById("smsg").textContent="All data deleted."}};
+applySet();fillSet();
+// ===== FEED: functions that read and post scores (the FEED_URL and FEED_KEY settings are at the top of the script) =====
+// Read the latest posts (database, or this device in demo mode)
+async function feedGet(){if(!FEED_URL){try{return JSON.parse(localStorage.getItem("qfeed")||"[]")}catch(e){return[]}}const r=await fetch(FEED_URL+"/rest/v1/feed?select=*&order=created_at.desc&limit=50",{headers:FH});if(!r.ok)throw 0;return r.json()}
+// Add one post. Returns true when saved
+async function feedPost(p){if(!FEED_URL){const a=await feedGet();a.unshift({...p,created_at:new Date().toISOString()});localStorage.setItem("qfeed",JSON.stringify(a.slice(0,50)));return true}const r=await fetch(FEED_URL+"/rest/v1/feed",{method:"POST",headers:{...FH,Prefer:"return=minimal"},body:JSON.stringify(p)});return r.ok}
+// Called when the player taps "Yes, post". Posts under the guest name and ID. Waits 20 seconds between posts to reduce spam
+async function sendScore(score,N,rk){try{if(Date.now()-(+localStorage.getItem("qfl")||0)<20000)return"<p>Please wait a few seconds before posting again.</p>";const p={gid:prof.id,name:prof.name,score,total:N,subject:sub,topic:tp,level:lv,rank:rk};if(await feedPost(p)){localStorage.setItem("qfl",Date.now());return'<p>Posted to the Feed! <a href="#feed">See the Feed</a></p>'+(FEED_URL?"":"<p><small>Demo mode: only visible on this device.</small></p>")}}catch(e){}return"<p>Could not post. Try again later.</p>"}
+function ago(d){const m=Math.floor((Date.now()-new Date(d))/6e4);return m<1?"just now":m<60?m+" min ago":m<1440?Math.floor(m/60)+" h ago":Math.floor(m/1440)+" d ago"}
+function avc(id){return["var(--blue)","var(--yellow)","var(--c3)"][[...String(id)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3]}
+// Draw the Feed page. All text from the database goes through esc() so nobody can inject code
+async function renderFeed(){const el=document.getElementById("flist");el.textContent="Loading...";document.getElementById("fnote").hidden=!!FEED_URL;try{const f=document.getElementById("ffil").value,a=(await feedGet()).filter(x=>f==="all"||x.subject===f);el.innerHTML=a.length?a.map(x=>`<div class="post"><span class="av sm" style="background:${avc(x.gid)}">${esc(String(x.name)[0]||"G").toUpperCase()}</span><div><b>${esc(String(x.name))}</b> <small>#${esc(String(x.gid))}, ${ago(x.created_at)}</small><p>scored <b>${+x.score}/${+x.total}</b> (${Math.round(x.score/x.total*100)}%) in ${x.subject==="math"?"Maths":"Python"}, ${esc(String(x.topic))}, ${esc(String(x.level))}</p><span class="lvl">${esc(String(x.rank))}</span></div></div>`).join(""):"No posts yet. Play a quiz and post your score!"}catch(_){el.textContent="Could not load the feed. Try again."}}
+document.getElementById("ffil").onchange=renderFeed;document.getElementById("fref").onclick=renderFeed;
+// Clicking the logo goes to the Home page. If already there, scroll to the top
+document.querySelector(".brand").onclick=()=>{if(!location.hash||location.hash==="#home")scrollTo({top:0,behavior:"smooth"})};
+// Show the quiz start screen when the page loads
+showStart();
 </script>
-
 </body>
 </html>
