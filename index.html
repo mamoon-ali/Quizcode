@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b1e'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='22' font-weight='700' text-anchor='middle' fill='%238b7bff'%3Eq.py%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='22' font-weight='700' text-anchor='middle' fill='%237cc4f0'%3Eq.py%3C/text%3E%3C/svg%3E">
 <title>quizcode.py – daily Python quiz</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* ===== THEME COLORS (dark is default). Tri-color palette: --blue = violet, --yellow = teal, --c3 = coral. Change colors here ===== */
-:root{--bg:#0a0b1e;--surface:#12132e;--ink:#fff;--muted:#a9acd4;--blue:#8b7bff;--yellow:#22e0b8;--c3:#ff7a59;--ok:#4be08a;--bad:#ff7b72;--line:#2a2c55;
+/* ===== THEME COLORS (dark is default). Palette: --blue = soft sky blue (text, borders), --yellow = sky blue (buttons), --c3 = soft coral. Change colors here ===== */
+:root{--bg:#0b1220;--surface:#121b2c;--ink:#e9eef7;--muted:#9aa9bf;--blue:#7cc4f0;--yellow:#52b4ea;--c3:#f08a6b;--ok:#4be08a;--bad:#ff7b72;--line:#24334b;
 --sans:"Bricolage Grotesque",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 /* ===== BASIC PAGE LAYOUT ===== */
@@ -78,19 +78,19 @@ li{margin:6px 0}
 .cf{position:fixed;top:-14px;width:9px;height:14px;z-index:20;pointer-events:none;animation:fall 2.4s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(var(--r))}}
 /* ===== LIGHT THEME: only the colors change when data-theme="light" ===== */
-:root[data-theme="light"]{--bg:#fff;--surface:#f6f4ff;--ink:#14122e;--muted:#5a5878;--blue:#5b3df5;--yellow:#12c9a4;--c3:#e8502f;--ok:#1b7a43;--bad:#b3261e;--line:#dcd9f5;color-scheme:light}
+:root[data-theme="light"]{--bg:#fff;--surface:#f2f8fc;--ink:#13202e;--muted:#566a7d;--blue:#1f7fb8;--yellow:#4db4e8;--c3:#d9603e;--ok:#1b7a43;--bad:#b3261e;--line:#d3e2ee;color-scheme:light}
 /* ===== THEME TOGGLE SWITCH (sun / moon slider) ===== */
 nav button{font:600 1rem var(--sans);color:var(--ink);background:none;padding:8px 16px;border-radius:99px;border:2px solid var(--blue);cursor:pointer}
 nav button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 nav .sw{position:relative;width:62px;height:34px;padding:0;background:var(--surface);border:2px solid var(--blue);border-radius:99px;cursor:pointer;transition:background-color .3s}
 .sw .k{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;transition:transform .4s cubic-bezier(.4,0,.2,1)}
-nav .sw{width:58px;height:32px;border-width:3px;overflow:hidden;background:#0e0a24;box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 25%,transparent),0 0 14px color-mix(in srgb,var(--blue) 55%,transparent),inset 0 3px 6px rgba(0,0,0,.6)}
-:root[data-theme="light"] nav .sw{background:linear-gradient(180deg,#efe9ff,#b9a9ff);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 20%,transparent),inset 0 3px 6px rgba(40,20,120,.25)}
+nav .sw{width:58px;height:32px;border-width:3px;overflow:hidden;background:#0b1a2a;box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 25%,transparent),0 0 14px color-mix(in srgb,var(--blue) 55%,transparent),inset 0 3px 6px rgba(0,0,0,.6)}
+:root[data-theme="light"] nav .sw{background:linear-gradient(180deg,#e3f3fd,#9fd3f2);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 20%,transparent),inset 0 3px 6px rgba(10,70,120,.25)}
 .sw .k{left:3px;top:2px;width:22px;height:22px;background:none;transform:translateX(24px);box-shadow:0 0 10px color-mix(in srgb,var(--blue) 60%,transparent)}
 .sw[aria-checked=true] .k{transform:none}
 .sw .dc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.dc .stars{fill:#d8fff6;transition:opacity .4s}
-.dc .stars path{fill:none;stroke:#22e0b8;stroke-width:1.4;stroke-linecap:round}
+.dc .stars{fill:#d6eefc;transition:opacity .4s}
+.dc .stars path{fill:none;stroke:#7cc4f0;stroke-width:1.4;stroke-linecap:round}
 .dc .clouds{fill:#fff;opacity:0;transition:opacity .4s}
 .sw[aria-checked=true] .stars{opacity:0}
 .sw[aria-checked=true] .clouds{opacity:1}
@@ -519,7 +519,7 @@ function route(){if(document.startViewTransition&&!matchMedia("(prefers-reduced-
 function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p!=="quiz")showStart();if(p==="home")document.querySelectorAll(".stat b").forEach(countUp);scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 // Confetti animation for a perfect score
-function boom(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#8b7bff","#22e0b8","#ff7a59"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+function boom(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#7cc4f0","#52b4ea","#f08a6b"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
 // Python tips: one tip is chosen by the day number, so it changes daily
 const TIPS=["Use enumerate() to get the index and the value in a loop.","f-strings make formatting easy: f'Hi {name}'.","List comprehension: [x * 2 for x in nums] builds a list in one line.","zip() lets you loop over two lists together.","set() removes duplicates from a list.","Use with open(...) so the file closes automatically.","dict.get(key, default) avoids a KeyError."];
 document.getElementById("tip").textContent=TIPS[Math.floor(Date.now()/864e5)%TIPS.length];
@@ -547,7 +547,7 @@ function showStart(){clearInterval(tick);upd();const n=BANK.filter(q=>(tp==="All
 app.innerHTML=n?`<div class="res"><p>Pick a topic and level above, then press start.</p><p>${n} question${n>1?"s":""} available. The timer starts only when you press the button.</p><button class="btn" id="st">Start quiz</button></div>`:`<div class="res"><p>No questions for this mix yet. Try another topic or level.</p></div>`;
 const b=document.getElementById("st");if(b)b.onclick=newRound}
 // Switch between dark and light theme, update the toggle icon and remember the choice
-function theme(t){document.documentElement.setAttribute("data-theme",t);const b=document.getElementById("tgl");b.setAttribute("aria-checked",t==="light");b.setAttribute("aria-label",t==="light"?"Switch to dark mode":"Switch to light mode");b.querySelector(".k").innerHTML=t==="light"?'<svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="13" fill="#ffd54a"/><circle cx="14" cy="14" r="7.5" fill="#fff3b0"/></svg>':'<svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="13" fill="#f1edff"/><circle cx="18.5" cy="12" r="5" fill="#0e0a24"/><circle cx="20" cy="10.3" r="1.5" fill="#fff"/></svg>';try{localStorage.setItem("qtheme",t)}catch(e){}}
+function theme(t){document.documentElement.setAttribute("data-theme",t);const b=document.getElementById("tgl");b.setAttribute("aria-checked",t==="light");b.setAttribute("aria-label",t==="light"?"Switch to dark mode":"Switch to light mode");b.querySelector(".k").innerHTML=t==="light"?'<svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="13" fill="#ffd54a"/><circle cx="14" cy="14" r="7.5" fill="#fff3b0"/></svg>':'<svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="13" fill="#eaf5fd"/><circle cx="18.5" cy="12" r="5" fill="#0b1a2a"/><circle cx="20" cy="10.3" r="1.5" fill="#fff"/></svg>';try{localStorage.setItem("qtheme",t)}catch(e){}}
 let th="dark";try{th=localStorage.getItem("qtheme")||"dark"}catch(e){}
 theme(th);
 document.getElementById("tgl").onclick=()=>theme(document.documentElement.getAttribute("data-theme")==="light"?"dark":"light");
