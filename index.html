@@ -276,6 +276,9 @@ main{padding:24px 16px 96px}
 .fp textarea{display:block;width:100%;margin:6px 0 10px;font:400 .95rem var(--sans);padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:60px}
 #phint{display:block;margin-top:6px;color:var(--muted)}
 #fcomp{margin:18px 0;max-width:760px}
+.adm{display:block}
+.adm[hidden]{display:none}
+.del{margin-left:8px;font:600 .8rem var(--mono);padding:2px 10px;border-radius:8px;border:2px solid var(--bad);background:none;color:var(--bad);cursor:pointer}
 /* Turn animations off for people who prefer reduced motion */
 @media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
 </style>
@@ -440,6 +443,7 @@ main{padding:24px 16px 96px}
 <div class="card pcard"><div class="av" id="pav"></div><div><label>Display name<input id="pname" maxlength="24"></label><button class="btn" id="psave" type="button">Save name</button><small id="phint">You can change your name once every 14 days.</small><p>Level: <span class="lvl" id="plv"></span></p><div class="lvbar" role="img" aria-label="Level progress"><div id="plb"></div></div><small id="plt"></small><p>Guest ID: <code id="pid"></code>, since <span id="psince"></span></p><p id="pmsg" role="status"></p></div></div>
 <div class="stats4" id="pstats"></div>
 <div class="card pcard" style="display:block"><h2 style="margin-top:0">Backup code</h2><p>Create a code to save your progress, or paste a code to restore it.</p><textarea id="pcode" aria-label="Backup code"></textarea><div class="btns"><button class="btn alt" id="pexp" type="button">Create and copy code</button><button class="btn" id="pimp" type="button">Restore from code</button><button class="btn" id="prst" type="button">Reset profile</button></div></div>
+<div class="card pcard adm" id="admbox" hidden><h2 style="margin-top:0">Admin</h2><p id="admst">Log in to delete posts from the Feed and Feedback pages.</p><label>Admin email<input id="aem" type="email" autocomplete="username"></label><label>Password<input id="apw" type="password" autocomplete="current-password"></label><div class="btns"><button class="btn alt" id="alog" type="button">Admin login</button><button class="btn" id="alo" type="button" hidden>Log out</button></div></div>
 </section>
 
 <!-- SUBMIT PAGE: form data goes to Formspree and arrives in your email -->
@@ -612,6 +616,9 @@ const MBANK=[
 const FEED_URL="https://pvxnaxydoncdpghwsuhl.supabase.co",FEED_KEY="sb_publishable_nlPCfW3wwpCvo30D4WCzVg_8lOtvvGI";
 // New "sb_" keys go only in the apikey header. Old JWT-style keys also need the Authorization header
 const FH={apikey:FEED_KEY,"Content-Type":"application/json"};if(!FEED_KEY.startsWith("sb_"))FH.Authorization="Bearer "+FEED_KEY;
+// ADMIN: only this guest ID sees the Admin box on the Profile page. The real protection is the Supabase login + database rule (see supabase-admin.sql)
+const ADMIN_ID="HWP574";let ADM=null;try{ADM=sessionStorage.getItem("qadm")}catch(e){}
+function isAdm(){return !!ADM&&prof.id===ADMIN_ID}
 // ===== SETTINGS (saved in localStorage "qset"). ST = current settings, DEF = defaults =====
 const DEF={timer:45,nq:5,sound:false,anim:true,size:"normal",auto:false,calc:true,askfeed:true};
 let ST={...DEF};try{ST={...DEF,...JSON.parse(localStorage.getItem("qset")||"{}")}}catch(e){}
@@ -745,7 +752,7 @@ document.querySelectorAll(".rv").forEach(el=>io?io.observe(el):el.classList.add(
 // ===== GUEST PROFILE: avatar color comes from the ID (tri-color), level comes from quizzes played =====
 function pm(t){document.getElementById("pmsg").textContent=t}
 function updProf(){const c=["var(--blue)","var(--yellow)","var(--c3)"][[...prof.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3],i=(prof.name.trim()[0]||"G").toUpperCase();document.querySelectorAll(".av").forEach(a=>{a.textContent=i;a.style.background=c});document.getElementById("pchip").title=prof.name;document.querySelector(".eyebrow").textContent="Welcome, "+prof.name}
-function renderProfile(){updProf();const n=prof.n||0,tn=hist.reduce((a,x)=>a+x.n,0),avg=tn?Math.round(hist.reduce((a,x)=>a+x.s,0)/tn*100):0;
+function renderProfile(){updProf();admUI();const n=prof.n||0,tn=hist.reduce((a,x)=>a+x.n,0),avg=tn?Math.round(hist.reduce((a,x)=>a+x.s,0)/tn*100):0;
 document.getElementById("pname").value=prof.name;document.getElementById("phint").textContent=prof.nameAt&&Date.now()-prof.nameAt<14*864e5?"Next name change: "+new Date(prof.nameAt+14*864e5).toLocaleDateString():"You can change your name once every 14 days.";document.getElementById("pid").textContent=prof.id;document.getElementById("psince").textContent=new Date(prof.since).toLocaleDateString();const LS=[["Rookie",0],["Learner",5],["Coder",15],["Pro",30]];let li=0;LS.forEach((x,k)=>{if(n>=x[1])li=k});const nx=LS[li+1];document.getElementById("plv").textContent=LS[li][0];document.getElementById("plb").style.width=(nx?Math.round((n-LS[li][1])/(nx[1]-LS[li][1])*100):100)+"%";document.getElementById("plt").textContent=nx?(n-LS[li][1])+" of "+(nx[1]-LS[li][1])+" quizzes to reach "+nx[0]:"Top level reached";
 document.getElementById("pstats").innerHTML=`<div class="stat"><b>${n}</b>Quizzes played</div><div class="stat"><b>${avg}%</b>Average accuracy</div><div class="stat"><b>${best}%</b>Best score</div><div class="stat"><b>${Object.keys(topics).length}</b>Topics practiced</div>`}
 // Save a custom display name (also pre-fills the Submit form)
@@ -802,9 +809,9 @@ function avc(id){return["var(--blue)","var(--yellow)","var(--c3)"][[...String(id
 function who(x){return`<span class="av sm" style="background:${avc(x.gid)}">${esc(String(x.name)[0]||"G").toUpperCase()}</span>`}
 function nmh(x){return`<b>${esc(String(x.name))}</b> <small>#${esc(String(x.gid))}, ${ago(x.created_at)}</small>`}
 // Draw the Feed page: score posts (with optional note) and notes / own explanations
-async function renderFeed(){const el=document.getElementById("flist");el.textContent="Loading...";document.getElementById("fnote").hidden=!!FEED_URL;try{const f=document.getElementById("ffil").value,a=(await feedGet()).filter(x=>f==="all"||x.subject===f);el.innerHTML=a.length?a.map(x=>`<div class="post">${who(x)}<div>${nmh(x)}${x.subject==="note"?"":`<p>scored <b>${+x.score}/${+x.total}</b> (${Math.round(x.score/x.total*100)}%) in ${x.subject==="math"?"Maths":"Python"}, ${esc(String(x.topic))}, ${esc(String(x.level))}</p><span class="lvl">${esc(String(x.rank))}</span>`}${x.note?`<p class="nt">${esc(String(x.note))}</p>`:""}</div></div>`).join(""):"No posts yet. Play a quiz and post your score, or share your own explanation above!"}catch(_){el.textContent="Could not load the feed. Try again."}}
+async function renderFeed(){const el=document.getElementById("flist");el.textContent="Loading...";document.getElementById("fnote").hidden=!!FEED_URL;try{const f=document.getElementById("ffil").value,a=(await feedGet()).filter(x=>f==="all"||x.subject===f);el.innerHTML=a.length?a.map(x=>`<div class="post">${who(x)}<div>${nmh(x)}${delb(x,"feed")}${x.subject==="note"?"":`<p>scored <b>${+x.score}/${+x.total}</b> (${Math.round(x.score/x.total*100)}%) in ${x.subject==="math"?"Maths":"Python"}, ${esc(String(x.topic))}, ${esc(String(x.level))}</p><span class="lvl">${esc(String(x.rank))}</span>`}${x.note?`<p class="nt">${esc(String(x.note))}</p>`:""}</div></div>`).join(""):"No posts yet. Play a quiz and post your score, or share your own explanation above!"}catch(_){el.textContent="Could not load the feed. Try again."}}
 // Draw the public feedback list on the Feedback page
-async function renderFb(){const el=document.getElementById("fblist");try{const a=await feedGet("feedback");el.innerHTML=a.length?a.map(x=>`<div class="post">${who(x)}<div>${nmh(x)} <span class="lvl">${esc(String(x.type))}</span><p>${esc(String(x.rating))}</p><p class="nt">${esc(String(x.message))}</p></div></div>`).join(""):"No feedback yet. Be the first!"}catch(_){el.textContent="Could not load feedback."}}
+async function renderFb(){const el=document.getElementById("fblist");try{const a=await feedGet("feedback");el.innerHTML=a.length?a.map(x=>`<div class="post">${who(x)}<div>${nmh(x)}${delb(x,"feedback")} <span class="lvl">${esc(String(x.type))}</span><p>${esc(String(x.rating))}</p><p class="nt">${esc(String(x.message))}</p></div></div>`).join(""):"No feedback yet. Be the first!"}catch(_){el.textContent="Could not load feedback."}}
 document.getElementById("ffil").onchange=renderFeed;document.getElementById("fref").onclick=renderFeed;
 // Own explanation / tip: posted to the Feed as a note under your guest name
 document.getElementById("fpost").onclick=async()=>{const t=document.getElementById("fnote2"),m=document.getElementById("fcm"),v=t.value.trim();if(!v){m.textContent="Write something first.";return}if(cool()){m.textContent="Please wait a few seconds before posting again.";return}try{if(await feedPost({gid:prof.id,name:prof.name,score:null,total:null,subject:"note",topic:"",level:"",rank:"",note:v.slice(0,300)})){t.value="";m.textContent="Posted!";renderFeed();return}}catch(e){}m.textContent="Could not post. Try again later."};
@@ -817,6 +824,15 @@ addEventListener("hashchange",()=>menu(false));
 addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
 document.addEventListener("click",e=>{if(!e.target.closest("nav"))menu(false)});
 let lastY=0;addEventListener("scroll",()=>{const y=scrollY;document.querySelector(".top").classList.toggle("hide",innerWidth<720&&y>lastY&&y>80&&!tBar.classList.contains("open"));lastY=y},{passive:true});
+// ===== ADMIN: log in with the Supabase admin user, then Delete buttons appear on Feed and Feedback posts =====
+function admUI(){const on=prof.id===ADMIN_ID;document.getElementById("admbox").hidden=!on;document.getElementById("admst").textContent=isAdm()?"Admin mode is ON. Delete buttons are visible on the Feed and Feedback pages.":"Log in to delete posts from the Feed and Feedback pages.";document.getElementById("alog").hidden=isAdm();document.getElementById("alo").hidden=!isAdm()}
+function admOut(){ADM=null;try{sessionStorage.removeItem("qadm")}catch(e){}admUI()}
+function delb(x,tb){return isAdm()&&x.id!==undefined?`<button class="del" type="button" data-t="${tb}" data-id="${+x.id}">Delete</button>`:""}
+document.getElementById("alog").onclick=async()=>{const m=document.getElementById("admst");try{const r=await fetch(FEED_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:FEED_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:document.getElementById("aem").value.trim(),password:document.getElementById("apw").value})}),d=await r.json();if(r.ok&&d.access_token){ADM=d.access_token;try{sessionStorage.setItem("qadm",ADM)}catch(e){}document.getElementById("apw").value="";admUI();return}m.textContent="Login failed. Check the email and password."}catch(_){m.textContent="Could not connect."}};
+document.getElementById("alo").onclick=admOut;
+// Delete one post. The database only allows this for the admin login. return=representation tells us if a row was really deleted
+async function delPost(e){const b=e.target.closest(".del");if(!b||!isAdm()||!confirm("Delete this post for everyone?"))return;b.disabled=true;try{const r=await fetch(FEED_URL+"/rest/v1/"+b.dataset.t+"?id=eq."+b.dataset.id,{method:"DELETE",headers:{apikey:FEED_KEY,Authorization:"Bearer "+ADM,Prefer:"return=representation"}});if(r.status===401){admOut();alert("Admin session expired. Log in again on the Profile page.");return}const d=r.ok?await r.json():[];if(d.length){b.closest(".post").remove();return}}catch(_){}b.disabled=false;alert("Could not delete. Check the admin email in supabase-admin.sql.")}
+document.getElementById("flist").onclick=delPost;document.getElementById("fblist").onclick=delPost;
 // Clicking the logo goes to the Home page. If already there, scroll to the top
 document.querySelector(".brand").onclick=()=>{if(!location.hash||location.hash==="#home")scrollTo({top:0,behavior:"smooth"})};
 // Show the quiz start screen when the page loads
