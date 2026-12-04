@@ -272,6 +272,10 @@ main{padding:24px 16px 96px}
 .th{display:block;flex-basis:100%;font:700 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .mo{display:inline-block}
 }
+.nt{color:var(--ink)!important;margin:6px 0 0!important;overflow-wrap:anywhere}
+.fp textarea{display:block;width:100%;margin:6px 0 10px;font:400 .95rem var(--sans);padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:60px}
+#phint{display:block;margin-top:6px;color:var(--muted)}
+#fcomp{margin:18px 0;max-width:760px}
 /* Turn animations off for people who prefer reduced motion */
 @media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
 </style>
@@ -279,15 +283,15 @@ main{padding:24px 16px 96px}
 <body>
 <header class="top"><!-- TOP MENU: each tab link changes the URL hash (#about, #quiz, #progress, #submit) and the JS function route() shows that page -->
 <div class="wrap"><nav aria-label="Main">
-<!-- Order: account icon (left), logo, page list, settings, theme toggle, menu button (phones only) -->
-<a class="pchip" id="pchip" href="#profile" aria-label="Guest profile"><span class="av sm"></span></a><a class="brand" href="#home">quizcode<span>.py</span></a>
+<!-- Order: logo, page list, settings, theme toggle, account icon (right), menu button (phones only) -->
+<a class="brand" href="#home">quizcode<span>.py</span></a>
 <div class="tabs" id="tabs">
 <div class="tg"><span class="th">Learn</span><a href="#home" data-p="home">Home</a><a href="#quiz" data-p="quiz">Python</a><a href="#maths" data-p="maths">Maths</a></div>
 <div class="tg"><span class="th">You</span><a href="#progress" data-p="progress">Progress</a><a href="#feed" data-p="feed">Feed</a></div>
 <div class="tg"><span class="th">Community</span><a href="#submit" data-p="submit">Submit</a><a href="#feedback" data-p="feedback">Feedback</a></div>
 <div class="tg"><span class="th">Info</span><a href="#about" data-p="about">About</a><a class="mo" href="#policies" data-p="policies">Policies</a></div>
 </div>
-<a class="pchip gchip" id="gchip" href="#settings" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></a><button id="tgl" class="sw" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode"><svg class="dc" viewBox="0 0 72 34" aria-hidden="true"><g class="stars"><circle cx="12" cy="10" r="1.5"/><circle cx="22" cy="20" r="1.2"/><circle cx="16" cy="26" r="1"/><circle cx="30" cy="9" r="1"/><circle cx="36" cy="25" r="1.2"/><path d="M8 17h14M14 13h10M20 23h10"/></g><g class="clouds"><ellipse cx="52" cy="23" rx="9" ry="4"/><ellipse cx="58" cy="18" rx="6" ry="4"/><ellipse cx="46" cy="19" rx="5" ry="3"/></g></svg><span class="k"></span></button><button class="mbtn" id="mbtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="tabs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="pchip gchip" id="gchip" href="#settings" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></a><button id="tgl" class="sw" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode"><svg class="dc" viewBox="0 0 72 34" aria-hidden="true"><g class="stars"><circle cx="12" cy="10" r="1.5"/><circle cx="22" cy="20" r="1.2"/><circle cx="16" cy="26" r="1"/><circle cx="30" cy="9" r="1"/><circle cx="36" cy="25" r="1.2"/><path d="M8 17h14M14 13h10M20 23h10"/></g><g class="clouds"><ellipse cx="52" cy="23" rx="9" ry="4"/><ellipse cx="58" cy="18" rx="6" ry="4"/><ellipse cx="46" cy="19" rx="5" ry="3"/></g></svg><span class="k"></span></button><a class="pchip" id="pchip" href="#profile" aria-label="Guest profile"><span class="av sm"></span></a><button class="mbtn" id="mbtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="tabs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </nav></div></header>
 <main>
 
@@ -357,8 +361,10 @@ main{padding:24px 16px 96px}
 <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <input type="hidden" name="_subject" value="Website feedback - quizcode.py">
 <button class="btn" type="submit" id="fbbtn">Send feedback</button>
-<p id="fbmsg" role="status">Thanks for helping us improve.</p>
+<p id="fbmsg" role="status">Your feedback is shown publicly with your name. Your email stays private.</p>
 </form>
+<h2 class="sec">What others said</h2>
+<div class="flist" id="fblist"></div>
 </section>
 
 <!-- POLICIES PAGE: privacy, terms and submission policy (linked from the footer) -->
@@ -371,7 +377,7 @@ main{padding:24px 16px 96px}
 <li>Your scores, progress and theme choice are saved only in your own browser. We cannot see them. Clearing your browser data or using Reset progress removes them.</li>
 <li>If you use the Submit or Feedback form, the details you type (name, handle, email, message) are sent to us through Formspree. We use them only to review your quiz or feedback.</li>
 <li>Vercel (hosting), Formspree (forms), Supabase (Feed database) and Google Fonts (fonts) may process basic technical data, such as your IP address, under their own policies.</li>
-<li>If you choose to post a score to the Feed, your display name, guest ID and score become public. You can ask us to remove a post.</li>
+<li>If you post a score or note to the Feed, or send Feedback, your display name, guest ID and message become public. Your email stays private. You can ask us to remove a post.</li>
 <li>We do not sell your data and we do not show ads.</li></ul></div>
 <div class="blk rv"><h2>Terms of Use</h2><ul>
 <li>quizcode.py is made for learning and practice. We try to keep every question and explanation correct, but we cannot promise there are no mistakes. Please tell us if you find one.</li>
@@ -422,7 +428,8 @@ main{padding:24px 16px 96px}
 <h1 class="ph">Feed</h1>
 <p class="lead">Scores that players chose to share. Finish a quiz and tap Yes, post to add yours.</p>
 <p class="note" id="fnote" hidden>Demo mode: the shared database is not connected yet, so posts are saved only on this device.</p>
-<div class="fbar"><label>Show <select id="ffil"><option value="all">All</option><option value="py">Python</option><option value="math">Maths</option></select></label><button class="btn" id="fref" type="button">Refresh</button></div>
+<div class="card fm" id="fcomp"><label>Share your own explanation or tip<textarea id="fnote2" rows="3" maxlength="300" placeholder="Explain a concept in your own words..."></textarea></label><button class="btn" id="fpost" type="button">Post to Feed</button><p id="fcm" role="status"></p></div>
+<div class="fbar"><label>Show <select id="ffil"><option value="all">All</option><option value="py">Python</option><option value="math">Maths</option><option value="note">Notes</option></select></label><button class="btn" id="fref" type="button">Refresh</button></div>
 <div class="flist" id="flist"></div>
 </section>
 
@@ -430,7 +437,7 @@ main{padding:24px 16px 96px}
 <section id="pg-profile" hidden>
 <h1 class="ph">Guest profile</h1>
 <p class="lead">No sign-up needed. Your guest profile and progress stay in this browser. Use a backup code to move them to another device.</p>
-<div class="card pcard"><div class="av" id="pav"></div><div><label>Display name<input id="pname" maxlength="24"></label><button class="btn" id="psave" type="button">Save name</button><p>Level: <span class="lvl" id="plv"></span></p><div class="lvbar" role="img" aria-label="Level progress"><div id="plb"></div></div><small id="plt"></small><p>Guest ID: <code id="pid"></code>, since <span id="psince"></span></p><p id="pmsg" role="status"></p></div></div>
+<div class="card pcard"><div class="av" id="pav"></div><div><label>Display name<input id="pname" maxlength="24"></label><button class="btn" id="psave" type="button">Save name</button><small id="phint">You can change your name once every 14 days.</small><p>Level: <span class="lvl" id="plv"></span></p><div class="lvbar" role="img" aria-label="Level progress"><div id="plb"></div></div><small id="plt"></small><p>Guest ID: <code id="pid"></code>, since <span id="psince"></span></p><p id="pmsg" role="status"></p></div></div>
 <div class="stats4" id="pstats"></div>
 <div class="card pcard" style="display:block"><h2 style="margin-top:0">Backup code</h2><p>Create a code to save your progress, or paste a code to restore it.</p><textarea id="pcode" aria-label="Backup code"></textarea><div class="btns"><button class="btn alt" id="pexp" type="button">Create and copy code</button><button class="btn" id="pimp" type="button">Restore from code</button><button class="btn" id="prst" type="button">Reset profile</button></div></div>
 </section>
@@ -540,7 +547,17 @@ const BANK=[
 {c:'a, b = 1, 2\na, b = b, a\nprint(a, b)',o:['1 2','2 1','2 2'],a:1,w:'Python can swap two values in one line.',d:'The right side (b, a) is built first as a tuple, then unpacked into a and b. No temporary variable is needed.',t:'Basics',l:'Intermediate'},
 {c:'nums = [3, 1, 2]\nnums.sort()\nprint(nums)',o:['[3, 1, 2]','[1, 2, 3]','None'],a:1,w:'sort() sorts the list in place.',d:'sort() changes the original list. If you want a new sorted list, use sorted(nums).',t:'Lists',l:'Beginner'},
 {c:'print([1, 2, 3] + [4])',o:['[1, 2, 3, 4]','[5, 6, 7]','Error'],a:0,w:'The + operator joins two lists.',d:'It does not add the numbers. It creates a new list with all items from both lists.',t:'Lists',l:'Beginner'},
-{c:'x = [1, 2, 3]\nprint(x.sort())',o:['[1, 2, 3]','None','Error'],a:1,w:'sort() returns None because it changes the list in place.',d:'A common mistake is writing x = x.sort(), which sets x to None. Use sorted(x) when you need the result.',t:'Lists',l:'Intermediate'}
+{c:'x = [1, 2, 3]\nprint(x.sort())',o:['[1, 2, 3]','None','Error'],a:1,w:'sort() returns None because it changes the list in place.',d:'A common mistake is writing x = x.sort(), which sets x to None. Use sorted(x) when you need the result.',t:'Lists',l:'Intermediate'},
+{c:'print(len("a b"))',o:['2','3','1'],a:1,w:'Spaces count as characters.',d:'len() counts every character, including spaces. "a b" has the letter a, a space and the letter b.',t:'Strings',l:'Beginner'},
+{c:'print("Hello"[1:3])',o:['He','el','ell'],a:1,w:'The slice starts at index 1 and stops before index 3.',d:'Index 0 is H, 1 is e, 2 is l. So [1:3] gives el.',t:'Strings',l:'Intermediate'},
+{c:'print("a" + "b" * 2)',o:['abab','abb','aab'],a:1,w:'Multiplication happens before +, so "b" * 2 is "bb".',d:'Python follows the same order of operations as maths: * before +. Use brackets, like ("a" + "b") * 2, to get abab.',t:'Strings',l:'Advanced'},
+{c:'nums = [1, 2, 3]\nnums.append(4)\nprint(len(nums))',o:['3','4','5'],a:1,w:'append() adds one item at the end.',d:'The list becomes [1, 2, 3, 4], which has 4 items.',t:'Lists',l:'Beginner'},
+{c:'print([x * 2 for x in range(3)])',o:['[0, 2, 4]','[2, 4, 6]','[1, 2, 3]'],a:0,w:'range(3) gives 0, 1, 2 and each value is doubled.',d:'A list comprehension builds a new list in one line: [what to add for item in sequence].',t:'Lists',l:'Intermediate'},
+{c:'a = [1, 2, 3]\nb = a[:]\nb[0] = 9\nprint(a)',o:['[9, 2, 3]','[1, 2, 3]','Error'],a:1,w:'a[:] makes a copy, so changing b does not change a.',d:'Without [:] or copy(), b = a would point to the same list.',t:'Lists',l:'Advanced'},
+{c:'def f(x, y=2):\n    return x * y\nprint(f(y=3, x=4))',o:['12','8','Error'],a:0,w:'Keyword arguments can be given in any order.',d:'f(y=3, x=4) sets x to 4 and y to 3, so the result is 4 * 3 = 12.',t:'Functions',l:'Intermediate'},
+{c:'for ch in "abc":\n    print(ch, end="")',o:['abc','a b c','cba'],a:0,w:'A string can be looped over one character at a time.',d:'end="" stops print() from adding a new line, so the letters stay together.',t:'Loops',l:'Beginner'},
+{c:'class A:\n    def __init__(self, x):\n        self.x = x\nprint(A(5).x + 1)',o:['6','5','Error'],a:0,w:'A(5).x is 5, and 5 + 1 is 6.',d:'A(5) creates an object, and .x reads the attribute that __init__ stored.',t:'OOP',l:'Intermediate'},
+{c:'print(bool(0.0), bool("False"))',o:['False False','False True','True True'],a:1,w:'0.0 is falsy, but any non-empty string is truthy.',d:'The text "False" is still a string with characters, so Python treats it as True.',t:'Basics',l:'Advanced'}
 ];
 // Topic + level tags and detailed explanations for the first 20 questions (same order as above)
 const TG=[['Lists','Intermediate'],['Basics','Beginner'],['Strings','Beginner'],['Basics','Intermediate'],['Functions','Advanced'],['Basics','Beginner'],['Strings','Beginner'],['Basics','Beginner'],['Basics','Beginner'],['Lists','Intermediate'],['Strings','Beginner'],['Lists','Beginner'],['Lists','Beginner'],['Basics','Intermediate'],['Loops','Beginner'],['Strings','Beginner'],['Lists','Beginner'],['Strings','Intermediate'],['Basics','Intermediate'],['Lists','Intermediate']];
@@ -573,7 +590,22 @@ const MBANK=[
 {c:'Next number: 5, 10, 20, 40, ?',o:['80','60','50'],a:0,w:'Each number is double the one before, so 40 × 2 = 80.',t:'Patterns',l:'Beginner'},
 {c:'Next number: 1, 4, 9, 16, ?',o:['25','20','36'],a:0,w:'These are square numbers: 1², 2², 3², 4². The next is 5² = 25.',t:'Patterns',l:'Intermediate'},
 {c:'Next number: 1, 1, 2, 3, 5, 8, ?',o:['11','13','12'],a:1,w:'Each number is the sum of the two before it (Fibonacci): 5 + 8 = 13.',t:'Patterns',l:'Intermediate'},
-{c:'The sum of all numbers from 1 to 100',o:['5050','5000','10100'],a:0,w:'Pair them up: 1 + 100, 2 + 99 and so on. That makes 50 pairs of 101, so 50 × 101 = 5050.',t:'Patterns',l:'Advanced'}
+{c:'The sum of all numbers from 1 to 100',o:['5050','5000','10100'],a:0,w:'Pair them up: 1 + 100, 2 + 99 and so on. That makes 50 pairs of 101, so 50 × 101 = 5050.',t:'Patterns',l:'Advanced'},
+{c:'7 × 6',o:['42','36','48'],a:0,w:'7 × 6 = 42.',t:'Arithmetic',l:'Beginner'},
+{c:'100 − 37',o:['63','73','67'],a:0,w:'100 − 37 = 63.',t:'Arithmetic',l:'Intermediate'},
+{c:'2³ + 3²',o:['17','13','15'],a:0,w:'2³ = 8 and 3² = 9, so 8 + 9 = 17.',t:'Arithmetic',l:'Intermediate'},
+{c:'1% of 500',o:['5','50','0.5'],a:0,w:'1% means divide by 100: 500 ÷ 100 = 5.',t:'Percentages',l:'Beginner'},
+{c:'30% of 80',o:['24','26','2.4'],a:0,w:'10% of 80 is 8, so 30% is 3 × 8 = 24.',t:'Percentages',l:'Intermediate'},
+{c:'A number increased by 20% becomes 60. What was the number?',o:['50','48','40'],a:0,w:'Original × 1.2 = 60, so original = 60 ÷ 1.2 = 50.',t:'Percentages',l:'Advanced'},
+{c:'If x − 4 = 9, what is x?',o:['13','5','36'],a:0,w:'Add 4 to both sides: x = 9 + 4 = 13.',t:'Algebra',l:'Beginner'},
+{c:'Solve 5x − 2 = 18',o:['x = 4','x = 3','x = 5'],a:0,w:'Add 2: 5x = 20. Divide by 5: x = 4.',t:'Algebra',l:'Intermediate'},
+{c:'If x + y = 10 and x − y = 2, what is x?',o:['6','4','8'],a:0,w:'Add the two equations: 2x = 12, so x = 6.',t:'Algebra',l:'Advanced'},
+{c:'Perimeter of a rectangle that is 5 by 3',o:['16','15','8'],a:0,w:'Perimeter = 2 × (5 + 3) = 16.',t:'Geometry',l:'Beginner'},
+{c:'Area of a triangle with base 10 and height 6',o:['30','60','16'],a:0,w:'Area = 1/2 × base × height = 1/2 × 10 × 6 = 30.',t:'Geometry',l:'Intermediate'},
+{c:'A circle has circumference 44 (use π = 22/7). Its radius is',o:['7','14','22'],a:0,w:'C = 2πr, so 44 = 2 × 22/7 × r, which gives r = 7.',t:'Geometry',l:'Advanced'},
+{c:'Next number: 3, 6, 9, 12, ?',o:['15','14','18'],a:0,w:'The numbers go up by 3 each time, so the next is 15.',t:'Patterns',l:'Beginner'},
+{c:'Next number: 2, 6, 18, 54, ?',o:['162','108','72'],a:0,w:'Each number is multiplied by 3: 54 × 3 = 162.',t:'Patterns',l:'Intermediate'},
+{c:'Next number: 1, 3, 6, 10, 15, ?',o:['21','20','25'],a:0,w:'The gap grows by 1 each time (+2, +3, +4, +5), so the next gap is +6: 15 + 6 = 21.',t:'Patterns',l:'Advanced'}
 ];
 // ===== QUIZ STATE. T=seconds per question, i=current question number, score, t=seconds left, tick=timer, Q=questions of this round =====
 // ===== FEED SETTINGS: to share posts between ALL visitors, paste your Supabase Project URL and anon key here (see supabase-feed-setup.sql). Empty = demo mode (posts stay on this device) =====
@@ -642,15 +674,15 @@ function end(){
  const msg=pc===100?"Perfect score! Show it off on your story.":pc>=60? `Solid. You know your ${sub==="math"?"maths":"Python"}.`:"Good start. Keep practicing.";
  if(pc>best)best=pc;hist.push({s:score,n:N,t:tp,l:lv,u:sub,d:Date.now()});hist=hist.slice(-30);prof.n=(prof.n||0)+1;sv();
  upd();if(pc===100)boom();
- app.innerHTML=`<div class="res"><p>Your score</p><b>${score}/${Q.length}</b><p class="rk">${rk}</p><p>${msg}</p>${ST.askfeed?`<div class="fp" id="fp"><p>Post your score to the Feed as <b>${esc(prof.name)}</b>?</p><button class="btn alt" id="fy" type="button">Yes, post</button> <button class="btn" id="fn" type="button">No thanks</button></div>`:""}<button class="btn" id="re">Play again</button> <button class="btn alt" id="shr">Share score</button></div>`;
+ app.innerHTML=`<div class="res"><p>Your score</p><b>${score}/${Q.length}</b><p class="rk">${rk}</p><p>${msg}</p>${ST.askfeed?`<div class="fp" id="fp"><p>Post your score to the Feed as <b>${esc(prof.name)}</b>?</p><textarea id="fnt" maxlength="200" placeholder="Add a note or your own explanation (optional)" aria-label="Note for the Feed"></textarea><button class="btn alt" id="fy" type="button">Yes, post</button> <button class="btn" id="fn" type="button">No thanks</button></div>`:""}<button class="btn" id="re">Play again</button> <button class="btn alt" id="shr">Share score</button></div>`;
  document.getElementById("re").onclick=newRound;
  // Feed prompt: Yes posts the score, No just closes the box
- const fy=document.getElementById("fy");if(fy){fy.onclick=async()=>{fy.disabled=true;document.getElementById("fp").innerHTML=await sendScore(score,N,rk)};document.getElementById("fn").onclick=()=>document.getElementById("fp").remove()}
+ const fy=document.getElementById("fy");if(fy){fy.onclick=async()=>{const nt=document.getElementById("fnt").value.trim();fy.disabled=true;document.getElementById("fp").innerHTML=await sendScore(score,N,rk,nt)};document.getElementById("fn").onclick=()=>document.getElementById("fp").remove()}
  document.getElementById("shr").onclick=async e=>{const tx=`I scored ${score}/${N} on quizcode.py and got the rank ${rk}! Can you beat me? ${location.origin}/#${sub==="math"?"maths":"quiz"}`;try{if(navigator.share)await navigator.share({text:tx});else{await navigator.clipboard.writeText(tx);e.target.textContent="Copied!"}}catch(_){}};
 }
 // Page switcher: reads the URL hash and shows only that page. The quiz resets to the start screen when you leave it
 function route(){if(ST.anim&&document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.startViewTransition(routeNow);else routeNow()}
-function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile","maths","settings","feed"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="settings")fillSet();if(p==="feed")renderFeed();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p==="quiz"&&sub!=="py")setSub("py");if(p==="maths"&&sub!=="math")setSub("math");if(p!=="quiz"&&p!=="maths")showStart();if(p==="home")document.querySelectorAll(".stat b").forEach(countUp);scrollTo(0,0)}
+function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile","maths","settings","feed"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="settings")fillSet();if(p==="feed")renderFeed();if(p==="feedback")renderFb();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p==="quiz"&&sub!=="py")setSub("py");if(p==="maths"&&sub!=="math")setSub("math");if(p!=="quiz"&&p!=="maths")showStart();if(p==="home")document.querySelectorAll(".stat b").forEach(countUp);scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 // Confetti animation for a perfect score
 function boom(){if(!ST.anim||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#7cc4f0","#52b4ea","#f08a6b"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
@@ -706,7 +738,7 @@ const mc=document.getElementById("mchips");mc.innerHTML=MTP.map(t=>`<a href="#ma
 mc.onclick=e=>{const t=e.target.dataset&&e.target.dataset.tp;if(t){if(sub!=="math")setSub("math");tp=t;document.getElementById("mtp").value=t;showStart()}};
 tc.onclick=e=>{const t=e.target.dataset&&e.target.dataset.tp;if(t){if(sub!=="py")setSub("py");tp=t;document.getElementById("ftp").value=t;showStart()}};
 // Feedback form: sends to Formspree and shows a thank-you message
-document.getElementById("fbf").onsubmit=async e=>{e.preventDefault();const f=e.target,m=document.getElementById("fbmsg"),b=document.getElementById("fbbtn");b.disabled=true;m.textContent="Sending...";try{const r=await fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});if(r.ok){f.reset();m.textContent="Thank you for your feedback!"}else m.textContent="Something went wrong. Please try again."}catch(_){m.textContent="Could not send. Check your internet and try again."}b.disabled=false};
+document.getElementById("fbf").onsubmit=async e=>{e.preventDefault();const f=e.target,m=document.getElementById("fbmsg"),b=document.getElementById("fbbtn"),d=new FormData(f);if(cool()){m.textContent="Please wait a few seconds before sending again.";return}b.disabled=true;m.textContent="Sending...";let ok=false;try{ok=await feedPost({gid:prof.id,name:(String(d.get("name")||"").trim()||prof.name).slice(0,24),rating:String(d.get("rating")),type:String(d.get("type")),message:String(d.get("message")).trim().slice(0,800)},"feedback")}catch(_){}try{const r=await fetch(f.action,{method:"POST",body:d,headers:{Accept:"application/json"}});ok=ok||r.ok}catch(_){}if(ok){f.reset();m.textContent="Thank you! Your feedback is now shown below.";renderFb()}else m.textContent="Could not send. Please try again.";b.disabled=false};
 // Scroll reveal: elements with class "rv" fade and slide in when they come into view
 const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12}):null;
 document.querySelectorAll(".rv").forEach(el=>io?io.observe(el):el.classList.add("in"));
@@ -714,13 +746,13 @@ document.querySelectorAll(".rv").forEach(el=>io?io.observe(el):el.classList.add(
 function pm(t){document.getElementById("pmsg").textContent=t}
 function updProf(){const c=["var(--blue)","var(--yellow)","var(--c3)"][[...prof.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3],i=(prof.name.trim()[0]||"G").toUpperCase();document.querySelectorAll(".av").forEach(a=>{a.textContent=i;a.style.background=c});document.getElementById("pchip").title=prof.name;document.querySelector(".eyebrow").textContent="Welcome, "+prof.name}
 function renderProfile(){updProf();const n=prof.n||0,tn=hist.reduce((a,x)=>a+x.n,0),avg=tn?Math.round(hist.reduce((a,x)=>a+x.s,0)/tn*100):0;
-document.getElementById("pname").value=prof.name;document.getElementById("pid").textContent=prof.id;document.getElementById("psince").textContent=new Date(prof.since).toLocaleDateString();const LS=[["Rookie",0],["Learner",5],["Coder",15],["Pro",30]];let li=0;LS.forEach((x,k)=>{if(n>=x[1])li=k});const nx=LS[li+1];document.getElementById("plv").textContent=LS[li][0];document.getElementById("plb").style.width=(nx?Math.round((n-LS[li][1])/(nx[1]-LS[li][1])*100):100)+"%";document.getElementById("plt").textContent=nx?(n-LS[li][1])+" of "+(nx[1]-LS[li][1])+" quizzes to reach "+nx[0]:"Top level reached";
+document.getElementById("pname").value=prof.name;document.getElementById("phint").textContent=prof.nameAt&&Date.now()-prof.nameAt<14*864e5?"Next name change: "+new Date(prof.nameAt+14*864e5).toLocaleDateString():"You can change your name once every 14 days.";document.getElementById("pid").textContent=prof.id;document.getElementById("psince").textContent=new Date(prof.since).toLocaleDateString();const LS=[["Rookie",0],["Learner",5],["Coder",15],["Pro",30]];let li=0;LS.forEach((x,k)=>{if(n>=x[1])li=k});const nx=LS[li+1];document.getElementById("plv").textContent=LS[li][0];document.getElementById("plb").style.width=(nx?Math.round((n-LS[li][1])/(nx[1]-LS[li][1])*100):100)+"%";document.getElementById("plt").textContent=nx?(n-LS[li][1])+" of "+(nx[1]-LS[li][1])+" quizzes to reach "+nx[0]:"Top level reached";
 document.getElementById("pstats").innerHTML=`<div class="stat"><b>${n}</b>Quizzes played</div><div class="stat"><b>${avg}%</b>Average accuracy</div><div class="stat"><b>${best}%</b>Best score</div><div class="stat"><b>${Object.keys(topics).length}</b>Topics practiced</div>`}
 // Save a custom display name (also pre-fills the Submit form)
-document.getElementById("psave").onclick=()=>{const v=document.getElementById("pname").value.trim().slice(0,24);if(v){prof.name=v;prof.set=true;sv();updProf();pm("Name saved.")}else pm("Please type a name.")};
+document.getElementById("psave").onclick=()=>{const v=document.getElementById("pname").value.trim().slice(0,24);if(!v){pm("Please type a name.");return}if(v===prof.name){pm("This is already your name.");return}const left=(prof.nameAt||0)+14*864e5-Date.now();if(prof.nameAt&&left>0){pm("You can change your name again in "+Math.ceil(left/864e5)+" day(s).");return}if(!confirm('Are you sure you want to change your name to "'+v+'"? You can change it only once every 14 days. Old Feed posts keep your old name.'))return;prof.name=v;prof.set=true;prof.nameAt=Date.now();sv();updProf();renderProfile();pm("Name saved. You can change it again after 14 days.")};
 // Backup code = your profile and progress as text. Paste it on another device to restore
 document.getElementById("pexp").onclick=async()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify({h:hist,t:topics,b:best,p:prof})))),a=document.getElementById("pcode");a.value=c;try{await navigator.clipboard.writeText(c);pm("Backup code copied.")}catch(_){a.select();pm("Code created. Copy it from the box.")}};
-document.getElementById("pimp").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("pcode").value.trim()))));if(!Array.isArray(d.h)||!d.t||typeof d.t!=="object"||!d.p||!d.p.id)throw 0;hist=d.h.slice(-30).map(x=>({s:+x.s||0,n:+x.n||1,t:String(x.t),l:String(x.l),u:x.u==="math"?"math":"py",d:+x.d||0}));topics=d.t;best=+d.b||0;prof={id:String(d.p.id).slice(0,8),name:String(d.p.name||"Guest").slice(0,24),since:+d.p.since||Date.now(),n:+d.p.n||0,set:!!d.p.set};sv();renderProfile();upd();pm("Profile restored.")}catch(_){pm("This code is not valid.")}};
+document.getElementById("pimp").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("pcode").value.trim()))));if(!Array.isArray(d.h)||!d.t||typeof d.t!=="object"||!d.p||!d.p.id)throw 0;hist=d.h.slice(-30).map(x=>({s:+x.s||0,n:+x.n||1,t:String(x.t),l:String(x.l),u:x.u==="math"?"math":"py",d:+x.d||0}));topics=d.t;best=+d.b||0;prof={id:String(d.p.id).slice(0,8),name:String(d.p.name||"Guest").slice(0,24),since:+d.p.since||Date.now(),n:+d.p.n||0,set:!!d.p.set,nameAt:+d.p.nameAt||0};sv();renderProfile();upd();pm("Profile restored.")}catch(_){pm("This code is not valid.")}};
 document.getElementById("prst").onclick=()=>{if(confirm("Delete this guest profile and all saved progress?")){hist=[];topics={};best=0;prof=newGuest();sv();renderProfile();upd();pm("New guest profile created.")}};
 sv();updProf();
 // ===== CALCULATOR: cv=number on screen, pv=previous number, op=pending operator, fresh=next digit starts a new number =====
@@ -756,17 +788,26 @@ document.getElementById("srs").onclick=()=>{ST={...DEF};ss();applySet();theme("d
 document.getElementById("sda").onclick=()=>{if(confirm("Delete all progress, your guest profile and settings?")){hist=[];topics={};best=0;prof=newGuest();sv();ST={...DEF};ss();applySet();theme("dark");fillSet();upd();updProf();document.getElementById("smsg").textContent="All data deleted."}};
 applySet();fillSet();
 // ===== FEED: functions that read and post scores (the FEED_URL and FEED_KEY settings are at the top of the script) =====
-// Read the latest posts (database, or this device in demo mode)
-async function feedGet(){if(!FEED_URL){try{return JSON.parse(localStorage.getItem("qfeed")||"[]")}catch(e){return[]}}const r=await fetch(FEED_URL+"/rest/v1/feed?select=*&order=created_at.desc&limit=50",{headers:FH});if(!r.ok)throw 0;return r.json()}
-// Add one post. Returns true when saved
-async function feedPost(p){if(!FEED_URL){const a=await feedGet();a.unshift({...p,created_at:new Date().toISOString()});localStorage.setItem("qfeed",JSON.stringify(a.slice(0,50)));return true}const r=await fetch(FEED_URL+"/rest/v1/feed",{method:"POST",headers:{...FH,Prefer:"return=minimal"},body:JSON.stringify(p)});return r.ok}
-// Called when the player taps "Yes, post". Posts under the guest name and ID. Waits 20 seconds between posts to reduce spam
-async function sendScore(score,N,rk){try{if(Date.now()-(+localStorage.getItem("qfl")||0)<20000)return"<p>Please wait a few seconds before posting again.</p>";const p={gid:prof.id,name:prof.name,score,total:N,subject:sub,topic:tp,level:lv,rank:rk};if(await feedPost(p)){localStorage.setItem("qfl",Date.now());return'<p>Posted to the Feed! <a href="#feed">See the Feed</a></p>'+(FEED_URL?"":"<p><small>Demo mode: only visible on this device.</small></p>")}}catch(e){}return"<p>Could not post. Try again later.</p>"}
+// Read the latest rows of a table ("feed" or "feedback"). Demo mode reads from this device
+async function feedGet(tb="feed"){if(!FEED_URL){try{return JSON.parse(localStorage.getItem("q"+tb)||"[]")}catch(e){return[]}}const r=await fetch(FEED_URL+"/rest/v1/"+tb+"?select=*&order=created_at.desc&limit=50",{headers:FH});if(!r.ok)throw 0;return r.json()}
+// Add one row to a table. Returns true when saved
+async function feedPost(p,tb="feed"){if(!FEED_URL){const a=await feedGet(tb);a.unshift({...p,created_at:new Date().toISOString()});localStorage.setItem("q"+tb,JSON.stringify(a.slice(0,50)));return true}const r=await fetch(FEED_URL+"/rest/v1/"+tb,{method:"POST",headers:{...FH,Prefer:"return=minimal"},body:JSON.stringify(p)});return r.ok}
+// Anti-spam: returns true if the last post was less than 20 seconds ago (shared by scores, notes and feedback)
+function cool(){try{if(Date.now()-(+localStorage.getItem("qfl")||0)<20000)return true;localStorage.setItem("qfl",Date.now())}catch(e){}return false}
+// "Yes, post": posts the score (and the optional note) under the guest name and ID
+async function sendScore(score,N,rk,note){try{if(cool())return"<p>Please wait a few seconds before posting again.</p>";if(await feedPost({gid:prof.id,name:prof.name,score,total:N,subject:sub,topic:tp,level:lv,rank:rk,note:note||null}))return'<p>Posted to the Feed! <a href="#feed">See the Feed</a></p>'}catch(e){}return"<p>Could not post. Try again later.</p>"}
 function ago(d){const m=Math.floor((Date.now()-new Date(d))/6e4);return m<1?"just now":m<60?m+" min ago":m<1440?Math.floor(m/60)+" h ago":Math.floor(m/1440)+" d ago"}
 function avc(id){return["var(--blue)","var(--yellow)","var(--c3)"][[...String(id)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3]}
-// Draw the Feed page. All text from the database goes through esc() so nobody can inject code
-async function renderFeed(){const el=document.getElementById("flist");el.textContent="Loading...";document.getElementById("fnote").hidden=!!FEED_URL;try{const f=document.getElementById("ffil").value,a=(await feedGet()).filter(x=>f==="all"||x.subject===f);el.innerHTML=a.length?a.map(x=>`<div class="post"><span class="av sm" style="background:${avc(x.gid)}">${esc(String(x.name)[0]||"G").toUpperCase()}</span><div><b>${esc(String(x.name))}</b> <small>#${esc(String(x.gid))}, ${ago(x.created_at)}</small><p>scored <b>${+x.score}/${+x.total}</b> (${Math.round(x.score/x.total*100)}%) in ${x.subject==="math"?"Maths":"Python"}, ${esc(String(x.topic))}, ${esc(String(x.level))}</p><span class="lvl">${esc(String(x.rank))}</span></div></div>`).join(""):"No posts yet. Play a quiz and post your score!"}catch(_){el.textContent="Could not load the feed. Try again."}}
+// Avatar + name + ID + time. Every text from the database goes through esc() so nobody can inject code
+function who(x){return`<span class="av sm" style="background:${avc(x.gid)}">${esc(String(x.name)[0]||"G").toUpperCase()}</span>`}
+function nmh(x){return`<b>${esc(String(x.name))}</b> <small>#${esc(String(x.gid))}, ${ago(x.created_at)}</small>`}
+// Draw the Feed page: score posts (with optional note) and notes / own explanations
+async function renderFeed(){const el=document.getElementById("flist");el.textContent="Loading...";document.getElementById("fnote").hidden=!!FEED_URL;try{const f=document.getElementById("ffil").value,a=(await feedGet()).filter(x=>f==="all"||x.subject===f);el.innerHTML=a.length?a.map(x=>`<div class="post">${who(x)}<div>${nmh(x)}${x.subject==="note"?"":`<p>scored <b>${+x.score}/${+x.total}</b> (${Math.round(x.score/x.total*100)}%) in ${x.subject==="math"?"Maths":"Python"}, ${esc(String(x.topic))}, ${esc(String(x.level))}</p><span class="lvl">${esc(String(x.rank))}</span>`}${x.note?`<p class="nt">${esc(String(x.note))}</p>`:""}</div></div>`).join(""):"No posts yet. Play a quiz and post your score, or share your own explanation above!"}catch(_){el.textContent="Could not load the feed. Try again."}}
+// Draw the public feedback list on the Feedback page
+async function renderFb(){const el=document.getElementById("fblist");try{const a=await feedGet("feedback");el.innerHTML=a.length?a.map(x=>`<div class="post">${who(x)}<div>${nmh(x)} <span class="lvl">${esc(String(x.type))}</span><p>${esc(String(x.rating))}</p><p class="nt">${esc(String(x.message))}</p></div></div>`).join(""):"No feedback yet. Be the first!"}catch(_){el.textContent="Could not load feedback."}}
 document.getElementById("ffil").onchange=renderFeed;document.getElementById("fref").onclick=renderFeed;
+// Own explanation / tip: posted to the Feed as a note under your guest name
+document.getElementById("fpost").onclick=async()=>{const t=document.getElementById("fnote2"),m=document.getElementById("fcm"),v=t.value.trim();if(!v){m.textContent="Write something first.";return}if(cool()){m.textContent="Please wait a few seconds before posting again.";return}try{if(await feedPost({gid:prof.id,name:prof.name,score:null,total:null,subject:"note",topic:"",level:"",rank:"",note:v.slice(0,300)})){t.value="";m.textContent="Posted!";renderFeed();return}}catch(e){}m.textContent="Could not post. Try again later."};
 // ===== PHONE MENU: the page list opens under the top bar and closes after you choose a page. The bar hides while scrolling down =====
 const mBtn=document.getElementById("mbtn"),tBar=document.getElementById("tabs");
 function menu(o){tBar.classList.toggle("open",o);mBtn.setAttribute("aria-expanded",o);mBtn.setAttribute("aria-label",o?"Close menu":"Open menu")}
