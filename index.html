@@ -291,6 +291,34 @@ main{padding:24px 16px 96px}
 .opt.bad{animation:shk .35s}
 .lb{margin:0;padding-left:1.4em}
 .lb li{padding:6px 0}
+/* Player profile card */
+button.av{border:0;padding:0;cursor:pointer;font-family:var(--mono);transition:transform .2s}
+button.av:hover{transform:scale(1.1)}
+.pn{background:none;border:0;padding:0;font:700 1rem var(--sans);color:var(--ink);cursor:pointer;text-align:left}
+.pn:hover{color:var(--blue);text-decoration:underline}
+.pv:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mod{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(5,10,20,.6);animation:pg .2s ease}
+.mod[hidden]{display:none}
+.mbox{position:relative;width:min(420px,100%);max-height:85vh;overflow:auto;background:var(--surface);border:2px solid var(--blue);border-radius:16px;padding:22px}
+.mx{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:none;color:var(--ink);font-size:1.3rem;cursor:pointer}
+.pctop{display:flex;gap:14px;align-items:center;margin-bottom:14px;padding-right:30px}
+.pctop h3{margin:0}
+.pcs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.pcs div{border:2px solid var(--line);border-radius:12px;padding:10px;color:var(--muted);font-size:.9rem}
+.pcs b{display:block;font:800 1.4rem var(--mono);color:var(--c3)}
+.mbox h4{margin:14px 0 6px}
+/* Likes and comments */
+.post>div{min-width:0;flex:1}
+.act{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.lk,.cmb{font:600 .85rem var(--mono);padding:4px 12px;border-radius:99px;border:2px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:border-color .2s,color .2s}
+.lk:hover,.cmb:hover{border-color:var(--blue)}
+.lk.on{border-color:var(--c3);color:var(--c3)}
+.cmw{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.cmw[hidden]{display:none}
+.cmi{display:flex;gap:10px;padding:8px 0}
+.cmf{display:flex;gap:8px;margin-top:8px}
+.cmf input{flex:1;min-width:0;font:400 .95rem var(--sans);padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.cmf .btn{margin-top:0;padding:8px 14px}
 /* Turn animations off for people who prefer reduced motion */
 @media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
 </style>
@@ -510,6 +538,8 @@ main{padding:24px 16px 96px}
 <div class="fl"><a href="#policies">Policies</a><a href="#settings">Settings</a><a href="#feedback">Feedback</a></div>
 </footer>
 </main>
+<!-- PLAYER PROFILE CARD: opens when you click an avatar or a name on the Feed, Feedback or Leaderboard (see showCard in the JavaScript) -->
+<div class="mod" id="pmod" hidden role="dialog" aria-modal="true" aria-label="Player profile"><div class="mbox"><button class="mx" id="pmx" type="button" aria-label="Close">×</button><div id="pbody"></div></div></div>
 <!-- CALCULATOR: floating button (bottom right) + panel. Logic is in the JS functions calcKey(), cmp(), cdisp() -->
 <button class="fab" id="cfab" type="button" aria-expanded="false" aria-controls="calc" aria-label="Open calculator"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></button>
 <div class="calc" id="calc" hidden role="dialog" aria-label="Calculator"><div class="cd"><small id="cprev"></small><span id="cval">0</span></div><div class="ckeys" id="ckeys"></div></div>
@@ -823,7 +853,7 @@ applySet();fillSet();
 // Read the latest rows of a table ("feed" or "feedback"). Demo mode reads from this device
 async function feedGet(tb="feed",n=50){if(!FEED_URL){try{return JSON.parse(localStorage.getItem("q"+tb)||"[]")}catch(e){return[]}}const r=await fetch(FEED_URL+"/rest/v1/"+tb+"?select=*&order=created_at.desc&limit="+n,{headers:FH});if(!r.ok)throw 0;return r.json()}
 // Add one row to a table. Returns true when saved
-async function feedPost(p,tb="feed"){if(!FEED_URL){const a=await feedGet(tb);a.unshift({...p,created_at:new Date().toISOString()});localStorage.setItem("q"+tb,JSON.stringify(a.slice(0,50)));return true}const r=await fetch(FEED_URL+"/rest/v1/"+tb,{method:"POST",headers:{...FH,Prefer:"return=minimal"},body:JSON.stringify(p)});return r.ok}
+async function feedPost(p,tb="feed"){if(!FEED_URL){const a=await feedGet(tb);a.unshift({...p,id:Date.now(),created_at:new Date().toISOString()});localStorage.setItem("q"+tb,JSON.stringify(a.slice(0,50)));return true}const r=await fetch(FEED_URL+"/rest/v1/"+tb,{method:"POST",headers:{...FH,Prefer:"return=minimal"},body:JSON.stringify(p)});return r.ok}
 // Anti-spam: returns true if the last post was less than 20 seconds ago (shared by scores, notes and feedback)
 function cool(){try{if(Date.now()-(+localStorage.getItem("qfl")||0)<20000)return true;localStorage.setItem("qfl",Date.now())}catch(e){}return false}
 // "Yes, post": posts the score (and the optional note) under the guest name and ID
@@ -831,10 +861,10 @@ async function sendScore(score,N,rk,note){try{if(cool())return"<p>Please wait a 
 function ago(d){const m=Math.floor((Date.now()-new Date(d))/6e4);return m<1?"just now":m<60?m+" min ago":m<1440?Math.floor(m/60)+" h ago":Math.floor(m/1440)+" d ago"}
 function avc(id){return["var(--blue)","var(--yellow)","var(--c3)"][[...String(id)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3]}
 // Avatar + name + ID + time. Every text from the database goes through esc() so nobody can inject code
-function who(x){return`<span class="av sm" style="background:${avc(x.gid)}">${esc(String(x.name)[0]||"G").toUpperCase()}</span>`}
-function nmh(x){return`<b>${esc(String(x.name))}</b> <small>#${esc(String(x.gid))}, ${ago(x.created_at)}</small>`}
+function who(x){return`<button type="button" class="av sm pv" data-g="${encodeURIComponent(String(x.gid))}" aria-label="View player profile" style="background:${avc(x.gid)}">${esc(String(x.name)[0]||"G").toUpperCase()}</button>`}
+function nmh(x){return`<button type="button" class="pn pv" data-g="${encodeURIComponent(String(x.gid))}">${esc(String(x.name))}</button> <small>#${esc(String(x.gid))}, ${ago(x.created_at)}</small>`}
 // Draw the Feed page: score posts (with optional note) and notes / own explanations
-async function renderFeed(){const el=document.getElementById("flist");el.textContent="Loading...";const fn=document.getElementById("fnote");fn.hidden=!!FEED_URL;fn.textContent=FEED_URL?"":"Posts are saved only on this device until a shared database is connected.";try{const f=document.getElementById("ffil").value,all=await feedGet("feed",200),a=all.filter(x=>f==="all"||x.subject===f).slice(0,50);lbDraw(all,f);el.innerHTML=a.length?a.map(x=>`<div class="post">${who(x)}<div>${nmh(x)}${delb(x,"feed")}${x.subject==="note"?"":`<p>scored <b>${+x.score}/${+x.total}</b> (${Math.round(x.score/x.total*100)}%) in ${x.subject==="math"?"Maths":"Python"}, ${esc(String(x.topic))}, ${esc(String(x.level))}</p><span class="lvl">${esc(String(x.rank))}</span>`}${x.note?`<p class="nt">${esc(String(x.note))}</p>`:""}</div></div>`).join(""):"No posts yet. Play a quiz and post your score, or share your own explanation above!"}catch(_){el.textContent="Could not load the feed. Try again."}}
+async function renderFeed(keep){const el=document.getElementById("flist");if(keep!==true)el.textContent="Loading...";const fn=document.getElementById("fnote");fn.hidden=!!FEED_URL;fn.textContent=FEED_URL?"":"Posts are saved only on this device until a shared database is connected.";try{const f=document.getElementById("ffil").value,all=await feedGet("feed",200),a=all.filter(x=>f==="all"||x.subject===f).slice(0,50);lbDraw(all,f);try{await enGet(a.map(x=>+x.id).filter(Boolean))}catch(e){EN={l:{},c:{}}}el.innerHTML=a.length?a.map(x=>`<div class="post">${who(x)}<div>${nmh(x)}${delb(x,"feed")}${x.subject==="note"?"":`<p>scored <b>${+x.score}/${+x.total}</b> (${Math.round(x.score/x.total*100)}%) in ${x.subject==="math"?"Maths":"Python"}, ${esc(String(x.topic))}, ${esc(String(x.level))}</p><span class="lvl">${esc(String(x.rank))}</span>`}${x.note?`<p class="nt">${esc(String(x.note))}</p>`:""}${act(x)}</div></div>`).join(""):"No posts yet. Play a quiz and post your score, or share your own explanation above!"}catch(_){el.textContent="Could not load the feed. Try again."}}
 // Draw the public feedback list on the Feedback page
 async function renderFb(){const el=document.getElementById("fblist");try{const a=await feedGet("feedback");el.innerHTML=a.length?a.map(x=>`<div class="post">${who(x)}<div>${nmh(x)}${delb(x,"feedback")} <span class="lvl">${esc(String(x.type))}</span><p>${esc(String(x.rating))}</p><p class="nt">${esc(String(x.message))}</p></div></div>`).join(""):"No feedback yet. Be the first!"}catch(_){el.textContent="Could not load feedback."}}
 document.getElementById("ffil").onchange=renderFeed;document.getElementById("fref").onclick=renderFeed;
@@ -856,15 +886,41 @@ function delb(x,tb){return isAdm()&&x.id!==undefined?`<button class="del" type="
 document.getElementById("alog").onclick=async()=>{const m=document.getElementById("admst");try{const r=await fetch(FEED_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:FEED_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:document.getElementById("aem").value.trim(),password:document.getElementById("apw").value})}),d=await r.json();if(r.ok&&d.access_token){ADM=d.access_token;try{sessionStorage.setItem("qadm",ADM)}catch(e){}document.getElementById("apw").value="";admUI();return}m.textContent="Login failed. Check the email and password."}catch(_){m.textContent="Could not connect."}};
 document.getElementById("alo").onclick=admOut;
 // Delete one post. The database only allows this for the admin login. return=representation tells us if a row was really deleted
-async function delPost(e){const b=e.target.closest(".del");if(!b||!isAdm()||!confirm("Delete this post for everyone?"))return;b.disabled=true;try{const r=await fetch(FEED_URL+"/rest/v1/"+b.dataset.t+"?id=eq."+b.dataset.id,{method:"DELETE",headers:{apikey:FEED_KEY,Authorization:"Bearer "+ADM,Prefer:"return=representation"}});if(r.status===401){admOut();alert("Admin session expired. Log in again on the Profile page.");return}const d=r.ok?await r.json():[];if(d.length){b.closest(".post").remove();return}}catch(_){}b.disabled=false;alert("Could not delete. Check the admin email in supabase-admin.sql.")}
-document.getElementById("flist").onclick=delPost;document.getElementById("fblist").onclick=delPost;
+async function delPost(e){const b=e.target.closest(".del");if(!b||!isAdm()||!confirm("Delete this post for everyone?"))return;b.disabled=true;try{const r=await fetch(FEED_URL+"/rest/v1/"+b.dataset.t+"?id=eq."+b.dataset.id,{method:"DELETE",headers:{apikey:FEED_KEY,Authorization:"Bearer "+ADM,Prefer:"return=representation"}});if(r.status===401){admOut();alert("Admin session expired. Log in again on the Profile page.");return}const d=r.ok?await r.json():[];if(d.length){b.closest(".cmi,.post").remove();return}}catch(_){}b.disabled=false;alert("Could not delete. Check the admin email in supabase-admin.sql.")}
+document.getElementById("flist").onclick=feedClick;document.getElementById("fblist").onclick=delPost;
 // ===== DAILY CHALLENGE: 5 Python questions picked by today's date, so everyone gets the same ones. Finishing it keeps your daily streak =====
 function dpick(){const d=new Date();let x=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();const r=()=>(x=(x*1664525+1013904223)%4294967296)/4294967296,a=BANK.slice();for(let n=a.length-1;n>0;n--){const m=Math.floor(r()*(n+1));[a[n],a[m]]=[a[m],a[n]]}return a.slice(0,5)}
 function updDaily(){const td=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString(),st=prof.dd===td||prof.dd===y?prof.ds||0:0;document.getElementById("dtxt").textContent=(prof.dd===td?"Done for today. Come back tomorrow! ":"5 Python questions, the same for everyone today. ")+(st?"Daily streak: "+st+" day"+(st>1?"s":"")+".":"");document.getElementById("dbtn").textContent=prof.dd===td?"Play again":"Play today\u2019s challenge"}
 document.getElementById("dbtn").onclick=()=>{setSub("py");dailyOn=true;newRound()};
 updDaily();
 // ===== LEADERBOARD (Feed page): best score of each player (guest ID), only quizzes with 5 or more questions =====
-function lbDraw(all,f){const best={};all.filter(x=>x.score!=null&&x.total>=5&&x.subject!=="note"&&(f==="all"||x.subject===f)).forEach(x=>{const p=x.score/x.total,b=best[x.gid];if(!b||p>b.p||(p===b.p&&x.total>b.total))best[x.gid]={p,total:x.total,name:x.name,gid:x.gid,score:x.score}});const t=Object.values(best).sort((a,b)=>b.p-a.p||b.total-a.total).slice(0,10);document.getElementById("lbbox").hidden=!t.length||f==="note";document.getElementById("lbl").innerHTML=t.map(x=>`<li><b>${esc(String(x.name))}</b> <small>#${esc(String(x.gid))}</small>, ${+x.score}/${+x.total} (${Math.round(x.p*100)}%)</li>`).join("")}
+function lbDraw(all,f){const best={};all.filter(x=>x.score!=null&&x.total>=5&&x.subject!=="note"&&(f==="all"||x.subject===f)).forEach(x=>{const p=x.score/x.total,b=best[x.gid];if(!b||p>b.p||(p===b.p&&x.total>b.total))best[x.gid]={p,total:x.total,name:x.name,gid:x.gid,score:x.score}});const t=Object.values(best).sort((a,b)=>b.p-a.p||b.total-a.total).slice(0,10);document.getElementById("lbbox").hidden=!t.length||f==="note";document.getElementById("lbl").innerHTML=t.map(x=>`<li><button type="button" class="pn pv" data-g="${encodeURIComponent(String(x.gid))}">${esc(String(x.name))}</button> <small>#${esc(String(x.gid))}</small>, ${+x.score}/${+x.total} (${Math.round(x.p*100)}%)</li>`).join("")}
+// ===== PLAYER PROFILE CARD: built from that player's public Feed posts (name, ID, scores, activity) =====
+async function showCard(gid){const md=document.getElementById("pmod"),bd=document.getElementById("pbody");md.hidden=false;document.getElementById("pmx").focus();bd.textContent="Loading...";try{let a;if(FEED_URL){const r=await fetch(FEED_URL+"/rest/v1/feed?select=*&gid=eq."+encodeURIComponent(gid)+"&order=created_at.desc&limit=200",{headers:FH});if(!r.ok)throw 0;a=await r.json()}else a=(await feedGet()).filter(x=>x.gid===gid);
+if(!a.length){bd.textContent="No public posts from this player yet.";return}
+const sc=a.filter(x=>x.score!=null&&x.subject!=="note"),tot=sc.reduce((t,x)=>t+x.total,0),pts=sc.reduce((t,x)=>t+x.score,0),pc=x=>Math.round(x.score/x.total*100),top=sc.slice().sort((p,q)=>pc(q)-pc(p)||q.total-p.total)[0],py=sc.filter(x=>x.subject==="py").length,last=a[0],first=a[a.length-1];
+bd.innerHTML=`<div class="pctop"><span class="av" style="background:${avc(gid)}">${esc(String(last.name)[0]||"G").toUpperCase()}</span><div><h3>${esc(String(last.name))}${gid===prof.id?" (you)":""}</h3><small>#${esc(String(gid))}</small>${top?`<div><span class="lvl">${esc(String(top.rank))}</span></div>`:""}</div></div>
+<div class="pcs"><div><b>${sc.length}</b>Quizzes posted</div><div><b>${top?pc(top)+"%":"-"}</b>Best score</div><div><b>${tot?Math.round(pts/tot*100)+"%":"-"}</b>Average</div><div><b>${a.length-sc.length}</b>Notes shared</div></div>
+<p>Python: ${py} quiz${py===1?"":"zes"}, Maths: ${sc.length-py}. Last active ${ago(last.created_at)}. On the Feed since ${new Date(first.created_at).toLocaleDateString()}.</p>
+<h4>Latest posts</h4><ul class="lb">${a.slice(0,3).map(x=>`<li>${x.subject==="note"?"Shared a note":+x.score+"/"+ +x.total+" in "+(x.subject==="math"?"Maths":"Python")}, ${ago(x.created_at)}</li>`).join("")}</ul>`}catch(_){bd.textContent="Could not load this profile."}}
+document.addEventListener("click",e=>{const b=e.target.closest(".pv");if(b)showCard(decodeURIComponent(b.dataset.g))});
+document.getElementById("pmx").onclick=()=>{document.getElementById("pmod").hidden=true};
+document.getElementById("pmod").onclick=e=>{if(e.target.id==="pmod")e.target.hidden=true};
+addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("pmod").hidden=true});
+// ===== LIKES AND COMMENTS on Feed posts. EN holds the likes (EN.l) and comments (EN.c) of the posts on screen, openC = posts whose comments are open =====
+let EN={l:{},c:{}},openC=new Set();
+async function enGet(ids){EN={l:{},c:{}};if(!ids.length)return;const add=(o,k,v)=>(o[k]=o[k]||[]).push(v);
+if(!FEED_URL){try{JSON.parse(localStorage.getItem("qlikes")||"[]").forEach(x=>add(EN.l,x.post_id,x.gid));JSON.parse(localStorage.getItem("qcomments")||"[]").reverse().forEach(x=>add(EN.c,x.post_id,x))}catch(e){}return}
+const q="post_id=in.("+ids.join(",")+")",[l,c]=await Promise.all([fetch(FEED_URL+"/rest/v1/likes?select=post_id,gid&"+q+"&limit=1000",{headers:FH}),fetch(FEED_URL+"/rest/v1/comments?select=*&"+q+"&order=created_at.asc&limit=500",{headers:FH})]);
+if(l.ok)(await l.json()).forEach(x=>add(EN.l,x.post_id,x.gid));if(c.ok)(await c.json()).forEach(x=>add(EN.c,x.post_id,x))}
+// The like button, comments button and comment box of one post
+function act(x){if(x.id===undefined)return"";const L=EN.l[x.id]||[],C=EN.c[x.id]||[],me=L.includes(prof.id),o=openC.has(x.id);return`<div class="act"><button type="button" class="lk${me?" on":""}" data-id="${+x.id}" aria-pressed="${me}">\u2665 ${L.length}</button><button type="button" class="cmb" data-id="${+x.id}" aria-expanded="${o}">Comments (${C.length})</button></div><div class="cmw"${o?"":" hidden"}>${C.map(c=>`<div class="cmi">${who(c)}<div>${nmh(c)}${delb(c,"comments")}<p class="nt">${esc(String(c.body))}</p></div></div>`).join("")}<div class="cmf"><input maxlength="200" placeholder="Write a comment..." aria-label="Comment"><button type="button" class="btn cms" data-id="${+x.id}">Send</button></div></div>`}
+// One click listener for the whole Feed list: like, open comments, send a comment, or (admin) delete
+async function feedClick(e){const t=e.target,id=+(t.dataset&&t.dataset.id);
+if(t.classList.contains("lk")){if(t.classList.contains("on"))return;t.disabled=true;try{await feedPost({post_id:id,gid:prof.id},"likes")}catch(_){}renderFeed(true);return}
+if(t.classList.contains("cmb")){openC.has(id)?openC.delete(id):openC.add(id);t.setAttribute("aria-expanded",openC.has(id));t.closest(".post").querySelector(".cmw").hidden=!openC.has(id);return}
+if(t.classList.contains("cms")){const inp=t.parentNode.querySelector("input"),v=inp.value.trim();if(!v)return;if(cool()){inp.placeholder="Please wait a few seconds...";return}t.disabled=true;try{if(await feedPost({post_id:id,gid:prof.id,name:prof.name,body:v.slice(0,200)},"comments")){openC.add(id);renderFeed(true);return}}catch(_){}t.disabled=false;inp.placeholder="Could not send, try again";return}
+delPost(e)}
 // Clicking the logo goes to the Home page. If already there, scroll to the top
 document.querySelector(".brand").onclick=()=>{if(!location.hash||location.hash==="#home")scrollTo({top:0,behavior:"smooth"})};
 // Show the quiz start screen when the page loads
