@@ -338,6 +338,37 @@ button.av:hover{transform:scale(1.1)}
 .cmf .btn{margin-top:0;padding:8px 14px}
 /* Turn animations off for people who prefer reduced motion */
 @media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
+
+/* ===== MINI GAMES ===== */
+.games-intro{color:var(--muted);max-width:60ch;margin:8px 0 24px}
+.game-switch{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
+.game-switch button{margin:0}
+.game-panel{background:var(--surface);border:2px solid var(--blue);border-radius:14px;padding:clamp(14px,3vw,22px);box-shadow:5px 5px 0 var(--blue);margin-bottom:26px}
+.game-panel h2{margin:0 0 6px}
+.game-panel[hidden]{display:none}
+.sdk-wrap{max-width:440px;margin:18px auto 0}
+.sdk-board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border:2px solid var(--blue);aspect-ratio:1;background:var(--line);gap:1px}
+.sdk-cell{width:100%;min-width:0;aspect-ratio:1;border:0;border-radius:0;padding:0;text-align:center;background:var(--bg);color:var(--ink);font:600 clamp(.75rem,3.5vw,1.2rem) var(--mono)}
+.sdk-cell:focus{outline:2px solid var(--yellow);outline-offset:-2px;background:color-mix(in srgb,var(--blue) 20%,var(--bg))}
+.sdk-cell.fixed{color:var(--blue);font-weight:800;background:var(--surface)}
+.sdk-cell:nth-child(3n){border-right:2px solid var(--blue)}
+.sdk-cell:nth-child(9n){border-right:0}
+.sdk-cell:nth-child(n+19):nth-child(-n+27),.sdk-cell:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid var(--blue)}
+.sdk-actions,.snake-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.sdk-status,.snake-status{min-height:1.6em;text-align:center;color:var(--muted);margin:12px 0 0}
+.snake-wrap{max-width:420px;margin:18px auto 0;text-align:center}
+#snakeCanvas{display:block;width:min(100%,360px);height:auto;aspect-ratio:1;margin:0 auto;background:#07101d;border:2px solid var(--blue);border-radius:14px;touch-action:none;box-shadow:0 0 18px #4be08a30,0 0 36px #52b4ea18;animation:snakeCanvasGlow 3s ease-in-out infinite alternate}
+@keyframes snakeCanvasGlow{from{box-shadow:0 0 12px #4be08a24,0 0 24px #52b4ea12}to{box-shadow:0 0 22px #4be08a55,0 0 42px #52b4ea30}}
+@media(prefers-reduced-motion:reduce){#snakeCanvas{animation:none}}
+.snake-score{font:700 1rem var(--mono);margin:10px 0;color:var(--blue)}
+.snake-pad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,44px);gap:6px;justify-content:center;margin:14px auto 0}
+.snake-pad button{margin:0;padding:6px;font-size:1.1rem}
+.snake-pad button:nth-child(1){grid-column:2;grid-row:1}
+.snake-pad button:nth-child(2){grid-column:1;grid-row:2}
+.snake-pad button:nth-child(3){grid-column:2;grid-row:2}
+.snake-pad button:nth-child(4){grid-column:3;grid-row:2}
+@media(max-width:480px){.sdk-cell{font-size:clamp(.68rem,4vw,1rem)}.game-panel{padding:14px}}
+
 </style>
 </head>
 <body>
@@ -347,7 +378,7 @@ button.av:hover{transform:scale(1.1)}
 <!-- Order: logo, page list, settings, theme toggle, account icon (right), menu button (phones only) -->
 <a class="brand" href="#home">quizcode<span>.py</span></a>
 <div class="tabs" id="tabs">
-<div class="tg"><span class="th">Learn</span><a href="#home" data-p="home">Home</a><a href="#quiz" data-p="quiz">Python</a><a href="#maths" data-p="maths">Maths</a></div>
+<div class="tg"><span class="th">Learn</span><a href="#home" data-p="home">Home</a><a href="#quiz" data-p="quiz">Python</a><a href="#maths" data-p="maths">Maths</a><a href="#games" data-p="games">Games</a></div>
 <div class="tg"><span class="th">You</span><a href="#progress" data-p="progress">Progress</a><a href="#feed" data-p="feed">Feed</a></div>
 <div class="tg"><span class="th">Community</span><a href="#submit" data-p="submit">Submit</a><a href="#feedback" data-p="feedback">Feedback</a></div>
 <div class="tg"><span class="th">Info</span><a href="#about" data-p="about">About</a><a class="mo" href="#policies" data-p="policies">Policies</a></div>
@@ -381,6 +412,28 @@ button.av:hover{transform:scale(1.1)}
 <h2 class="sec">Maths topics</h2>
 <div class="chipsrow" id="mchips"></div>
 <div class="cta rv"><div><h2>Have a great Python question?</h2><p>Submit it and we may feature you in a reel.</p></div><a class="btn alt" href="#submit">Submit a quiz</a></div>
+</section>
+
+
+<!-- MINI GAMES PAGE: Sudoku and Snake run locally in this single HTML file -->
+<section id="pg-games" hidden>
+<h1 class="ph">Take a <span style="color:var(--blue)">break</span>.</h1>
+<p class="games-intro">A little fun between quizzes. Play Sudoku or test your reflexes with Snake.</p>
+<div class="game-switch" role="group" aria-label="Choose a game">
+<button class="btn alt" type="button" id="showSudoku">Sudoku</button>
+<button class="btn" type="button" id="showSnake">Snake</button>
+</div>
+<div class="game-panel" id="sudokuPanel">
+<h2>Sudoku</h2><p class="games-intro">Fill every row, column and 3×3 box with numbers 1–9. Blue numbers are fixed.</p>
+<div class="sdk-wrap"><div class="sdk-board" id="sudokuBoard" aria-label="Sudoku 9 by 9 board"></div>
+<div class="sdk-actions"><button class="btn alt" type="button" id="sdkCheck">Check board</button><button class="btn" type="button" id="sdkReset">Reset puzzle</button><button class="btn" type="button" id="sdkNew">New puzzle</button></div><p class="sdk-status" id="sdkStatus" aria-live="polite">Choose an empty cell and enter a number from 1 to 9.</p></div>
+</div>
+<div class="game-panel" id="snakePanel" hidden>
+<h2>Snake</h2><p class="games-intro">Eat the food, grow longer and avoid the walls and your own tail. Use arrow keys or the controls below.</p>
+<div class="snake-wrap"><div class="snake-score">Score: <span id="snakeScore">0</span></div><canvas id="snakeCanvas" width="360" height="360" aria-label="Snake game board"></canvas>
+<div class="snake-actions"><button class="btn alt" type="button" id="snakeStart">Start game</button><button class="btn" type="button" id="snakePause">Pause</button><button class="btn" type="button" id="snakeRestart">Restart</button></div>
+<div class="snake-pad" aria-label="Snake direction controls"><button class="btn" type="button" data-dir="up" aria-label="Up">↑</button><button class="btn" type="button" data-dir="left" aria-label="Left">←</button><button class="btn" type="button" data-dir="down" aria-label="Down">↓</button><button class="btn" type="button" data-dir="right" aria-label="Right">→</button></div><p class="snake-status" id="snakeStatus" aria-live="polite">Press Start game to play.</p></div>
+</div>
 </section>
 
 <!-- ABOUT PAGE (last tab) -->
@@ -761,7 +814,7 @@ function end(){
 }
 // Page switcher: reads the URL hash and shows only that page. The quiz resets to the start screen when you leave it
 function route(){if(ST.anim&&document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.startViewTransition(routeNow);else routeNow()}
-function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile","maths","settings","feed"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="settings")fillSet();if(p==="feed")renderFeed();if(p==="feedback")renderFb();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p==="quiz"&&sub!=="py")setSub("py");if(p==="maths"&&sub!=="math")setSub("math");if(p!=="quiz"&&p!=="maths")showStart();if(p==="home"){document.querySelectorAll(".stat b").forEach(countUp);updDaily()}scrollTo(0,0)}
+function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile","maths","settings","feed","games"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="settings")fillSet();if(p==="feed")renderFeed();if(p==="feedback")renderFb();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p==="quiz"&&sub!=="py")setSub("py");if(p==="maths"&&sub!=="math")setSub("math");if(p!=="quiz"&&p!=="maths")showStart();if(p==="home"){document.querySelectorAll(".stat b").forEach(countUp);updDaily()}scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 // Confetti animation for a perfect score
 function boom(){if(!ST.anim||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#7cc4f0","#52b4ea","#f08a6b"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
@@ -943,6 +996,65 @@ delPost(e)}
 // Clicking the logo goes to the Home page. If already there, scroll to the top
 document.querySelector(".brand").onclick=()=>{if(!location.hash||location.hash==="#home")scrollTo({top:0,behavior:"smooth"})};
 // Show the quiz start screen when the page loads
+
+// ===== SUDOKU: local single-player puzzle =====
+const sdkPuzzles=[
+{p:"530070000600195000098000060800060003400803001700020006060000280000419005000080079",s:"534678912672195348198342567859761423426853791713924856961537284287419635345286179"},
+{p:"003020600900305001001806400008102900700000008006708200002609500800203009005010300",s:"483921657967345821251876493548132976729564138136798245372689514814253769695417382"},
+{p:"200080300060070084030500209000105408000000000402706000301007040720040060004010003",s:"245981376169273584837564219976125438513498627482736951391657842728349165654812793"}
+];
+let sdkIndex=0;
+function sdkBuild(){const board=document.getElementById('sudokuBoard');if(!board)return;board.innerHTML='';const puzzle=sdkPuzzles[sdkIndex].p;for(let i=0;i<81;i++){const v=puzzle[i],cell=document.createElement('input');cell.className='sdk-cell'+(v!=='0'?' fixed':'');cell.type='text';cell.inputMode='numeric';cell.maxLength=1;cell.pattern='[1-9]';cell.setAttribute('aria-label',`Row ${Math.floor(i/9)+1}, column ${i%9+1}`);if(v!=='0'){cell.value=v;cell.disabled=true}else{cell.addEventListener('input',()=>{cell.value=cell.value.replace(/[^1-9]/g,'').slice(0,1);document.getElementById('sdkStatus').textContent='Keep going — use each number once per row, column and box.'})}board.appendChild(cell)}document.getElementById('sdkStatus').textContent='Choose an empty cell and enter a number from 1 to 9.'}
+function sdkCheck(){const cells=[...document.querySelectorAll('.sdk-cell')],solution=sdkPuzzles[sdkIndex].s,empty=cells.filter(c=>!c.disabled&&!c.value).length,wrong=cells.some((c,i)=>c.value&&c.value!==solution[i]);const status=document.getElementById('sdkStatus');if(empty){status.textContent=`${empty} empty cell${empty===1?'':'s'} left. Keep solving!`}else if(wrong){status.textContent='Not quite — some numbers are incorrect. Check the rows, columns and boxes.'}else{status.textContent='Puzzle solved! All 81 cells are correct.'}}
+document.getElementById('sdkCheck').onclick=sdkCheck;
+document.getElementById('sdkReset').onclick=sdkBuild;
+document.getElementById('sdkNew').onclick=()=>{sdkIndex=(sdkIndex+1)%sdkPuzzles.length;sdkBuild()};
+// ===== SNAKE: smooth animation + keyboard and touch controls =====
+const snakeCanvas=document.getElementById('snakeCanvas'),snakeCtx=snakeCanvas.getContext('2d');
+let snake=[],snakePrev=[],snakeFood={x:10,y:10},snakeDir={x:1,y:0},snakeNext={x:1,y:0},snakePoints=0,snakeTimer=null,snakeRaf=null,snakeOver=false,snakeRunning=false,snakeAnimStart=0,snakeParticles=[];
+const SNAKE_CELLS=20,SNAKE_SIZE=18;
+// Starts relaxed; each added segment gradually increases the pace.
+function snakeStepMs(){return Math.max(65,180-Math.max(0,snake.length-3)*5)}
+function snakeFoodNew(){do{snakeFood={x:Math.floor(Math.random()*SNAKE_CELLS),y:Math.floor(Math.random()*SNAKE_CELLS)}}while(snake.some(q=>q.x===snakeFood.x&&q.y===snakeFood.y))}
+function snakeRoundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function snakeDraw(now=performance.now()){
+  const ctx=snakeCtx,cell=SNAKE_SIZE;ctx.clearRect(0,0,360,360);ctx.fillStyle='#07101d';ctx.fillRect(0,0,360,360);
+  // Subtle neon grid and corner lighting
+  ctx.strokeStyle='rgba(110,170,205,.075)';ctx.lineWidth=1;for(let i=0;i<=20;i++){ctx.beginPath();ctx.moveTo(i*18,0);ctx.lineTo(i*18,360);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*18);ctx.lineTo(360,i*18);ctx.stroke()}
+  const bg=ctx.createRadialGradient(180,180,30,180,180,255);bg.addColorStop(0,'rgba(30,90,100,.08)');bg.addColorStop(1,'rgba(0,0,0,.22)');ctx.fillStyle=bg;ctx.fillRect(0,0,360,360);
+  const t=now/190,foodX=snakeFood.x*cell+9,foodY=snakeFood.y*cell+9,pulse=1+Math.sin(t)*.16;
+  ctx.save();ctx.shadowColor='#ff8068';ctx.shadowBlur=18;ctx.fillStyle='rgba(255,112,91,.18)';ctx.beginPath();ctx.arc(foodX,foodY,11*pulse,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#ff8068';ctx.beginPath();ctx.arc(foodX,foodY,5.5*pulse,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffe2a8';ctx.beginPath();ctx.arc(foodX-2,foodY-2,1.8,0,Math.PI*2);ctx.fill();ctx.restore();
+  const progress=snakeRunning?Math.min(1,(now-snakeAnimStart)/snakeStepMs()):1;
+  const smooth=progress*progress*(3-2*progress);
+  snake.forEach((q,i)=>{
+    const from=snakePrev[Math.max(0,i-1)]||q,x=(from.x+(q.x-from.x)*smooth)*cell,y=(from.y+(q.y-from.y)*smooth)*cell;
+    const inset=i===0?1.5:2.2,size=cell-inset*2;
+    const grad=ctx.createLinearGradient(x,y,x+cell,y+cell);
+    if(i===0){grad.addColorStop(0,'#b5ffb9');grad.addColorStop(1,'#35d879')}else{const shade=Math.max(.45,1-i/Math.max(12,snake.length*1.5));grad.addColorStop(0,`rgba(105,205,255,${shade})`);grad.addColorStop(1,`rgba(48,139,213,${shade})`)}
+    ctx.save();ctx.fillStyle=grad;ctx.shadowColor=i===0?'#4be08a':'#52b4ea';ctx.shadowBlur=i===0?15:7;snakeRoundRect(ctx,x+inset,y+inset,size,size,i===0?7:5);ctx.restore();
+    if(i===0){
+      // Eyes follow the current direction
+      const dx=snakeDir.x,dy=snakeDir.y,sideX=-dy,sideY=dx;
+      for(const side of [-1,1]){const ex=x+9+dx*4+sideX*3.2*side,ey=y+9+dy*4+sideY*3.2*side;ctx.fillStyle='#09251d';ctx.beginPath();ctx.arc(ex,ey,1.7,0,Math.PI*2);ctx.fill();ctx.fillStyle='#eaffef';ctx.beginPath();ctx.arc(ex-.45,ey-.55,.55,0,Math.PI*2);ctx.fill()}
+    }
+  });
+  // Food sparkle particles
+  snakeParticles=snakeParticles.filter(p=>now-p.born<430);snakeParticles.forEach(p=>{const age=(now-p.born)/430,alpha=1-age;ctx.globalAlpha=alpha;ctx.fillStyle='#ffd58a';ctx.beginPath();ctx.arc(p.x+(p.dx*age*25),p.y+(p.dy*age*25),2.4*(1-age),0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
+  if(snakeRunning){ctx.fillStyle='rgba(190,225,245,.55)';ctx.font='10px monospace';ctx.fillText('SCORE  '+snakePoints,10,16)}
+}
+function snakeAnimate(now){if(!snakeRunning)return;snakeDraw(now);snakeRaf=requestAnimationFrame(snakeAnimate)}
+function snakeReset(){clearInterval(snakeTimer);cancelAnimationFrame(snakeRaf);snakeTimer=null;snakeRaf=null;snake=[{x:9,y:10},{x:8,y:10},{x:7,y:10}];snakePrev=snake.map(q=>({...q}));snakeDir={x:1,y:0};snakeNext={x:1,y:0};snakePoints=0;snakeOver=false;snakeRunning=false;snakeParticles=[];document.getElementById('snakeScore').textContent='0';document.getElementById('snakeStatus').textContent='Press Start game to play.';snakeFoodNew();snakeDraw()}
+function snakeMove(){snakeDir=snakeNext;snakePrev=snake.map(q=>({...q}));const head={x:snake[0].x+snakeDir.x,y:snake[0].y+snakeDir.y};if(head.x<0||head.y<0||head.x>=SNAKE_CELLS||head.y>=SNAKE_CELLS||snake.some((q,i)=>i>0&&q.x===head.x&&q.y===head.y)){clearInterval(snakeTimer);cancelAnimationFrame(snakeRaf);snakeTimer=null;snakeRaf=null;snakeRunning=false;snakeOver=true;snakeDraw();document.getElementById('snakeStatus').textContent=`Game over! Final score: ${snakePoints}. Press Restart to try again.`;return}snake.unshift(head);if(head.x===snakeFood.x&&head.y===snakeFood.y){snakePoints+=10;document.getElementById('snakeScore').textContent=snakePoints;clearInterval(snakeTimer);snakeTimer=setInterval(snakeMove,snakeStepMs());for(let i=0;i<12;i++){const a=Math.PI*2*i/12;snakeParticles.push({x:snakeFood.x*18+9,y:snakeFood.y*18+9,dx:Math.cos(a),dy:Math.sin(a),born:performance.now()})}snakeFoodNew()}else snake.pop();snakeAnimStart=performance.now()}
+function snakeStart(){if(snakeOver)snakeReset();if(snakeRunning)return;snakeRunning=true;document.getElementById('snakeStatus').textContent='Game on!';snakeAnimStart=performance.now();snakeTimer=setInterval(snakeMove,snakeStepMs());cancelAnimationFrame(snakeRaf);snakeRaf=requestAnimationFrame(snakeAnimate)}
+function snakePause(){if(!snakeRunning)return;clearInterval(snakeTimer);cancelAnimationFrame(snakeRaf);snakeTimer=null;snakeRaf=null;snakeRunning=false;snakeDraw();document.getElementById('snakeStatus').textContent='Paused. Press Start game to continue.'}
+function snakeTurn(d){const dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}},n=dirs[d];if(!n||n.x===-snakeDir.x&&n.y===-snakeDir.y)return;snakeNext=n}
+document.getElementById('snakeStart').onclick=snakeStart;document.getElementById('snakePause').onclick=snakePause;document.getElementById('snakeRestart').onclick=snakeReset;
+document.querySelectorAll('.snake-pad [data-dir]').forEach(b=>b.addEventListener('click',()=>snakeTurn(b.dataset.dir)));
+addEventListener('keydown',e=>{if(location.hash!=='#games'||document.getElementById('snakePanel').hidden)return;const keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};if(keys[e.key]){e.preventDefault();snakeTurn(keys[e.key])}});
+document.getElementById('showSudoku').onclick=()=>{document.getElementById('sudokuPanel').hidden=false;document.getElementById('snakePanel').hidden=true;document.getElementById('showSudoku').classList.add('alt');document.getElementById('showSnake').classList.remove('alt');snakePause()};
+document.getElementById('showSnake').onclick=()=>{document.getElementById('sudokuPanel').hidden=true;document.getElementById('snakePanel').hidden=false;document.getElementById('showSnake').classList.add('alt');document.getElementById('showSudoku').classList.remove('alt');snakeDraw()};
+sdkBuild();snakeReset();
+
 showStart();
 </script>
 </body>
