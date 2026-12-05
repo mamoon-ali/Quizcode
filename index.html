@@ -82,7 +82,7 @@ li{margin:6px 0}
 .cf{position:fixed;top:-14px;width:9px;height:14px;z-index:20;pointer-events:none;animation:fall 2.4s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(var(--r))}}
 /* ===== LIGHT THEME: only the colors change when data-theme="light" ===== */
-:root[data-theme="light"]{--bg:#fff;--surface:#f2f8fc;--ink:#13202e;--muted:#566a7d;--blue:#1f7fb8;--yellow:#4db4e8;--c3:#d9603e;--ok:#1b7a43;--bad:#b3261e;--line:#d3e2ee;color-scheme:light}
+:root[data-theme="light"]{--bg:#fff;--surface:#f2f8fc;--ink:#13202e;--muted:#566a7d;--blue:#176a9b;--yellow:#4db4e8;--c3:#b5421f;--ok:#1b7a43;--bad:#b3261e;--line:#d3e2ee;color-scheme:light}
 /* ===== THEME TOGGLE SWITCH (sun / moon slider) ===== */
 nav button{font:600 1rem var(--sans);color:var(--ink);background:none;padding:8px 16px;border-radius:99px;border:2px solid var(--blue);cursor:pointer}
 nav button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -819,18 +819,20 @@ document.getElementById("prst").onclick=()=>{if(confirm("Delete this guest profi
 sv();updProf();
 // ===== CALCULATOR: cv=number on screen, pv=previous number, op=pending operator, fresh=next digit starts a new number =====
 const KEYS=["C","\u232B","%","\u00F7","7","8","9","\u00D7","4","5","6","-","1","2","3","+","\u00B1","0",".","="];
-let cv="0",pv=null,op=null,fresh=false;
+let cv="0",ex=[],fresh=false; // ex = the expression typed so far, like [5,"+",3,"\u00D7"]
 document.getElementById("ckeys").innerHTML=KEYS.map(k=>`<button type="button" class="${"\u00F7\u00D7-+".includes(k)?"op":k==="="?"eq":k==="C"?"cl":""}" data-k="${k}">${k==="-"?"\u2212":k}</button>`).join("");
-function cdisp(){document.getElementById("cval").textContent=cv;document.getElementById("cprev").textContent=op?pv+" "+op:""}
-function cmp(){const a=pv,b=+cv,r=op==="+"?a+b:op==="-"?a-b:op==="\u00D7"?a*b:op==="\u00F7"?a/b:b;return isFinite(r)?String(Math.round(r*1e10)/1e10):"Error"}
-function calcKey(k){if(cv==="Error"&&k!=="C"){cv="0";pv=null;op=null}
+function cdisp(){document.getElementById("cval").textContent=cv;document.getElementById("cprev").textContent=ex.join(" ")}
+// Works out the whole expression: multiply and divide first, then add and subtract (BODMAS)
+function ev(t){const a=[t[0]],o=[];for(let i=1;i<t.length;i+=2){const p=t[i],n=t[i+1];if(p==="\u00D7"||p==="\u00F7"){const l=a.pop();a.push(p==="\u00D7"?l*n:l/n)}else{o.push(p);a.push(n)}}let r=a[0];o.forEach((p,i)=>{r=p==="+"?r+a[i+1]:r-a[i+1]});return r}
+function calcKey(k){if(cv==="Error"&&k!=="C"){cv="0";ex=[]}
 if(/^\d$/.test(k)){cv=fresh||cv==="0"?k:(cv.length<14?cv+k:cv);fresh=false}
 else if(k==="."){if(fresh){cv="0.";fresh=false}else if(!cv.includes("."))cv+="."}
-else if(k==="C"){cv="0";pv=null;op=null;fresh=false}
+else if(k==="C"){cv="0";ex=[];fresh=false}
 else if(k==="\u232B"){if(!fresh)cv=cv.length>1?cv.slice(0,-1):"0"}
 else if(k==="\u00B1"){cv=cv==="0"?cv:String(-cv)}
 else if(k==="%"){cv=String(Math.round(cv/100*1e10)/1e10)}
-else{if(op&&!fresh)cv=cmp();pv=cv==="Error"?null:+cv;op=k==="="||cv==="Error"?null:k;fresh=true}
+else if(k==="="){if(ex.length){const r=ev([...ex,+cv]);cv=isFinite(r)?String(Math.round(r*1e10)/1e10):"Error";ex=[];fresh=true}}
+else{if(fresh&&ex.length)ex[ex.length-1]=k;else ex.push(+cv,k);fresh=true}
 cdisp()}
 document.getElementById("ckeys").onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)calcKey(k)};
 // Open / close the calculator panel
