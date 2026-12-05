@@ -671,9 +671,9 @@ const MBANK=[
 const FEED_URL="https://pvxnaxydoncdpghwsuhl.supabase.co",FEED_KEY="sb_publishable_nlPCfW3wwpCvo30D4WCzVg_8lOtvvGI";
 // New "sb_" keys go only in the apikey header. Old JWT-style keys also need the Authorization header
 const FH={apikey:FEED_KEY,"Content-Type":"application/json"};if(!FEED_KEY.startsWith("sb_"))FH.Authorization="Bearer "+FEED_KEY;
-// ADMIN: only this guest ID sees the Admin box on the Profile page. The real protection is the Supabase login + database rule (see supabase-admin.sql)
-const ADMIN_ID="HWP574";let ADM=null;try{ADM=sessionStorage.getItem("qadm")}catch(e){}
-function isAdm(){return !!ADM&&prof.id===ADMIN_ID}
+// ADMIN: only these guest IDs (add more inside the brackets) see the Admin box on the Profile page. The real protection is the Supabase login + database rule (see supabase-admin.sql)
+const ADMIN_IDS=["HWP574","PEE2LS"];let ADM=null;try{ADM=sessionStorage.getItem("qadm")}catch(e){}
+function isAdm(){return !!ADM&&ADMIN_IDS.includes(prof.id)}
 // ===== SETTINGS (saved in localStorage "qset"). ST = current settings, DEF = defaults =====
 const DEF={timer:45,nq:5,sound:false,anim:true,size:"normal",auto:false,calc:true,askfeed:true};
 let ST={...DEF};try{ST={...DEF,...JSON.parse(localStorage.getItem("qset")||"{}")}}catch(e){}
@@ -880,7 +880,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
 document.addEventListener("click",e=>{if(!e.target.closest("nav"))menu(false)});
 let lastY=0;addEventListener("scroll",()=>{const y=scrollY;document.querySelector(".top").classList.toggle("hide",innerWidth<720&&y>lastY&&y>80&&!tBar.classList.contains("open"));lastY=y},{passive:true});
 // ===== ADMIN: log in with the Supabase admin user, then Delete buttons appear on Feed and Feedback posts =====
-function admUI(){const on=prof.id===ADMIN_ID;document.getElementById("admbox").hidden=!on;document.getElementById("admst").textContent=isAdm()?"Admin mode is ON. Delete buttons are visible on the Feed and Feedback pages.":"Log in to delete posts from the Feed and Feedback pages.";document.getElementById("alog").hidden=isAdm();document.getElementById("alo").hidden=!isAdm()}
+function admUI(){const on=ADMIN_IDS.includes(prof.id);document.getElementById("admbox").hidden=!on;document.getElementById("admst").textContent=isAdm()?"Admin mode is ON. Delete buttons are visible on the Feed and Feedback pages.":"Log in to delete posts from the Feed and Feedback pages.";document.getElementById("alog").hidden=isAdm();document.getElementById("alo").hidden=!isAdm()}
 function admOut(){ADM=null;try{sessionStorage.removeItem("qadm")}catch(e){}admUI()}
 function delb(x,tb){return isAdm()&&x.id!==undefined?`<button class="del" type="button" data-t="${tb}" data-id="${+x.id}">Delete</button>`:""}
 document.getElementById("alog").onclick=async()=>{const m=document.getElementById("admst");try{const r=await fetch(FEED_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:FEED_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:document.getElementById("aem").value.trim(),password:document.getElementById("apw").value})}),d=await r.json();if(r.ok&&d.access_token){ADM=d.access_token;try{sessionStorage.setItem("qadm",ADM)}catch(e){}document.getElementById("apw").value="";admUI();return}m.textContent="Login failed. Check the email and password."}catch(_){m.textContent="Could not connect."}};
