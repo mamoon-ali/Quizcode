@@ -3,29 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Practice Python and Maths with free daily quizzes, multiple-choice questions, timed challenges and clear explanations. Build your coding and problem-solving skills with quizcode.py.">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://quizcode-py.vercel.app/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://quizcode-py.vercel.app/">
-<meta property="og:site_name" content="quizcode.py">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="quizcode.py – Free Python and Maths Quizzes">
-<meta name="twitter:description" content="Practice Python and Maths with free daily quizzes, timed challenges and clear explanations.">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "quizcode.py",
-  "url": "https://quizcode-py.vercel.app/",
-  "description": "Free daily Python and Maths quizzes with timed challenges and explanations."
-}
-</script>
+<meta name="description" content="quizcode.py: short daily Python and Maths quizzes with a timer, clear explanations, levels, progress tracking and a community feed.">
 <meta name="theme-color" content="#0b1220">
 <meta property="og:title" content="quizcode.py - daily Python and Maths quizzes">
 <meta property="og:description" content="Beat the timer, learn from explanations and share your score.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='22' font-weight='700' text-anchor='middle' fill='%237cc4f0'%3Eq.py%3C/text%3E%3C/svg%3E">
-<title>Free Python &amp; Maths Quizzes for Beginners | quizcode.py</title>
+<title>quizcode.py – daily Python quiz</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* ===== THEME COLORS (dark is default). Palette: --blue = soft sky blue (text, borders), --yellow = sky blue (buttons), --c3 = soft coral. Change colors here ===== */
@@ -282,7 +265,7 @@ nav .mbtn{display:none;place-items:center;width:34px;height:34px;padding:0;borde
 .gchip{width:34px;height:34px}
 .top{transition:transform .3s}
 .top.hide{transform:translateY(-100%)}
-@media (max-width:719px){
+@media (max-width:1099px){
 .gchip{margin-left:auto}
 nav .mbtn{display:grid}
 .wrap{padding:0 14px}
@@ -336,39 +319,33 @@ button.av:hover{transform:scale(1.1)}
 .cmf{display:flex;gap:8px;margin-top:8px}
 .cmf input{flex:1;min-width:0;font:400 .95rem var(--sans);padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .cmf .btn{margin-top:0;padding:8px 14px}
+/* ===== GAMES: Sudoku and Snake ===== */
+.gcard{max-width:460px;margin-top:20px}
+.gbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.gbar label{font:.9rem var(--mono);color:var(--muted)}
+.gbar select{font:600 .95rem var(--mono);padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.sdg{display:grid;grid-template-columns:repeat(9,1fr);width:min(100%,420px);aspect-ratio:1;border:3px solid var(--blue);border-radius:10px;overflow:hidden;margin:12px 0}
+.sc{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 clamp(1rem,4.6vw,1.5rem) var(--mono);padding:0;min-width:0;cursor:pointer}
+.sc.f{color:var(--blue);font-weight:800;background:color-mix(in srgb,var(--blue) 9%,var(--surface))}
+.sc.hl{background:color-mix(in srgb,var(--yellow) 16%,var(--surface))}
+.sc.sel{background:color-mix(in srgb,var(--yellow) 38%,var(--surface))}
+.sc.bad{color:var(--bad)}
+.sc:nth-child(9n+3),.sc:nth-child(9n+6){border-right:2px solid var(--blue)}
+.sc:nth-child(n+19):nth-child(-n+27),.sc:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid var(--blue)}
+.sc:focus-visible,.pad button:focus-visible,.dpad button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:min(100%,420px);margin-bottom:12px}
+.pad button,.dpad button{height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 1.1rem var(--mono);cursor:pointer}
+.pad button:active,.dpad button:active{background:var(--yellow);color:#000}
+#snc{display:block;width:min(100%,360px);aspect-ratio:1;border:2px solid var(--blue);border-radius:10px;touch-action:none}
+.dpad{display:grid;grid-template-columns:repeat(3,54px);gap:6px;justify-content:center;margin:12px 0}
+.dpad button{height:54px}
+@media (hover:hover) and (min-width:1100px){.dpad{display:none}.tabs a{padding:7px 13px;font-size:.92rem}}
+.xrow{margin-top:14px;text-align:right}
+.xq{background:none;border:0;padding:8px 4px;color:var(--muted);font:600 .9rem var(--sans);text-decoration:underline;cursor:pointer}
+.xq:hover{color:var(--bad)}
+#gp-sudoku,#gp-snake{margin-top:8px}
 /* Turn animations off for people who prefer reduced motion */
 @media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
-
-/* ===== MINI GAMES ===== */
-.games-intro{color:var(--muted);max-width:60ch;margin:8px 0 24px}
-.game-switch{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
-.game-switch button{margin:0}
-.game-panel{background:var(--surface);border:2px solid var(--blue);border-radius:14px;padding:clamp(14px,3vw,22px);box-shadow:5px 5px 0 var(--blue);margin-bottom:26px}
-.game-panel h2{margin:0 0 6px}
-.game-panel[hidden]{display:none}
-.sdk-wrap{max-width:440px;margin:18px auto 0}
-.sdk-board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border:2px solid var(--blue);aspect-ratio:1;background:var(--line);gap:1px}
-.sdk-cell{width:100%;min-width:0;aspect-ratio:1;border:0;border-radius:0;padding:0;text-align:center;background:var(--bg);color:var(--ink);font:600 clamp(.75rem,3.5vw,1.2rem) var(--mono)}
-.sdk-cell:focus{outline:2px solid var(--yellow);outline-offset:-2px;background:color-mix(in srgb,var(--blue) 20%,var(--bg))}
-.sdk-cell.fixed{color:var(--blue);font-weight:800;background:var(--surface)}
-.sdk-cell:nth-child(3n){border-right:2px solid var(--blue)}
-.sdk-cell:nth-child(9n){border-right:0}
-.sdk-cell:nth-child(n+19):nth-child(-n+27),.sdk-cell:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid var(--blue)}
-.sdk-actions,.snake-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-.sdk-status,.snake-status{min-height:1.6em;text-align:center;color:var(--muted);margin:12px 0 0}
-.snake-wrap{max-width:420px;margin:18px auto 0;text-align:center}
-#snakeCanvas{display:block;width:min(100%,360px);height:auto;aspect-ratio:1;margin:0 auto;background:#07101d;border:2px solid var(--blue);border-radius:14px;touch-action:none;box-shadow:0 0 18px #4be08a30,0 0 36px #52b4ea18;animation:snakeCanvasGlow 3s ease-in-out infinite alternate}
-@keyframes snakeCanvasGlow{from{box-shadow:0 0 12px #4be08a24,0 0 24px #52b4ea12}to{box-shadow:0 0 22px #4be08a55,0 0 42px #52b4ea30}}
-@media(prefers-reduced-motion:reduce){#snakeCanvas{animation:none}}
-.snake-score{font:700 1rem var(--mono);margin:10px 0;color:var(--blue)}
-.snake-pad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,44px);gap:6px;justify-content:center;margin:14px auto 0}
-.snake-pad button{margin:0;padding:6px;font-size:1.1rem}
-.snake-pad button:nth-child(1){grid-column:2;grid-row:1}
-.snake-pad button:nth-child(2){grid-column:1;grid-row:2}
-.snake-pad button:nth-child(3){grid-column:2;grid-row:2}
-.snake-pad button:nth-child(4){grid-column:3;grid-row:2}
-@media(max-width:480px){.sdk-cell{font-size:clamp(.68rem,4vw,1rem)}.game-panel{padding:14px}}
-
 </style>
 </head>
 <body>
@@ -412,28 +389,6 @@ button.av:hover{transform:scale(1.1)}
 <h2 class="sec">Maths topics</h2>
 <div class="chipsrow" id="mchips"></div>
 <div class="cta rv"><div><h2>Have a great Python question?</h2><p>Submit it and we may feature you in a reel.</p></div><a class="btn alt" href="#submit">Submit a quiz</a></div>
-</section>
-
-
-<!-- MINI GAMES PAGE: Sudoku and Snake run locally in this single HTML file -->
-<section id="pg-games" hidden>
-<h1 class="ph">Take a <span style="color:var(--blue)">break</span>.</h1>
-<p class="games-intro">A little fun between quizzes. Play Sudoku or test your reflexes with Snake.</p>
-<div class="game-switch" role="group" aria-label="Choose a game">
-<button class="btn alt" type="button" id="showSudoku">Sudoku</button>
-<button class="btn" type="button" id="showSnake">Snake</button>
-</div>
-<div class="game-panel" id="sudokuPanel">
-<h2>Sudoku</h2><p class="games-intro">Fill every row, column and 3×3 box with numbers 1–9. Blue numbers are fixed.</p>
-<div class="sdk-wrap"><div class="sdk-board" id="sudokuBoard" aria-label="Sudoku 9 by 9 board"></div>
-<div class="sdk-actions"><button class="btn alt" type="button" id="sdkCheck">Check board</button><button class="btn" type="button" id="sdkReset">Reset puzzle</button><button class="btn" type="button" id="sdkNew">New puzzle</button></div><p class="sdk-status" id="sdkStatus" aria-live="polite">Choose an empty cell and enter a number from 1 to 9.</p></div>
-</div>
-<div class="game-panel" id="snakePanel" hidden>
-<h2>Snake</h2><p class="games-intro">Eat the food, grow longer and avoid the walls and your own tail. Use arrow keys or the controls below.</p>
-<div class="snake-wrap"><div class="snake-score">Score: <span id="snakeScore">0</span></div><canvas id="snakeCanvas" width="360" height="360" aria-label="Snake game board"></canvas>
-<div class="snake-actions"><button class="btn alt" type="button" id="snakeStart">Start game</button><button class="btn" type="button" id="snakePause">Pause</button><button class="btn" type="button" id="snakeRestart">Restart</button></div>
-<div class="snake-pad" aria-label="Snake direction controls"><button class="btn" type="button" data-dir="up" aria-label="Up">↑</button><button class="btn" type="button" data-dir="left" aria-label="Left">←</button><button class="btn" type="button" data-dir="down" aria-label="Down">↓</button><button class="btn" type="button" data-dir="right" aria-label="Right">→</button></div><p class="snake-status" id="snakeStatus" aria-live="polite">Press Start game to play.</p></div>
-</div>
 </section>
 
 <!-- ABOUT PAGE (last tab) -->
@@ -545,8 +500,32 @@ button.av:hover{transform:scale(1.1)}
 <p class="note" id="fnote" hidden></p>
 <div class="card fm" id="fcomp"><label>Share your own explanation or tip<textarea id="fnote2" rows="3" maxlength="300" placeholder="Explain a concept in your own words..."></textarea></label><button class="btn" id="fpost" type="button">Post to Feed</button><p id="fcm" role="status"></p></div>
 <div class="blk" id="lbbox" hidden><h2 style="margin-top:0">Leaderboard</h2><ol class="lb" id="lbl"></ol></div>
-<div class="fbar"><label>Show <select id="ffil"><option value="all">All</option><option value="py">Python</option><option value="math">Maths</option><option value="note">Notes</option></select></label><button class="btn" id="fref" type="button">Refresh</button></div>
+<div class="fbar"><label>Show <select id="ffil"><option value="all">All</option><option value="py">Python</option><option value="math">Maths</option><option value="note">Notes</option><option value="game">Games</option></select></label><button class="btn" id="fref" type="button">Refresh</button></div>
 <div class="flist" id="flist"></div>
+</section>
+
+<!-- GAMES PAGE: Sudoku and Snake (logic is in the GAMES block of the JavaScript) -->
+<section id="pg-games" hidden>
+<h1 class="ph">Take a <em class="gt">break</em>.</h1>
+<p class="lead">A little fun between quizzes. Play Sudoku or test your reflexes with Snake.</p>
+<div class="btns" id="gtabs"><button class="btn alt" type="button" data-g="sudoku">Sudoku</button><button class="btn" type="button" data-g="snake">Snake</button></div>
+<div class="card gcard" id="g-sudoku">
+<div class="gbar"><label>Difficulty <select id="sdd"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label><span class="timer" id="sdt">00:00</span><small id="sdb"></small></div>
+<div class="sdg" id="sdg"></div>
+<div class="pad" id="sdp"></div>
+<div class="btns"><button class="btn alt" id="sdn" type="button">New puzzle</button><button class="btn" id="sdh" type="button">Hint</button><button class="btn" id="sdc" type="button">Check</button></div>
+<p id="sdm" role="status"></p>
+<div id="gp-sudoku"></div>
+</div>
+<div class="card gcard" id="g-snake" hidden>
+<div class="gbar"><label>Speed <select id="sns"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option></select></label><span id="snsc">Score: 0</span></div>
+<canvas id="snc" width="360" height="360" aria-label="Snake game board"></canvas>
+<div class="dpad" id="dpad"><span></span><button type="button" data-d="0,-1" aria-label="Up">↑</button><span></span><button type="button" data-d="-1,0" aria-label="Left">←</button><span></span><button type="button" data-d="1,0" aria-label="Right">→</button><span></span><button type="button" data-d="0,1" aria-label="Down">↓</button><span></span></div>
+<div class="btns"><button class="btn alt" id="snb" type="button">Start</button></div>
+<p id="snm" role="status"></p>
+<div id="gp-snake"></div>
+<p><small>Use the arrow keys or WASD, the buttons, or swipe on the board.</small></p>
+</div>
 </section>
 
 <!-- PROFILE PAGE: guest profile stored in this browser (no login). Logic: newGuest(), renderProfile(), backup code -->
@@ -778,8 +757,9 @@ function show(){
  <div class="track"><div class="fill" id="fl"></div></div>
  <pre>${esc(q.c)}</pre><p class="q">${sub==="math"?"What is the answer?":"What does this print?"}</p>
  <div class="opts">${q.o.map((x,k)=>`<button class="opt" data-k="${k}">${esc(x)}</button>`).join("")}</div>
- <p class="why" id="why"></p><div id="nx"><button class="btn alt" id="sk">Skip</button></div>`;
+ <p class="why" id="why"></p><div id="nx"><button class="btn alt" id="sk">Skip</button></div><div class="xrow"><button class="xq" id="xq" type="button">Exit quiz</button></div>`;
  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+ document.getElementById("xq").onclick=()=>{if(confirm("Exit this quiz? Your answers in this round will not be saved."))showStart()};
  document.getElementById("sk").onclick=()=>{clearInterval(tick);if(i===Q.length-1)end();else{i++;show()}};
  clearInterval(tick);
  if(T)requestAnimationFrame(()=>{document.getElementById("fl").style.width="0%";document.getElementById("fl").style.transitionDuration=T+"s"});
@@ -814,7 +794,7 @@ function end(){
 }
 // Page switcher: reads the URL hash and shows only that page. The quiz resets to the start screen when you leave it
 function route(){if(ST.anim&&document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.startViewTransition(routeNow);else routeNow()}
-function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile","maths","settings","feed","games"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="settings")fillSet();if(p==="feed")renderFeed();if(p==="feedback")renderFb();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p==="quiz"&&sub!=="py")setSub("py");if(p==="maths"&&sub!=="math")setSub("math");if(p!=="quiz"&&p!=="maths")showStart();if(p==="home"){document.querySelectorAll(".stat b").forEach(countUp);updDaily()}scrollTo(0,0)}
+function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile","maths","settings","feed","games"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="settings")fillSet();if(p==="feed")renderFeed();if(p==="feedback")renderFb();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p==="quiz"&&sub!=="py")setSub("py");if(p==="maths"&&sub!=="math")setSub("math");if(p!=="quiz"&&p!=="maths")showStart();if(p!=="games")gamesStop();if(p==="games")try{gamesInit()}catch(e){}if(p==="home"){document.querySelectorAll(".stat b").forEach(countUp);updDaily()}scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 // Confetti animation for a perfect score
 function boom(){if(!ST.anim||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#7cc4f0","#52b4ea","#f08a6b"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
@@ -936,7 +916,7 @@ function avc(id){return["var(--blue)","var(--yellow)","var(--c3)"][[...String(id
 function who(x){return`<button type="button" class="av sm pv" data-g="${encodeURIComponent(String(x.gid))}" aria-label="View player profile" style="background:${avc(x.gid)}">${esc(String(x.name)[0]||"G").toUpperCase()}</button>`}
 function nmh(x){return`<button type="button" class="pn pv" data-g="${encodeURIComponent(String(x.gid))}">${esc(String(x.name))}</button> <small>#${esc(String(x.gid))}, ${ago(x.created_at)}</small>`}
 // Draw the Feed page: score posts (with optional note) and notes / own explanations
-async function renderFeed(keep){const el=document.getElementById("flist");if(keep!==true)el.textContent="Loading...";const fn=document.getElementById("fnote");fn.hidden=!!FEED_URL;fn.textContent=FEED_URL?"":"Posts are saved only on this device until a shared database is connected.";try{const f=document.getElementById("ffil").value,all=await feedGet("feed",200),a=all.filter(x=>f==="all"||x.subject===f).slice(0,50);lbDraw(all,f);try{await enGet(a.map(x=>+x.id).filter(Boolean))}catch(e){EN={l:{},c:{}}}el.innerHTML=a.length?a.map(x=>`<div class="post">${who(x)}<div>${nmh(x)}${delb(x,"feed")}${x.subject==="note"?"":`<p>scored <b>${+x.score}/${+x.total}</b> (${Math.round(x.score/x.total*100)}%) in ${x.subject==="math"?"Maths":"Python"}, ${esc(String(x.topic))}, ${esc(String(x.level))}</p><span class="lvl">${esc(String(x.rank))}</span>`}${x.note?`<p class="nt">${esc(String(x.note))}</p>`:""}${act(x)}</div></div>`).join(""):"No posts yet. Play a quiz and post your score, or share your own explanation above!"}catch(_){el.textContent="Could not load the feed. Try again."}}
+async function renderFeed(keep){const el=document.getElementById("flist");if(keep!==true)el.textContent="Loading...";const fn=document.getElementById("fnote");fn.hidden=!!FEED_URL;fn.textContent=FEED_URL?"":"Posts are saved only on this device until a shared database is connected.";try{const f=document.getElementById("ffil").value,all=await feedGet("feed",200),a=all.filter(x=>f==="all"||x.subject===f).slice(0,50);lbDraw(all,f);try{await enGet(a.map(x=>+x.id).filter(Boolean))}catch(e){EN={l:{},c:{}}}el.innerHTML=a.length?a.map(x=>`<div class="post">${who(x)}<div>${nmh(x)}${delb(x,"feed")}${x.subject==="note"?"":x.subject==="game"?`<p>played <b>${esc(String(x.topic))}</b> (${esc(String(x.level))})</p><span class="lvl">${esc(String(x.rank))}</span>`:`<p>scored <b>${+x.score}/${+x.total}</b> (${Math.round(x.score/x.total*100)}%) in ${x.subject==="math"?"Maths":"Python"}, ${esc(String(x.topic))}, ${esc(String(x.level))}</p><span class="lvl">${esc(String(x.rank))}</span>`}${x.note?`<p class="nt">${esc(String(x.note))}</p>`:""}${act(x)}</div></div>`).join(""):"No posts yet. Play a quiz and post your score, or share your own explanation above!"}catch(_){el.textContent="Could not load the feed. Try again."}}
 // Draw the public feedback list on the Feedback page
 async function renderFb(){const el=document.getElementById("fblist");try{const a=await feedGet("feedback");el.innerHTML=a.length?a.map(x=>`<div class="post">${who(x)}<div>${nmh(x)}${delb(x,"feedback")} <span class="lvl">${esc(String(x.type))}</span><p>${esc(String(x.rating))}</p><p class="nt">${esc(String(x.message))}</p></div></div>`).join(""):"No feedback yet. Be the first!"}catch(_){el.textContent="Could not load feedback."}}
 document.getElementById("ffil").onchange=renderFeed;document.getElementById("fref").onclick=renderFeed;
@@ -950,7 +930,7 @@ tBar.onclick=e=>{if(e.target.closest("a"))menu(false)};
 addEventListener("hashchange",()=>menu(false));
 addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
 document.addEventListener("click",e=>{if(!e.target.closest("nav"))menu(false)});
-let lastY=0;addEventListener("scroll",()=>{const y=scrollY;document.querySelector(".top").classList.toggle("hide",innerWidth<720&&y>lastY&&y>80&&!tBar.classList.contains("open"));lastY=y},{passive:true});
+let lastY=0;addEventListener("scroll",()=>{const y=scrollY;document.querySelector(".top").classList.toggle("hide",innerWidth<1100&&y>lastY&&y>80&&!tBar.classList.contains("open"));lastY=y},{passive:true});
 // ===== ADMIN: log in with the Supabase admin user, then Delete buttons appear on Feed and Feedback posts =====
 function admUI(){const on=ADMIN_IDS.includes(prof.id);document.getElementById("admbox").hidden=!on;document.getElementById("admst").textContent=isAdm()?"Admin mode is ON. Delete buttons are visible on the Feed and Feedback pages.":"Log in to delete posts from the Feed and Feedback pages.";document.getElementById("alog").hidden=isAdm();document.getElementById("alo").hidden=!isAdm()}
 function admOut(){ADM=null;try{sessionStorage.removeItem("qadm")}catch(e){}admUI()}
@@ -972,9 +952,9 @@ async function showCard(gid){const md=document.getElementById("pmod"),bd=documen
 if(!a.length){bd.textContent="No public posts from this player yet.";return}
 const sc=a.filter(x=>x.score!=null&&x.subject!=="note"),tot=sc.reduce((t,x)=>t+x.total,0),pts=sc.reduce((t,x)=>t+x.score,0),pc=x=>Math.round(x.score/x.total*100),top=sc.slice().sort((p,q)=>pc(q)-pc(p)||q.total-p.total)[0],py=sc.filter(x=>x.subject==="py").length,last=a[0],first=a[a.length-1];
 bd.innerHTML=`<div class="pctop"><span class="av" style="background:${avc(gid)}">${esc(String(last.name)[0]||"G").toUpperCase()}</span><div><h3>${esc(String(last.name))}${gid===prof.id?" (you)":""}</h3><small>#${esc(String(gid))}</small>${top?`<div><span class="lvl">${esc(String(top.rank))}</span></div>`:""}</div></div>
-<div class="pcs"><div><b>${sc.length}</b>Quizzes posted</div><div><b>${top?pc(top)+"%":"-"}</b>Best score</div><div><b>${tot?Math.round(pts/tot*100)+"%":"-"}</b>Average</div><div><b>${a.length-sc.length}</b>Notes shared</div></div>
+<div class="pcs"><div><b>${sc.length}</b>Quizzes posted</div><div><b>${top?pc(top)+"%":"-"}</b>Best score</div><div><b>${tot?Math.round(pts/tot*100)+"%":"-"}</b>Average</div><div><b>${a.length-sc.length}</b>Notes and games</div></div>
 <p>Python: ${py} quiz${py===1?"":"zes"}, Maths: ${sc.length-py}. Last active ${ago(last.created_at)}. On the Feed since ${new Date(first.created_at).toLocaleDateString()}.</p>
-<h4>Latest posts</h4><ul class="lb">${a.slice(0,3).map(x=>`<li>${x.subject==="note"?"Shared a note":+x.score+"/"+ +x.total+" in "+(x.subject==="math"?"Maths":"Python")}, ${ago(x.created_at)}</li>`).join("")}</ul>`}catch(_){bd.textContent="Could not load this profile."}}
+<h4>Latest posts</h4><ul class="lb">${a.slice(0,3).map(x=>`<li>${x.subject==="note"?"Shared a note":x.subject==="game"?"Played "+x.topic:+x.score+"/"+ +x.total+" in "+(x.subject==="math"?"Maths":"Python")}, ${ago(x.created_at)}</li>`).join("")}</ul>`}catch(_){bd.textContent="Could not load this profile."}}
 document.addEventListener("click",e=>{const b=e.target.closest(".pv");if(b)showCard(decodeURIComponent(b.dataset.g))});
 document.getElementById("pmx").onclick=()=>{document.getElementById("pmod").hidden=true};
 document.getElementById("pmod").onclick=e=>{if(e.target.id==="pmod")e.target.hidden=true};
@@ -993,68 +973,67 @@ if(t.classList.contains("lk")){if(t.classList.contains("on"))return;t.disabled=t
 if(t.classList.contains("cmb")){openC.has(id)?openC.delete(id):openC.add(id);t.setAttribute("aria-expanded",openC.has(id));t.closest(".post").querySelector(".cmw").hidden=!openC.has(id);return}
 if(t.classList.contains("cms")){const inp=t.parentNode.querySelector("input"),v=inp.value.trim();if(!v)return;if(cool()){inp.placeholder="Please wait a few seconds...";return}t.disabled=true;try{if(await feedPost({post_id:id,gid:prof.id,name:prof.name,body:v.slice(0,200)},"comments")){openC.add(id);renderFeed(true);return}}catch(_){}t.disabled=false;inp.placeholder="Could not send, try again";return}
 delPost(e)}
+// ===== POST A GAME RESULT TO THE FEED: asks after a Sudoku win or a Snake game (only if "Ask to post my score to the Feed" is on in Settings) =====
+function gamePrompt(id,topic,level,result){const el=document.getElementById(id);if(!ST.askfeed){el.innerHTML="";return}el.innerHTML=`<div class="fp"><p>Post <b>${esc(result)}</b> to the Feed as <b>${esc(prof.name)}</b>?</p><textarea maxlength="200" placeholder="Add a note (optional)" aria-label="Note for the Feed"></textarea><button class="btn alt" type="button" data-y="1">Yes, post</button> <button class="btn" type="button" data-y="0">No thanks</button></div>`;
+el.onclick=async e=>{const y=e.target.dataset&&e.target.dataset.y;if(y===undefined)return;if(y==="0"){el.innerHTML="";return}const nt=el.querySelector("textarea").value.trim();e.target.disabled=true;el.firstChild.innerHTML=await sendGame(topic,level,result,nt)}}
+async function sendGame(topic,level,result,note){try{if(cool())return"<p>Please wait a few seconds before posting again.</p>";if(await feedPost({gid:prof.id,name:prof.name,score:null,total:null,subject:"game",topic,level,rank:result,note:note||null}))return'<p>Posted to the Feed! <a href="#feed">See the Feed</a></p>'}catch(e){}return"<p>Could not post. Try again later.</p>"}
+// ===== GAMES: Sudoku + Snake. gamesStop() pauses both when you leave the Games page (wrapped in try because it also runs once before the games are set up) =====
+function gamesStop(){try{clearInterval(SD.iv);SD.iv=null;snPause()}catch(e){}}
+function gamesInit(){if(!SD.g.length)sdNew()}
+document.getElementById("gtabs").onclick=e=>{const g=e.target.dataset&&e.target.dataset.g;if(!g)return;["sudoku","snake"].forEach(n=>{document.getElementById("g-"+n).hidden=n!==g;document.querySelector('#gtabs [data-g="'+n+'"]').className="btn"+(n===g?" alt":"")});if(g!=="snake")snPause()};
+// ----- SUDOKU: g = the board (0 = empty), sol = the answer, fx = true for the given numbers, sel = selected cell, t = seconds -----
+const SD={g:[],sol:[],fx:[],sel:-1,t:0,iv:null,done:false};
+// Numbers that can still go in cell i (not used in its row, column or 3x3 box)
+function sdCand(g,i){const r=Math.floor(i/9),c=i%9,u=new Set();for(let k=0;k<9;k++){u.add(g[r*9+k]);u.add(g[k*9+c])}const br=r-r%3,bc=c-c%3;for(let a=0;a<3;a++)for(let b=0;b<3;b++)u.add(g[(br+a)*9+bc+b]);const o=[];for(let v=1;v<=9;v++)if(!u.has(v))o.push(v);return o}
+// Counts the solutions of a board (stops at lim). A good puzzle has exactly 1
+function sdCount(g,lim){let n=0;(function rec(){if(n>=lim)return;let bi=-1,bc=null;for(let i=0;i<81;i++){if(g[i])continue;const c=sdCand(g,i);if(!c.length)return;if(bc===null||c.length<bc.length){bc=c;bi=i;if(c.length===1)break}}if(bi<0){n++;return}for(const v of bc){g[bi]=v;rec();g[bi]=0;if(n>=lim)return}})();return n}
+// A full random valid board
+function sdFull(){const g=Array(81).fill(0);(function rec(i){if(i===81)return true;for(const v of sh(sdCand(g,i))){g[i]=v;if(rec(i+1))return true}g[i]=0;return false})(0);return g}
+function sdNew(){const d=document.getElementById("sdd").value,sol=sdFull(),g=sol.slice(),tg={easy:38,medium:46,hard:52}[d];let rem=0;for(const i of sh([...Array(81).keys()])){if(rem>=tg)break;const v=g[i];g[i]=0;if(sdCount(g.slice(),2)===1)rem++;else g[i]=v}
+SD.sol=sol;SD.g=g;SD.fx=g.map(v=>v>0);SD.sel=-1;SD.t=0;SD.h=0;SD.done=false;document.getElementById("gp-sudoku").innerHTML="";clearInterval(SD.iv);SD.iv=setInterval(()=>{if(!SD.done&&!document.getElementById("pg-games").hidden&&!document.getElementById("g-sudoku").hidden){SD.t++;sdDraw()}},1000);
+let b=0;try{b=+localStorage.getItem("qsd_"+d)||0}catch(e){}document.getElementById("sdb").textContent=b?"Best: "+sdTime(b):"";document.getElementById("sdm").textContent="";sdDraw()}
+function sdTime(t){return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+// Is the number in cell i also used in its row, column or box?
+function sdDup(i){const v=SD.g[i],r=Math.floor(i/9),c=i%9;for(let k=0;k<9;k++){if(k!==c&&SD.g[r*9+k]===v)return true;if(k!==r&&SD.g[k*9+c]===v)return true}const br=r-r%3,bc=c-c%3;for(let a=0;a<3;a++)for(let b=0;b<3;b++){const j=(br+a)*9+bc+b;if(j!==i&&SD.g[j]===v)return true}return false}
+// Draw the board: given numbers (blue), selected cell, same row/column/box/number highlight, and clashes in red
+function sdDraw(){const sv=SD.sel>=0?SD.g[SD.sel]:0,sr=Math.floor(SD.sel/9),sc=SD.sel%9;document.querySelectorAll("#sdg .sc").forEach((c,i)=>{const v=SD.g[i],r=Math.floor(i/9),cl=i%9;let k="sc"+(SD.fx[i]?" f":"");if(i===SD.sel)k+=" sel";else if(SD.sel>=0&&(r===sr||cl===sc||(Math.floor(r/3)===Math.floor(sr/3)&&Math.floor(cl/3)===Math.floor(sc/3))||(sv&&v===sv)))k+=" hl";if(v&&sdDup(i))k+=" bad";c.className=k;c.textContent=v||""});document.getElementById("sdt").textContent=sdTime(SD.t)}
+// Put a number in the selected cell (0 = erase). When the board equals the answer the puzzle is solved
+function sdPut(v){const i=SD.sel;if(i<0||SD.fx[i]||SD.done)return;SD.g[i]=v;sdDraw();if(SD.g.every((x,k)=>x===SD.sol[k])){SD.done=true;clearInterval(SD.iv);const key="qsd_"+document.getElementById("sdd").value;let b=0;try{b=+localStorage.getItem(key)||0}catch(e){}const nb=!b||SD.t<b;if(nb)try{localStorage.setItem(key,SD.t)}catch(e){}document.getElementById("sdm").textContent="Solved in "+sdTime(SD.t)+(nb?". New best time!":".");boom();gamePrompt("gp-sudoku","Sudoku",document.getElementById("sdd").selectedOptions[0].text,"Solved in "+sdTime(SD.t)+(SD.h?" + "+SD.h+" hint"+(SD.h>1?"s":""):""))}}
+function sdHint(){SD.h=(SD.h||0)+1;let i=SD.sel;if(i<0||SD.fx[i]||SD.g[i]===SD.sol[i]){const e=SD.g.map((v,k)=>!SD.fx[k]&&v!==SD.sol[k]?k:-1).filter(k=>k>=0);if(!e.length)return;i=e[Math.floor(Math.random()*e.length)];SD.sel=i}sdPut(SD.sol[i])}
+document.getElementById("sdg").innerHTML=Array.from({length:81},(_,i)=>`<button type="button" class="sc" data-i="${i}" aria-label="Row ${Math.floor(i/9)+1}, column ${i%9+1}"></button>`).join("");
+document.getElementById("sdp").innerHTML=[1,2,3,4,5,6,7,8,9,0].map(v=>`<button type="button" data-v="${v}" aria-label="${v?"Number "+v:"Erase"}">${v||"\u232B"}</button>`).join("");
+document.getElementById("sdg").onclick=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i!==undefined){SD.sel=+i;sdDraw()}};
+document.getElementById("sdp").onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(v!==undefined)sdPut(+v)};
+document.getElementById("sdn").onclick=sdNew;document.getElementById("sdd").onchange=sdNew;document.getElementById("sdh").onclick=sdHint;
+document.getElementById("sdc").onclick=()=>{const w=SD.g.filter((v,k)=>v&&!SD.fx[k]&&v!==SD.sol[k]).length;document.getElementById("sdm").textContent=w?w+" cell"+(w>1?"s are":" is")+" wrong.":"Looks good so far!"};
+// ----- SNAKE: s = snake cells (head first), d = direction, q = queued turns, f = food, sc = score -----
+const SK={s:[],d:{x:1,y:0},q:[],f:null,iv:null,sc:0,run:false,over:false},SKN=18,SKC=20;
+function snHigh(){try{return JSON.parse(localStorage.getItem("qsnake")||"{}")}catch(e){return{}}}
+function snScore(){const k=document.getElementById("sns").value;document.getElementById("snsc").textContent="Score: "+SK.sc+"   Best ("+k+"): "+(snHigh()[k]||0)}
+function snFood(){let f;do{f={x:Math.floor(Math.random()*SKN),y:Math.floor(Math.random()*SKN)}}while(SK.s.some(p=>p.x===f.x&&p.y===f.y));SK.f=f}
+function snReset(){SK.s=[{x:8,y:9},{x:7,y:9},{x:6,y:9}];SK.d={x:1,y:0};SK.q=[];SK.sc=0;SK.over=false;snFood();snScore();snDraw();document.getElementById("gp-snake").innerHTML="";document.getElementById("snm").textContent="Press Start or an arrow key."}
+function snStart(){if(SK.over)snReset();if(SK.run)return;SK.run=true;document.getElementById("snb").textContent="Pause";document.getElementById("snm").textContent="";clearInterval(SK.iv);SK.iv=setInterval(snStep,{slow:160,normal:110,fast:75}[document.getElementById("sns").value])}
+function snPause(){SK.run=false;clearInterval(SK.iv);document.getElementById("snb").textContent=SK.over?"Play again":"Start"}
+// Queue a turn. A turn straight back into the snake is ignored
+function snTurn(x,y){const l=SK.q.length?SK.q[SK.q.length-1]:SK.d;if((x===-l.x&&y===-l.y)||(x===l.x&&y===l.y))return;if(SK.q.length<2)SK.q.push({x,y});if(!SK.run)snStart()}
+// One move: hit a wall or yourself = game over, eat the food = grow and score
+function snStep(){if(SK.q.length)SK.d=SK.q.shift();const h={x:SK.s[0].x+SK.d.x,y:SK.s[0].y+SK.d.y};if(h.x<0||h.y<0||h.x>=SKN||h.y>=SKN||SK.s.some((p,i)=>i<SK.s.length-1&&p.x===h.x&&p.y===h.y)){SK.over=true;snPause();const k=document.getElementById("sns").value,H=snHigh();if(SK.sc>(H[k]||0)){H[k]=SK.sc;try{localStorage.setItem("qsnake",JSON.stringify(H))}catch(e){}}document.getElementById("snm").textContent="Game over! Score "+SK.sc+".";snScore();snDraw();if(SK.sc>0)gamePrompt("gp-snake","Snake",document.getElementById("sns").selectedOptions[0].text,"Score "+SK.sc);return}SK.s.unshift(h);if(h.x===SK.f.x&&h.y===SK.f.y){SK.sc++;snFood()}else SK.s.pop();snScore();snDraw()}
+function snDraw(){const c=document.getElementById("snc"),x=c.getContext("2d"),st=getComputedStyle(document.documentElement),col=n=>st.getPropertyValue(n).trim(),S=SKC;x.fillStyle=col("--bg");x.fillRect(0,0,c.width,c.height);x.globalAlpha=.25;x.fillStyle=col("--line");for(let i=0;i<SKN;i++)for(let j=0;j<SKN;j++)if((i+j)%2===0)x.fillRect(i*S,j*S,S,S);x.globalAlpha=1;x.fillStyle=col("--c3");x.beginPath();x.arc(SK.f.x*S+S/2,SK.f.y*S+S/2,S/2-3,0,7);x.fill();SK.s.forEach((p,i)=>{x.fillStyle=i?col("--yellow"):col("--blue");x.beginPath();if(x.roundRect)x.roundRect(p.x*S+1,p.y*S+1,S-2,S-2,5);else x.rect(p.x*S+1,p.y*S+1,S-2,S-2);x.fill()})}
+document.getElementById("snb").onclick=()=>SK.run?snPause():snStart();
+document.getElementById("sns").onchange=()=>{snPause();snReset()};
+document.getElementById("dpad").onclick=e=>{const d=e.target.dataset&&e.target.dataset.d;if(d){const[x,y]=d.split(",").map(Number);snTurn(x,y)}};
+let tx=0,ty=0;const snc=document.getElementById("snc");snc.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});snc.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;Math.abs(dx)>Math.abs(dy)?snTurn(dx>0?1:-1,0):snTurn(0,dy>0?1:-1)},{passive:true});
+// Keyboard: arrows or WASD for Snake. Numbers, arrows and Backspace for Sudoku
+addEventListener("keydown",e=>{if(document.getElementById("pg-games").hidden||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+if(!document.getElementById("g-snake").hidden){const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[e.key];if(m){e.preventDefault();snTurn(...m)}return}
+if(/^[1-9]$/.test(e.key)){sdPut(+e.key);return}
+if(e.key==="Backspace"||e.key==="Delete"||e.key==="0"){sdPut(0);return}
+const a={ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1}[e.key];if(a){e.preventDefault();const n=(SD.sel<0?40:SD.sel)+a;if(n>=0&&n<81&&!(a===1&&n%9===0)&&!(a===-1&&n%9===8)){SD.sel=n;sdDraw()}}});
+snReset();
+if(!document.getElementById("pg-games").hidden)gamesInit();
 // Clicking the logo goes to the Home page. If already there, scroll to the top
 document.querySelector(".brand").onclick=()=>{if(!location.hash||location.hash==="#home")scrollTo({top:0,behavior:"smooth"})};
 // Show the quiz start screen when the page loads
-
-// ===== SUDOKU: local single-player puzzle =====
-const sdkPuzzles=[
-{p:"530070000600195000098000060800060003400803001700020006060000280000419005000080079",s:"534678912672195348198342567859761423426853791713924856961537284287419635345286179"},
-{p:"003020600900305001001806400008102900700000008006708200002609500800203009005010300",s:"483921657967345821251876493548132976729564138136798245372689514814253769695417382"},
-{p:"200080300060070084030500209000105408000000000402706000301007040720040060004010003",s:"245981376169273584837564219976125438513498627482736951391657842728349165654812793"}
-];
-let sdkIndex=0;
-function sdkBuild(){const board=document.getElementById('sudokuBoard');if(!board)return;board.innerHTML='';const puzzle=sdkPuzzles[sdkIndex].p;for(let i=0;i<81;i++){const v=puzzle[i],cell=document.createElement('input');cell.className='sdk-cell'+(v!=='0'?' fixed':'');cell.type='text';cell.inputMode='numeric';cell.maxLength=1;cell.pattern='[1-9]';cell.setAttribute('aria-label',`Row ${Math.floor(i/9)+1}, column ${i%9+1}`);if(v!=='0'){cell.value=v;cell.disabled=true}else{cell.addEventListener('input',()=>{cell.value=cell.value.replace(/[^1-9]/g,'').slice(0,1);document.getElementById('sdkStatus').textContent='Keep going — use each number once per row, column and box.'})}board.appendChild(cell)}document.getElementById('sdkStatus').textContent='Choose an empty cell and enter a number from 1 to 9.'}
-function sdkCheck(){const cells=[...document.querySelectorAll('.sdk-cell')],solution=sdkPuzzles[sdkIndex].s,empty=cells.filter(c=>!c.disabled&&!c.value).length,wrong=cells.some((c,i)=>c.value&&c.value!==solution[i]);const status=document.getElementById('sdkStatus');if(empty){status.textContent=`${empty} empty cell${empty===1?'':'s'} left. Keep solving!`}else if(wrong){status.textContent='Not quite — some numbers are incorrect. Check the rows, columns and boxes.'}else{status.textContent='Puzzle solved! All 81 cells are correct.'}}
-document.getElementById('sdkCheck').onclick=sdkCheck;
-document.getElementById('sdkReset').onclick=sdkBuild;
-document.getElementById('sdkNew').onclick=()=>{sdkIndex=(sdkIndex+1)%sdkPuzzles.length;sdkBuild()};
-// ===== SNAKE: smooth animation + keyboard and touch controls =====
-const snakeCanvas=document.getElementById('snakeCanvas'),snakeCtx=snakeCanvas.getContext('2d');
-let snake=[],snakePrev=[],snakeFood={x:10,y:10},snakeDir={x:1,y:0},snakeNext={x:1,y:0},snakePoints=0,snakeTimer=null,snakeRaf=null,snakeOver=false,snakeRunning=false,snakeAnimStart=0,snakeParticles=[];
-const SNAKE_CELLS=20,SNAKE_SIZE=18;
-// Starts relaxed; each added segment gradually increases the pace.
-function snakeStepMs(){return Math.max(65,180-Math.max(0,snake.length-3)*5)}
-function snakeFoodNew(){do{snakeFood={x:Math.floor(Math.random()*SNAKE_CELLS),y:Math.floor(Math.random()*SNAKE_CELLS)}}while(snake.some(q=>q.x===snakeFood.x&&q.y===snakeFood.y))}
-function snakeRoundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
-function snakeDraw(now=performance.now()){
-  const ctx=snakeCtx,cell=SNAKE_SIZE;ctx.clearRect(0,0,360,360);ctx.fillStyle='#07101d';ctx.fillRect(0,0,360,360);
-  // Subtle neon grid and corner lighting
-  ctx.strokeStyle='rgba(110,170,205,.075)';ctx.lineWidth=1;for(let i=0;i<=20;i++){ctx.beginPath();ctx.moveTo(i*18,0);ctx.lineTo(i*18,360);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*18);ctx.lineTo(360,i*18);ctx.stroke()}
-  const bg=ctx.createRadialGradient(180,180,30,180,180,255);bg.addColorStop(0,'rgba(30,90,100,.08)');bg.addColorStop(1,'rgba(0,0,0,.22)');ctx.fillStyle=bg;ctx.fillRect(0,0,360,360);
-  const t=now/190,foodX=snakeFood.x*cell+9,foodY=snakeFood.y*cell+9,pulse=1+Math.sin(t)*.16;
-  ctx.save();ctx.shadowColor='#ff8068';ctx.shadowBlur=18;ctx.fillStyle='rgba(255,112,91,.18)';ctx.beginPath();ctx.arc(foodX,foodY,11*pulse,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#ff8068';ctx.beginPath();ctx.arc(foodX,foodY,5.5*pulse,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffe2a8';ctx.beginPath();ctx.arc(foodX-2,foodY-2,1.8,0,Math.PI*2);ctx.fill();ctx.restore();
-  const progress=snakeRunning?Math.min(1,(now-snakeAnimStart)/snakeStepMs()):1;
-  const smooth=progress*progress*(3-2*progress);
-  snake.forEach((q,i)=>{
-    const from=snakePrev[Math.max(0,i-1)]||q,x=(from.x+(q.x-from.x)*smooth)*cell,y=(from.y+(q.y-from.y)*smooth)*cell;
-    const inset=i===0?1.5:2.2,size=cell-inset*2;
-    const grad=ctx.createLinearGradient(x,y,x+cell,y+cell);
-    if(i===0){grad.addColorStop(0,'#b5ffb9');grad.addColorStop(1,'#35d879')}else{const shade=Math.max(.45,1-i/Math.max(12,snake.length*1.5));grad.addColorStop(0,`rgba(105,205,255,${shade})`);grad.addColorStop(1,`rgba(48,139,213,${shade})`)}
-    ctx.save();ctx.fillStyle=grad;ctx.shadowColor=i===0?'#4be08a':'#52b4ea';ctx.shadowBlur=i===0?15:7;snakeRoundRect(ctx,x+inset,y+inset,size,size,i===0?7:5);ctx.restore();
-    if(i===0){
-      // Eyes follow the current direction
-      const dx=snakeDir.x,dy=snakeDir.y,sideX=-dy,sideY=dx;
-      for(const side of [-1,1]){const ex=x+9+dx*4+sideX*3.2*side,ey=y+9+dy*4+sideY*3.2*side;ctx.fillStyle='#09251d';ctx.beginPath();ctx.arc(ex,ey,1.7,0,Math.PI*2);ctx.fill();ctx.fillStyle='#eaffef';ctx.beginPath();ctx.arc(ex-.45,ey-.55,.55,0,Math.PI*2);ctx.fill()}
-    }
-  });
-  // Food sparkle particles
-  snakeParticles=snakeParticles.filter(p=>now-p.born<430);snakeParticles.forEach(p=>{const age=(now-p.born)/430,alpha=1-age;ctx.globalAlpha=alpha;ctx.fillStyle='#ffd58a';ctx.beginPath();ctx.arc(p.x+(p.dx*age*25),p.y+(p.dy*age*25),2.4*(1-age),0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
-  if(snakeRunning){ctx.fillStyle='rgba(190,225,245,.55)';ctx.font='10px monospace';ctx.fillText('SCORE  '+snakePoints,10,16)}
-}
-function snakeAnimate(now){if(!snakeRunning)return;snakeDraw(now);snakeRaf=requestAnimationFrame(snakeAnimate)}
-function snakeReset(){clearInterval(snakeTimer);cancelAnimationFrame(snakeRaf);snakeTimer=null;snakeRaf=null;snake=[{x:9,y:10},{x:8,y:10},{x:7,y:10}];snakePrev=snake.map(q=>({...q}));snakeDir={x:1,y:0};snakeNext={x:1,y:0};snakePoints=0;snakeOver=false;snakeRunning=false;snakeParticles=[];document.getElementById('snakeScore').textContent='0';document.getElementById('snakeStatus').textContent='Press Start game to play.';snakeFoodNew();snakeDraw()}
-function snakeMove(){snakeDir=snakeNext;snakePrev=snake.map(q=>({...q}));const head={x:snake[0].x+snakeDir.x,y:snake[0].y+snakeDir.y};if(head.x<0||head.y<0||head.x>=SNAKE_CELLS||head.y>=SNAKE_CELLS||snake.some((q,i)=>i>0&&q.x===head.x&&q.y===head.y)){clearInterval(snakeTimer);cancelAnimationFrame(snakeRaf);snakeTimer=null;snakeRaf=null;snakeRunning=false;snakeOver=true;snakeDraw();document.getElementById('snakeStatus').textContent=`Game over! Final score: ${snakePoints}. Press Restart to try again.`;return}snake.unshift(head);if(head.x===snakeFood.x&&head.y===snakeFood.y){snakePoints+=10;document.getElementById('snakeScore').textContent=snakePoints;clearInterval(snakeTimer);snakeTimer=setInterval(snakeMove,snakeStepMs());for(let i=0;i<12;i++){const a=Math.PI*2*i/12;snakeParticles.push({x:snakeFood.x*18+9,y:snakeFood.y*18+9,dx:Math.cos(a),dy:Math.sin(a),born:performance.now()})}snakeFoodNew()}else snake.pop();snakeAnimStart=performance.now()}
-function snakeStart(){if(snakeOver)snakeReset();if(snakeRunning)return;snakeRunning=true;document.getElementById('snakeStatus').textContent='Game on!';snakeAnimStart=performance.now();snakeTimer=setInterval(snakeMove,snakeStepMs());cancelAnimationFrame(snakeRaf);snakeRaf=requestAnimationFrame(snakeAnimate)}
-function snakePause(){if(!snakeRunning)return;clearInterval(snakeTimer);cancelAnimationFrame(snakeRaf);snakeTimer=null;snakeRaf=null;snakeRunning=false;snakeDraw();document.getElementById('snakeStatus').textContent='Paused. Press Start game to continue.'}
-function snakeTurn(d){const dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}},n=dirs[d];if(!n||n.x===-snakeDir.x&&n.y===-snakeDir.y)return;snakeNext=n}
-document.getElementById('snakeStart').onclick=snakeStart;document.getElementById('snakePause').onclick=snakePause;document.getElementById('snakeRestart').onclick=snakeReset;
-document.querySelectorAll('.snake-pad [data-dir]').forEach(b=>b.addEventListener('click',()=>snakeTurn(b.dataset.dir)));
-addEventListener('keydown',e=>{if(location.hash!=='#games'||document.getElementById('snakePanel').hidden)return;const keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};if(keys[e.key]){e.preventDefault();snakeTurn(keys[e.key])}});
-document.getElementById('showSudoku').onclick=()=>{document.getElementById('sudokuPanel').hidden=false;document.getElementById('snakePanel').hidden=true;document.getElementById('showSudoku').classList.add('alt');document.getElementById('showSnake').classList.remove('alt');snakePause()};
-document.getElementById('showSnake').onclick=()=>{document.getElementById('sudokuPanel').hidden=true;document.getElementById('snakePanel').hidden=false;document.getElementById('showSnake').classList.add('alt');document.getElementById('showSudoku').classList.remove('alt');snakeDraw()};
-sdkBuild();snakeReset();
-
 showStart();
 </script>
 </body>
