@@ -344,6 +344,23 @@ button.av:hover{transform:scale(1.1)}
 .xq{background:none;border:0;padding:8px 4px;color:var(--muted);font:600 .9rem var(--sans);text-decoration:underline;cursor:pointer}
 .xq:hover{color:var(--bad)}
 #gp-sudoku,#gp-snake{margin-top:8px}
+.ttb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,320px);aspect-ratio:1;margin:12px 0}
+.ttc{border:2px solid var(--line);border-radius:12px;background:var(--bg);font:800 clamp(2rem,12vw,3.4rem) var(--mono);color:var(--ink);cursor:pointer;padding:0;min-width:0}
+.ttc.x{color:var(--blue);animation:popo .25s}
+.ttc.o{color:var(--c3);animation:popo .25s}
+.ttc.w{background:color-mix(in srgb,var(--yellow) 30%,var(--bg));border-color:var(--yellow)}
+.ttc:hover:not(.x):not(.o){border-color:var(--blue)}
+.ttc:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#tts{font-weight:700;margin:6px 0}
+#ttsc{color:var(--muted);margin:0 0 8px;font-family:var(--mono);font-size:.9rem}
+.feedbox{display:grid;gap:18px;border:2px solid var(--line);border-radius:16px;padding:24px;background:var(--surface)}
+.feedbox p{margin:0;max-width:70ch}
+.feedbox ul{margin:12px 0 0;padding-left:1.2em;color:var(--muted)}
+.feedbox li{margin:6px 0}
+.feedbox .btn{justify-self:start;margin-top:0}
+@media (min-width:900px){.feedbox{grid-template-columns:1fr auto;align-items:center}}
+/* Make the hidden attribute always win (buttons with a display style were staying visible) */
+[hidden]{display:none!important}
 /* Turn animations off for people who prefer reduced motion */
 @media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
 </style>
@@ -370,7 +387,7 @@ button.av:hover{transform:scale(1.1)}
 <p class="eyebrow">Daily Python quizzes</p>
 <h1>Learn Python in <em class="gt">45 seconds</em>.</h1>
 <p class="lead">Pick a topic, beat the timer and learn from clear explanations. A little practice every day makes you a better coder.</p>
-<div class="btns"><a class="btn alt" href="#quiz">Start quiz</a><a class="btn" href="#submit">Submit a quiz</a></div>
+<div class="btns"><a class="btn alt" href="#quiz">Start quiz</a><a class="btn" href="#submit">Submit a quiz</a><a class="btn" href="#feed">Open Feed</a></div>
 </div><div>
 <div class="term" aria-hidden="true"><div class="tb">python 3</div><pre id="tp"></pre></div>
 <div class="tipc"><b>Python tip of the day</b><p id="tip"></p></div>
@@ -378,6 +395,19 @@ button.av:hover{transform:scale(1.1)}
 <!-- Numbers are filled by JavaScript from the real data (see countUp) -->
 <div class="stats4"><div class="stat rv"><b id="sQ">110</b>Questions</div><div class="stat rv"><b id="sT">12</b>Topics</div><div class="stat rv"><b id="sL">3</b>Levels</div><div class="stat rv"><b id="sS">45</b>Seconds per question</div></div>
 <div class="cta rv" id="daily"><div><h2>Daily Challenge</h2><p id="dtxt">5 Python questions, the same for everyone today.</p></div><a class="btn alt" id="dbtn" href="#quiz">Play today’s challenge</a></div>
+<h2 class="sec">The Feed</h2>
+<div class="feedbox rv"><div>
+<p>The Feed is our community wall. It shows scores, game results and tips that players choose to share. You do not need to sign up: you post as your guest profile.</p>
+<ul>
+<li>Finish a Python or Maths quiz and tap <b>Yes, post</b> to share your score. You can add a note too.</li>
+<li>Post your <b>Sudoku</b> time, <b>Snake</b> score or <b>Tic Tac Toe</b> score from the Games page.</li>
+<li>Share your own explanation or tip with the box at the top of the Feed.</li>
+<li>Like posts, write comments, and tap any avatar or name to see that player’s card.</li>
+<li>The <b>Leaderboard</b> shows the best score of every player. Filter the Feed by Python, Maths, Notes or Games.</li>
+<li>You decide what to post. Posts show your guest name and ID, and you can turn off the posting prompt in Settings.</li>
+<li>Please be kind. Rude or spam posts are removed.</li>
+</ul></div>
+<a class="btn alt" href="#feed">Open the Feed</a></div>
 <h2 class="sec">Why quizcode.py?</h2>
 <div class="grid" style="margin-top:0">
 <div class="feat rv"><h3>Short and fast</h3><p>One question at a time with a timer. Perfect for a quick break.</p></div>
@@ -507,8 +537,8 @@ button.av:hover{transform:scale(1.1)}
 <!-- GAMES PAGE: Sudoku and Snake (logic is in the GAMES block of the JavaScript) -->
 <section id="pg-games" hidden>
 <h1 class="ph">Take a <em class="gt">break</em>.</h1>
-<p class="lead">A little fun between quizzes. Play Sudoku or test your reflexes with Snake.</p>
-<div class="btns" id="gtabs"><button class="btn alt" type="button" data-g="sudoku">Sudoku</button><button class="btn" type="button" data-g="snake">Snake</button></div>
+<p class="lead">A little fun between quizzes. Play Sudoku, Snake or Tic Tac Toe.</p>
+<div class="btns" id="gtabs"><button class="btn alt" type="button" data-g="sudoku">Sudoku</button><button class="btn" type="button" data-g="snake">Snake</button><button class="btn" type="button" data-g="tictac">Tic Tac Toe</button></div>
 <div class="card gcard" id="g-sudoku">
 <div class="gbar"><label>Difficulty <select id="sdd"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label><span class="timer" id="sdt">00:00</span><small id="sdb"></small></div>
 <div class="sdg" id="sdg"></div>
@@ -525,6 +555,14 @@ button.av:hover{transform:scale(1.1)}
 <p id="snm" role="status"></p>
 <div id="gp-snake"></div>
 <p><small>Use the arrow keys or WASD, the buttons, or swipe on the board.</small></p>
+</div>
+<div class="card gcard" id="g-tictac" hidden>
+<div class="gbar"><label>Mode <select id="ttm"><option value="cpu">vs Computer</option><option value="two">2 Players</option></select></label><label id="ttll">Level <select id="ttl"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard" selected>Hard</option></select></label><label id="ttyl">You play <select id="tty"><option value="X">X (first)</option><option value="O">O (second)</option></select></label></div>
+<div class="ttb" id="ttb"></div>
+<p id="tts" role="status"></p>
+<p id="ttsc"></p>
+<div class="btns"><button class="btn alt" id="ttn" type="button">New game</button><button class="btn" id="ttr" type="button">Reset scores</button><button class="btn alt" id="ttp" type="button" hidden>Post score to Feed</button></div>
+<div id="gp-tictac"></div>
 </div>
 </section>
 
@@ -974,13 +1012,13 @@ if(t.classList.contains("cmb")){openC.has(id)?openC.delete(id):openC.add(id);t.s
 if(t.classList.contains("cms")){const inp=t.parentNode.querySelector("input"),v=inp.value.trim();if(!v)return;if(cool()){inp.placeholder="Please wait a few seconds...";return}t.disabled=true;try{if(await feedPost({post_id:id,gid:prof.id,name:prof.name,body:v.slice(0,200)},"comments")){openC.add(id);renderFeed(true);return}}catch(_){}t.disabled=false;inp.placeholder="Could not send, try again";return}
 delPost(e)}
 // ===== POST A GAME RESULT TO THE FEED: asks after a Sudoku win or a Snake game (only if "Ask to post my score to the Feed" is on in Settings) =====
-function gamePrompt(id,topic,level,result){const el=document.getElementById(id);if(!ST.askfeed){el.innerHTML="";return}el.innerHTML=`<div class="fp"><p>Post <b>${esc(result)}</b> to the Feed as <b>${esc(prof.name)}</b>?</p><textarea maxlength="200" placeholder="Add a note (optional)" aria-label="Note for the Feed"></textarea><button class="btn alt" type="button" data-y="1">Yes, post</button> <button class="btn" type="button" data-y="0">No thanks</button></div>`;
+function gamePrompt(id,topic,level,result,force){const el=document.getElementById(id);if(!ST.askfeed&&!force){el.innerHTML="";return}el.innerHTML=`<div class="fp"><p>Post <b>${esc(result)}</b> to the Feed as <b>${esc(prof.name)}</b>?</p><textarea maxlength="200" placeholder="Add a note (optional)" aria-label="Note for the Feed"></textarea><button class="btn alt" type="button" data-y="1">Yes, post</button> <button class="btn" type="button" data-y="0">No thanks</button></div>`;
 el.onclick=async e=>{const y=e.target.dataset&&e.target.dataset.y;if(y===undefined)return;if(y==="0"){el.innerHTML="";return}const nt=el.querySelector("textarea").value.trim();e.target.disabled=true;el.firstChild.innerHTML=await sendGame(topic,level,result,nt)}}
 async function sendGame(topic,level,result,note){try{if(cool())return"<p>Please wait a few seconds before posting again.</p>";if(await feedPost({gid:prof.id,name:prof.name,score:null,total:null,subject:"game",topic,level,rank:result,note:note||null}))return'<p>Posted to the Feed! <a href="#feed">See the Feed</a></p>'}catch(e){}return"<p>Could not post. Try again later.</p>"}
 // ===== GAMES: Sudoku + Snake. gamesStop() pauses both when you leave the Games page (wrapped in try because it also runs once before the games are set up) =====
 function gamesStop(){try{clearInterval(SD.iv);SD.iv=null;snPause()}catch(e){}}
 function gamesInit(){if(!SD.g.length)sdNew()}
-document.getElementById("gtabs").onclick=e=>{const g=e.target.dataset&&e.target.dataset.g;if(!g)return;["sudoku","snake"].forEach(n=>{document.getElementById("g-"+n).hidden=n!==g;document.querySelector('#gtabs [data-g="'+n+'"]').className="btn"+(n===g?" alt":"")});if(g!=="snake")snPause()};
+document.getElementById("gtabs").onclick=e=>{const g=e.target.dataset&&e.target.dataset.g;if(!g)return;["sudoku","snake","tictac"].forEach(n=>{document.getElementById("g-"+n).hidden=n!==g;document.querySelector('#gtabs [data-g="'+n+'"]').className="btn"+(n===g?" alt":"")});if(g!=="snake")snPause()};
 // ----- SUDOKU: g = the board (0 = empty), sol = the answer, fx = true for the given numbers, sel = selected cell, t = seconds -----
 const SD={g:[],sol:[],fx:[],sel:-1,t:0,iv:null,done:false};
 // Numbers that can still go in cell i (not used in its row, column or 3x3 box)
@@ -1026,11 +1064,45 @@ let tx=0,ty=0;const snc=document.getElementById("snc");snc.addEventListener("tou
 // Keyboard: arrows or WASD for Snake. Numbers, arrows and Backspace for Sudoku
 addEventListener("keydown",e=>{if(document.getElementById("pg-games").hidden||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
 if(!document.getElementById("g-snake").hidden){const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[e.key];if(m){e.preventDefault();snTurn(...m)}return}
+if(document.getElementById("g-sudoku").hidden)return;
 if(/^[1-9]$/.test(e.key)){sdPut(+e.key);return}
 if(e.key==="Backspace"||e.key==="Delete"||e.key==="0"){sdPut(0);return}
 const a={ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1}[e.key];if(a){e.preventDefault();const n=(SD.sel<0?40:SD.sel)+a;if(n>=0&&n<81&&!(a===1&&n%9===0)&&!(a===-1&&n%9===8)){SD.sel=n;sdDraw()}}});
 snReset();
 if(!document.getElementById("pg-games").hidden)gamesInit();
+// ===== TIC TAC TOE: b = the 9 cells ("" / "X" / "O"), turn = whose move, me = your symbol against the computer, sc = wins of X, draws, wins of O =====
+const TT={b:Array(9).fill(""),turn:"X",over:false,busy:false,me:"X",sc:{X:0,d:0,O:0}},TL=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+// The winning line (3 cell numbers) or null
+function ttWin(b){for(const l of TL)if(b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[0]]===b[l[2]])return l;return null}
+// Minimax: the computer tries every possible game and picks the best move, so the Hard level cannot be beaten. d = depth (faster wins are better)
+function ttMini(b,t,cpu,d){const w=ttWin(b);if(w)return b[w[0]]===cpu?10-d:d-10;if(b.every(x=>x))return 0;const o=t==="X"?"O":"X";let best=t===cpu?-99:99;for(let i=0;i<9;i++)if(!b[i]){b[i]=t;const v=ttMini(b,o,cpu,d+1);b[i]="";best=t===cpu?Math.max(best,v):Math.min(best,v)}return best}
+// The computer's move. Easy = random. Medium = win if it can, else block you, else random. Hard = minimax
+function ttPick(){const cpu=TT.me==="X"?"O":"X",lv=document.getElementById("ttl").value,free=[...TT.b.keys()].filter(i=>!TT.b[i]),rnd=a=>a[Math.floor(Math.random()*a.length)],fin=s=>free.find(i=>{TT.b[i]=s;const w=ttWin(TT.b);TT.b[i]="";return w});
+if(lv==="easy")return rnd(free);
+if(lv==="medium"){const m=fin(cpu)??fin(TT.me);return m!==undefined?m:(TT.b[4]?rnd(free):4)}
+let bs=-99,bm=[];for(const i of free){TT.b[i]=cpu;const v=ttMini(TT.b,TT.me,cpu,1);TT.b[i]="";if(v>bs){bs=v;bm=[i]}else if(v===bs)bm.push(i)}return rnd(bm)}
+// Your score against the computer this session, as short text for the Feed (for example: Won 3, drew 1, lost 2)
+function ttRes(){const m=TT.me,c=m==="X"?"O":"X";return"Won "+TT.sc[m]+", drew "+TT.sc.d+", lost "+TT.sc[c]}
+function ttCpuMode(){return document.getElementById("ttm").value==="cpu"}
+// Draw the board, the status line and the score line
+function ttDraw(w){document.querySelectorAll("#ttb .ttc").forEach((c,i)=>{const v=TT.b[i];c.textContent=v;c.className="ttc"+(v?" "+v.toLowerCase():"")+(w&&w.includes(i)?" w":"");c.setAttribute("aria-label","Row "+(Math.floor(i/3)+1)+", column "+(i%3+1)+", "+(v||"empty"))});
+const cm=ttCpuMode(),cpu=TT.me==="X"?"O":"X",nm=s=>cm?(s===TT.me?"You":"Computer"):"Player "+s;
+let t;if(TT.over)t=w?(cm?(TT.b[w[0]]===TT.me?"You win! \uD83C\uDF89":"Computer wins."):"Player "+TT.b[w[0]]+" wins! \uD83C\uDF89"):"It is a draw.";else t=cm?(TT.turn===TT.me?"Your turn ("+TT.me+")":"Computer is thinking..."):"Player "+TT.turn+"'s turn";
+document.getElementById("tts").textContent=t;document.getElementById("ttp").hidden=!(cm&&TT.sc.X+TT.sc.d+TT.sc.O>0);document.getElementById("ttsc").textContent=nm("X")+" (X): "+TT.sc.X+"   Draws: "+TT.sc.d+"   "+nm("O")+" (O): "+TT.sc.O}
+// Place a mark, then check for a win or a draw
+function ttMove(i){TT.b[i]=TT.turn;const w=ttWin(TT.b);if(w||TT.b.every(x=>x)){TT.over=true;if(w)TT.sc[TT.b[w[0]]]++;else TT.sc.d++;ttDraw(w);ttEnd(w)}else{TT.turn=TT.turn==="X"?"O":"X";ttDraw(null)}}
+// After a game against the computer: offer to post a win (or a draw on Hard) to the Feed
+function ttEnd(w){if(!ttCpuMode())return;const lv=document.getElementById("ttl"),lt=lv.selectedOptions[0].text;if(w&&TT.b[w[0]]===TT.me)gamePrompt("gp-tictac","Tic Tac Toe",lt,ttRes());else if(!w&&lv.value==="hard")gamePrompt("gp-tictac","Tic Tac Toe",lt,ttRes())}
+// Your click on a cell. Against the computer, it answers after a short pause
+function ttPlay(i){if(TT.over||TT.b[i]||TT.busy)return;const cm=ttCpuMode();if(cm&&TT.turn!==TT.me)return;ttMove(i);if(!TT.over&&cm){TT.busy=true;setTimeout(()=>{TT.busy=false;if(!TT.over)ttMove(ttPick())},450)}}
+function ttNew(){TT.b=Array(9).fill("");TT.turn="X";TT.over=false;TT.busy=false;TT.me=document.getElementById("tty").value;document.getElementById("gp-tictac").innerHTML="";document.getElementById("ttll").hidden=document.getElementById("ttyl").hidden=!ttCpuMode();ttDraw(null);if(ttCpuMode()&&TT.me==="O"){TT.busy=true;setTimeout(()=>{TT.busy=false;ttMove(ttPick())},450)}}
+document.getElementById("ttb").innerHTML=Array.from({length:9},(_,i)=>`<button type="button" class="ttc" data-i="${i}"></button>`).join("");
+document.getElementById("ttb").onclick=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i!==undefined)ttPlay(+i)};
+document.getElementById("ttn").onclick=ttNew;
+document.getElementById("ttp").onclick=()=>gamePrompt("gp-tictac","Tic Tac Toe",document.getElementById("ttl").selectedOptions[0].text,ttRes(),true);
+document.getElementById("ttr").onclick=()=>{TT.sc={X:0,d:0,O:0};ttNew()};
+["ttm","tty","ttl"].forEach(id=>document.getElementById(id).onchange=()=>{TT.sc={X:0,d:0,O:0};ttNew()});
+ttNew();
 // Clicking the logo goes to the Home page. If already there, scroll to the top
 document.querySelector(".brand").onclick=()=>{if(!location.hash||location.hash==="#home")scrollTo({top:0,behavior:"smooth"})};
 // Show the quiz start screen when the page loads
