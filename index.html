@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="quizcode.py: short daily Python and Maths quizzes with a timer, clear explanations, levels, progress tracking and a community feed.">
 <meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta property="og:title" content="quizcode.py - daily Python and Maths quizzes">
 <meta property="og:description" content="Beat the timer, learn from explanations and share your score.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='22' font-weight='700' text-anchor='middle' fill='%237cc4f0'%3Eq.py%3C/text%3E%3C/svg%3E">
@@ -311,8 +314,8 @@ button.av:hover{transform:scale(1.1)}
 /* Likes and comments */
 .post>div{min-width:0;flex:1}
 .act{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
-.lk,.cmb{font:600 .85rem var(--mono);padding:4px 12px;border-radius:99px;border:2px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:border-color .2s,color .2s}
-.lk:hover,.cmb:hover{border-color:var(--blue)}
+.lk,.cmb,.rp{font:600 .85rem var(--mono);padding:4px 12px;border-radius:99px;border:2px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:border-color .2s,color .2s}
+.lk:hover,.cmb:hover,.rp:hover{border-color:var(--blue)}
 .lk.on{border-color:var(--c3);color:var(--c3)}
 .cmw{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .cmw[hidden]{display:none}
@@ -366,6 +369,13 @@ button.av:hover{transform:scale(1.1)}
 .stp:empty{display:none}
 .stp{margin-top:12px}
 .sti{border-left:4px solid var(--c3);padding:6px 12px;margin:8px 0;background:color-mix(in srgb,var(--c3) 8%,transparent);border-radius:0 8px 8px 0;animation:pg .25s ease}
+.bdgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bdg{border:2px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:4px}
+.bdg span{font-size:1.8rem}
+.bdg small{color:var(--muted)}
+.bdg.off{opacity:.45;filter:grayscale(1)}
+.bdg.on{border-color:var(--c3)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:var(--surface);border:2px solid var(--c3);border-radius:99px;padding:10px 18px;font-weight:700;max-width:90vw;text-align:center;animation:pg .3s ease}
 /* Turn animations off for people who prefer reduced motion */
 @media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
 </style>
@@ -520,6 +530,7 @@ button.av:hover{transform:scale(1.1)}
 <label class="srow">Text size<select id="ssz"><option value="small">Small</option><option value="normal">Normal</option><option value="large">Large</option></select></label>
 <label class="srow">Animations<input type="checkbox" id="san"></label>
 <label class="srow">Show calculator button<input type="checkbox" id="scl"></label></div>
+<div class="blk rv"><h2>App</h2><p>Install quizcode.py like an app on your phone or laptop. On iPhone: tap Share, then Add to Home Screen.</p><div class="btns"><button class="btn alt" id="inst" type="button" hidden>Install app</button></div></div>
 <div class="blk rv"><h2>Data</h2>
 <p>Your settings, progress and guest profile are saved only in this browser.</p>
 <div class="btns"><button class="btn" id="srs" type="button">Reset settings</button><button class="btn" id="sda" type="button">Delete all my data</button></div>
@@ -533,7 +544,7 @@ button.av:hover{transform:scale(1.1)}
 <p class="lead">Scores that players chose to share. Finish a quiz and tap Yes, post to add yours.</p>
 <p class="note" id="fnote" hidden></p>
 <div class="card fm" id="fcomp"><label>Share your own explanation or tip<textarea id="fnote2" rows="3" maxlength="300" placeholder="Explain a concept in your own words..."></textarea></label><button class="btn" id="fpost" type="button">Post to Feed</button><p id="fcm" role="status"></p></div>
-<div class="blk" id="lbbox" hidden><h2 style="margin-top:0">Leaderboard</h2><ol class="lb" id="lbl"></ol></div>
+<div class="blk" id="lbbox" hidden><div class="gbar"><h2 style="margin:0">Leaderboard</h2><select id="lbw" aria-label="Leaderboard period"><option value="w">This week</option><option value="a">All time</option></select></div><ol class="lb" id="lbl"></ol></div>
 <div class="fbar"><label>Show <select id="ffil"><option value="all">All</option><option value="py">Python</option><option value="math">Maths</option><option value="note">Notes</option><option value="game">Games</option></select></label><button class="btn" id="fref" type="button">Refresh</button></div>
 <div class="flist" id="flist"></div>
 </section>
@@ -576,6 +587,7 @@ button.av:hover{transform:scale(1.1)}
 <p class="lead">No sign-up needed. Your guest profile and progress stay in this browser. Use a backup code to move them to another device.</p>
 <div class="card pcard"><div class="av" id="pav"></div><div><label>Display name<input id="pname" maxlength="24"></label><button class="btn" id="psave" type="button">Save name</button><small id="phint">You can change your name once every 14 days.</small><p>Level: <span class="lvl" id="plv"></span></p><div class="lvbar" role="img" aria-label="Level progress"><div id="plb"></div></div><small id="plt"></small><p>Guest ID: <code id="pid"></code>, since <span id="psince"></span></p><p id="pmsg" role="status"></p></div></div>
 <div class="stats4" id="pstats"></div>
+<div class="card pcard" style="display:block"><h2 style="margin-top:0">Badges (<span id="bdn"></span>)</h2><div class="bdgs" id="bdgs"></div></div>
 <div class="card pcard" style="display:block"><h2 style="margin-top:0">Backup code</h2><p>Create a code to save your progress, or paste a code to restore it.</p><textarea id="pcode" aria-label="Backup code"></textarea><div class="btns"><button class="btn alt" id="pexp" type="button">Create and copy code</button><button class="btn" id="pimp" type="button">Restore from code</button><button class="btn" id="prst" type="button">Reset profile</button></div></div>
 <div class="card pcard adm" id="admbox" hidden><h2 style="margin-top:0">Admin</h2><p id="admst">Log in to delete posts from the Feed and Feedback pages.</p><label>Admin email<input id="aem" type="email" autocomplete="username"></label><label>Password<input id="apw" type="password" autocomplete="current-password"></label><div class="btns"><button class="btn alt" id="alog" type="button">Admin login</button><button class="btn" id="alo" type="button" hidden>Log out</button></div></div>
 </section>
@@ -633,6 +645,7 @@ button.av:hover{transform:scale(1.1)}
 <div class="mod" id="imod" hidden role="dialog" aria-modal="true" aria-label="Share image"><div class="mbox"><button class="mx" id="imx" type="button" aria-label="Close">×</button><img id="iprev" alt="Your score card"><div class="btns"><a class="btn alt" id="idl" download="quizcode-score.png">Download image</a><button class="btn" id="ish" type="button" hidden>Share</button></div><p><small>Post it on your Instagram story and tag us!</small></p></div></div>
 <!-- PLAYER PROFILE CARD: opens when you click an avatar or a name on the Feed, Feedback or Leaderboard (see showCard in the JavaScript) -->
 <div class="mod" id="pmod" hidden role="dialog" aria-modal="true" aria-label="Player profile"><div class="mbox"><button class="mx" id="pmx" type="button" aria-label="Close">×</button><div id="pbody"></div></div></div>
+<div id="toast" role="status" hidden></div>
 <!-- CALCULATOR: floating button (bottom right) + panel. Logic is in the JS functions calcKey(), cmp(), cdisp() -->
 <button class="fab" id="cfab" type="button" aria-expanded="false" aria-controls="calc" aria-label="Open calculator"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></button>
 <div class="calc" id="calc" hidden role="dialog" aria-label="Calculator"><div class="cd"><small id="cprev"></small><span id="cval">0</span></div><div class="ckeys" id="ckeys"></div></div>
@@ -852,7 +865,7 @@ function pick(k){
  if(done)return;done=true;clearInterval(tick);
  const q=Q[i];
  if(k===q.a){score++;streak++}else streak=0;beep(k===q.a);
- const tt=topics[q.t]||(topics[q.t]={c:0,n:0});tt.n++;if(k===q.a)tt.c++;const mk=sub+"|"+q.c;if(k===q.a){if(practiceOn)delete MIST[mk]}else MIST[mk]=(MIST[mk]||0)+1;sv();
+ const tt=topics[q.t]||(topics[q.t]={c:0,n:0});tt.n++;if(k===q.a)tt.c++;const mk=sub+"|"+q.c;if(k===q.a){if(practiceOn&&MIST[mk]){delete MIST[mk];prof.fx=(prof.fx||0)+1}}else MIST[mk]=(MIST[mk]||0)+1;sv();
  upd();
  app.querySelectorAll(".opt").forEach((b,n)=>{b.disabled=true;if(n===q.a)b.classList.add("ok");else if(n===k)b.classList.add("bad")});
  const fl=document.getElementById("fl");fl.style.width=getComputedStyle(fl).width;fl.style.transition="none";
@@ -867,7 +880,7 @@ function pick(k){
 function end(){
  const R=sub==="math"?["Math Newbie","Number Cruncher","Problem Solver","Math Whiz","Math Ninja","Math Legend"]:["Python Newbie","Script Kiddie","Code Learner","Pythonista","Python Ninja","Python Legend"];const N=Q.length,pc=Math.round(score/N*100),rk=R[Math.round(score/N*5)];
  const msg=pc===100?"Perfect score! Show it off on your story.":pc>=60? `Solid. You know your ${sub==="math"?"maths":"Python"}.`:"Good start. Keep practicing.";
- if(pc>best)best=pc;hist.push({s:score,n:N,t:tp,l:lv,u:sub,d:Date.now()});hist=hist.slice(-30);prof.n=(prof.n||0)+1;const wasDaily=dailyOn,wasPrac=practiceOn;if(dailyOn){const td=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString();if(prof.dd!==td){prof.ds=prof.dd===y?(prof.ds||0)+1:1;prof.dd=td}dailyOn=false}sv();
+ if(pc>best)best=pc;hist.push({s:score,n:N,t:tp,l:lv,u:sub,d:Date.now()});hist=hist.slice(-30);prof.n=(prof.n||0)+1;const wasDaily=dailyOn,wasPrac=practiceOn;if(dailyOn){const td=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString();if(prof.dd!==td){prof.ds=prof.dd===y?(prof.ds||0)+1:1;prof.dd=td}dailyOn=false}sv();chk();
  upd();if(pc===100)boom();
  app.innerHTML=`<div class="res"><p>Your score</p><b>${score}/${Q.length}</b><p class="rk">${rk}</p><p>${msg}${practiceOn?" Questions you got right are removed from your mistakes list.":""}</p>${ST.askfeed?`<div class="fp" id="fp"><p>Post your score to the Feed as <b>${esc(prof.name)}</b>?</p><textarea id="fnt" maxlength="200" placeholder="Add a note or your own explanation (optional)" aria-label="Note for the Feed"></textarea><button class="btn alt" id="fy" type="button">Yes, post</button> <button class="btn" id="fn" type="button">No thanks</button></div>`:""}<button class="btn" id="re">Play again</button> <button class="btn alt" id="shr">Share score</button> <button class="btn" id="shi" type="button">Share image</button></div>`;
  document.getElementById("re").onclick=newRound;
@@ -945,14 +958,14 @@ document.querySelectorAll(".rv").forEach(el=>io?io.observe(el):el.classList.add(
 // ===== GUEST PROFILE: avatar color comes from the ID (tri-color), level comes from quizzes played =====
 function pm(t){document.getElementById("pmsg").textContent=t}
 function updProf(){const c=["var(--blue)","var(--yellow)","var(--c3)"][[...prof.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3],i=(prof.name.trim()[0]||"G").toUpperCase();document.querySelectorAll(".av").forEach(a=>{a.textContent=i;a.style.background=c});document.getElementById("pchip").title=prof.name;document.querySelector(".eyebrow").textContent="Welcome, "+prof.name}
-function renderProfile(){updProf();admUI();const n=prof.n||0,tn=hist.reduce((a,x)=>a+x.n,0),avg=tn?Math.round(hist.reduce((a,x)=>a+x.s,0)/tn*100):0;
+function renderProfile(){updProf();admUI();bdDraw();const n=prof.n||0,tn=hist.reduce((a,x)=>a+x.n,0),avg=tn?Math.round(hist.reduce((a,x)=>a+x.s,0)/tn*100):0;
 document.getElementById("pname").value=prof.name;document.getElementById("phint").textContent=prof.nameAt&&Date.now()-prof.nameAt<14*864e5?"Next name change: "+new Date(prof.nameAt+14*864e5).toLocaleDateString():"You can change your name once every 14 days.";document.getElementById("pid").textContent=prof.id;document.getElementById("psince").textContent=new Date(prof.since).toLocaleDateString();const LS=[["Rookie",0],["Learner",5],["Coder",15],["Pro",30]];let li=0;LS.forEach((x,k)=>{if(n>=x[1])li=k});const nx=LS[li+1];document.getElementById("plv").textContent=LS[li][0];document.getElementById("plb").style.width=(nx?Math.round((n-LS[li][1])/(nx[1]-LS[li][1])*100):100)+"%";document.getElementById("plt").textContent=nx?(n-LS[li][1])+" of "+(nx[1]-LS[li][1])+" quizzes to reach "+nx[0]:"Top level reached";
 document.getElementById("pstats").innerHTML=`<div class="stat"><b>${n}</b>Quizzes played</div><div class="stat"><b>${avg}%</b>Average accuracy</div><div class="stat"><b>${best}%</b>Best score</div><div class="stat"><b>${Object.keys(topics).length}</b>Topics practiced</div>`}
 // Save a custom display name (also pre-fills the Submit form)
 document.getElementById("psave").onclick=()=>{const v=document.getElementById("pname").value.trim().slice(0,24);if(!v){pm("Please type a name.");return}if(v===prof.name){pm("This is already your name.");return}const left=(prof.nameAt||0)+14*864e5-Date.now();if(prof.nameAt&&left>0){pm("You can change your name again in "+Math.ceil(left/864e5)+" day(s).");return}if(!confirm('Are you sure you want to change your name to "'+v+'"? You can change it only once every 14 days. Old Feed posts keep your old name.'))return;prof.name=v;prof.set=true;prof.nameAt=Date.now();sv();updProf();renderProfile();pm("Name saved. You can change it again after 14 days.")};
 // Backup code = your profile and progress as text. Paste it on another device to restore
 document.getElementById("pexp").onclick=async()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify({h:hist,t:topics,b:best,m:MIST,p:prof})))),a=document.getElementById("pcode");a.value=c;try{await navigator.clipboard.writeText(c);pm("Backup code copied.")}catch(_){a.select();pm("Code created. Copy it from the box.")}};
-document.getElementById("pimp").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("pcode").value.trim()))));if(!Array.isArray(d.h)||!d.t||typeof d.t!=="object"||!d.p||!d.p.id)throw 0;hist=d.h.slice(-30).map(x=>({s:+x.s||0,n:+x.n||1,t:String(x.t),l:String(x.l),u:x.u==="math"?"math":"py",d:+x.d||0}));topics=d.t;best=+d.b||0;MIST=(d.m&&typeof d.m==="object")?d.m:{};prof={id:String(d.p.id).slice(0,8),name:String(d.p.name||"Guest").slice(0,24),since:+d.p.since||Date.now(),n:+d.p.n||0,set:!!d.p.set,nameAt:+d.p.nameAt||0,dd:String(d.p.dd||""),ds:+d.p.ds||0};sv();renderProfile();upd();pm("Profile restored.")}catch(_){pm("This code is not valid.")}};
+document.getElementById("pimp").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("pcode").value.trim()))));if(!Array.isArray(d.h)||!d.t||typeof d.t!=="object"||!d.p||!d.p.id)throw 0;hist=d.h.slice(-30).map(x=>({s:+x.s||0,n:+x.n||1,t:String(x.t),l:String(x.l),u:x.u==="math"?"math":"py",d:+x.d||0}));topics=d.t;best=+d.b||0;MIST=(d.m&&typeof d.m==="object")?d.m:{};prof={id:String(d.p.id).slice(0,8),name:String(d.p.name||"Guest").slice(0,24),since:+d.p.since||Date.now(),n:+d.p.n||0,set:!!d.p.set,nameAt:+d.p.nameAt||0,dd:String(d.p.dd||""),ds:+d.p.ds||0,fp:+d.p.fp||0,fx:+d.p.fx||0,bd:(d.p.bd&&typeof d.p.bd==="object")?d.p.bd:{}};sv();renderProfile();upd();pm("Profile restored.")}catch(_){pm("This code is not valid.")}};
 document.getElementById("prst").onclick=()=>{if(confirm("Delete this guest profile and all saved progress?")){hist=[];topics={};best=0;MIST={};prof=newGuest();sv();renderProfile();upd();pm("New guest profile created.")}};
 sv();updProf();
 // ===== CALCULATOR: cv=number on screen, pv=previous number, op=pending operator, fresh=next digit starts a new number =====
@@ -993,7 +1006,9 @@ applySet();fillSet();
 // Read the latest rows of a table ("feed" or "feedback"). Demo mode reads from this device
 async function feedGet(tb="feed",n=50){if(!FEED_URL){try{return JSON.parse(localStorage.getItem("q"+tb)||"[]")}catch(e){return[]}}const r=await fetch(FEED_URL+"/rest/v1/"+tb+"?select=*&order=created_at.desc&limit="+n,{headers:FH});if(!r.ok)throw 0;return r.json()}
 // Add one row to a table. Returns true when saved
-async function feedPost(p,tb="feed"){if(!FEED_URL){const a=await feedGet(tb);a.unshift({...p,id:Date.now(),created_at:new Date().toISOString()});localStorage.setItem("q"+tb,JSON.stringify(a.slice(0,50)));return true}const r=await fetch(FEED_URL+"/rest/v1/"+tb,{method:"POST",headers:{...FH,Prefer:"return=minimal"},body:JSON.stringify(p)});return r.ok}
+// Every successful post, comment or feedback counts for the "Community voice" badge
+async function feedPost(p,tb){const ok=await feedPost0(p,tb);if(ok&&tb!=="likes"){prof.fp=(prof.fp||0)+1;chk()}return ok}
+async function feedPost0(p,tb="feed"){if(!FEED_URL){const a=await feedGet(tb);a.unshift({...p,id:Date.now(),created_at:new Date().toISOString()});localStorage.setItem("q"+tb,JSON.stringify(a.slice(0,50)));return true}const r=await fetch(FEED_URL+"/rest/v1/"+tb,{method:"POST",headers:{...FH,Prefer:"return=minimal"},body:JSON.stringify(p)});return r.ok}
 // Anti-spam: returns true if the last post was less than 20 seconds ago (shared by scores, notes and feedback)
 function cool(){try{if(Date.now()-(+localStorage.getItem("qfl")||0)<20000)return true;localStorage.setItem("qfl",Date.now())}catch(e){}return false}
 // "Yes, post": posts the score (and the optional note) under the guest name and ID
@@ -1007,7 +1022,7 @@ function nmh(x){return`<button type="button" class="pn pv" data-g="${encodeURICo
 async function renderFeed(keep){const el=document.getElementById("flist");if(keep!==true)el.textContent="Loading...";const fn=document.getElementById("fnote");fn.hidden=!!FEED_URL;fn.textContent=FEED_URL?"":"Posts are saved only on this device until a shared database is connected.";try{const f=document.getElementById("ffil").value,all=await feedGet("feed",200),a=all.filter(x=>f==="all"||x.subject===f).slice(0,50);lbDraw(all,f);try{await enGet(a.map(x=>+x.id).filter(Boolean))}catch(e){EN={l:{},c:{}}}el.innerHTML=a.length?a.map(x=>`<div class="post">${who(x)}<div>${nmh(x)}${delb(x,"feed")}${x.subject==="note"?"":x.subject==="game"?`<p>played <b>${esc(String(x.topic))}</b> (${esc(String(x.level))})</p><span class="lvl">${esc(String(x.rank))}</span>`:`<p>scored <b>${+x.score}/${+x.total}</b> (${Math.round(x.score/x.total*100)}%) in ${x.subject==="math"?"Maths":"Python"}, ${esc(String(x.topic))}, ${esc(String(x.level))}</p><span class="lvl">${esc(String(x.rank))}</span>`}${x.note?`<p class="nt">${esc(String(x.note))}</p>`:""}${act(x)}</div></div>`).join(""):"No posts yet. Play a quiz and post your score, or share your own explanation above!"}catch(_){el.textContent="Could not load the feed. Try again."}}
 // Draw the public feedback list on the Feedback page
 async function renderFb(){const el=document.getElementById("fblist");try{const a=await feedGet("feedback");el.innerHTML=a.length?a.map(x=>`<div class="post">${who(x)}<div>${nmh(x)}${delb(x,"feedback")} <span class="lvl">${esc(String(x.type))}</span><p>${esc(String(x.rating))}</p><p class="nt">${esc(String(x.message))}</p></div></div>`).join(""):"No feedback yet. Be the first!"}catch(_){el.textContent="Could not load feedback."}}
-document.getElementById("ffil").onchange=renderFeed;document.getElementById("fref").onclick=renderFeed;
+document.getElementById("lbw").onchange=()=>renderFeed(true);document.getElementById("ffil").onchange=renderFeed;document.getElementById("fref").onclick=renderFeed;
 // Own explanation / tip: posted to the Feed as a note under your guest name
 document.getElementById("fpost").onclick=async()=>{const t=document.getElementById("fnote2"),m=document.getElementById("fcm"),v=t.value.trim();if(!v){m.textContent="Write something first.";return}if(cool()){m.textContent="Please wait a few seconds before posting again.";return}try{if(await feedPost({gid:prof.id,name:prof.name,score:null,total:null,subject:"note",topic:"",level:"",rank:"",note:v.slice(0,300)})){t.value="";m.textContent="Posted!";renderFeed();return}}catch(e){}m.textContent="Could not post. Try again later."};
 // ===== PHONE MENU: the page list opens under the top bar and closes after you choose a page. The bar hides while scrolling down =====
@@ -1034,7 +1049,7 @@ function updDaily(){const td=new Date().toDateString(),y=new Date(Date.now()-864
 document.getElementById("dbtn").onclick=()=>{setSub("py");dailyOn=true;newRound()};
 updDaily();
 // ===== LEADERBOARD (Feed page): best score of each player (guest ID), only quizzes with 5 or more questions =====
-function lbDraw(all,f){const best={};all.filter(x=>x.score!=null&&x.total>=5&&x.subject!=="note"&&(f==="all"||x.subject===f)).forEach(x=>{const p=x.score/x.total,b=best[x.gid];if(!b||p>b.p||(p===b.p&&x.total>b.total))best[x.gid]={p,total:x.total,name:x.name,gid:x.gid,score:x.score}});const t=Object.values(best).sort((a,b)=>b.p-a.p||b.total-a.total).slice(0,10);document.getElementById("lbbox").hidden=!t.length||f==="note";document.getElementById("lbl").innerHTML=t.map(x=>`<li><button type="button" class="pn pv" data-g="${encodeURIComponent(String(x.gid))}">${esc(String(x.name))}</button> <small>#${esc(String(x.gid))}</small>, ${+x.score}/${+x.total} (${Math.round(x.p*100)}%)</li>`).join("")}
+function lbDraw(all,f){const best={};all.filter(x=>x.score!=null&&x.total>=5&&x.subject!=="note"&&(f==="all"||x.subject===f)&&(document.getElementById("lbw").value==="a"||Date.now()-new Date(x.created_at)<6048e5)).forEach(x=>{const p=x.score/x.total,b=best[x.gid];if(!b||p>b.p||(p===b.p&&x.total>b.total))best[x.gid]={p,total:x.total,name:x.name,gid:x.gid,score:x.score}});const t=Object.values(best).sort((a,b)=>b.p-a.p||b.total-a.total).slice(0,10);document.getElementById("lbbox").hidden=f==="note";document.getElementById("lbl").innerHTML=t.map(x=>`<li><button type="button" class="pn pv" data-g="${encodeURIComponent(String(x.gid))}">${esc(String(x.name))}</button> <small>#${esc(String(x.gid))}</small>, ${+x.score}/${+x.total} (${Math.round(x.p*100)}%)</li>`).join("")||"<li>No scores in this period yet.</li>"}
 // ===== SHARE IMAGE: draws a 1080 x 1920 story card on a canvas, shows a preview, and lets you download or share it =====
 let lastImg=null;
 async function shareCard(o){try{await document.fonts.ready}catch(e){}
@@ -1077,10 +1092,11 @@ if(!FEED_URL){try{JSON.parse(localStorage.getItem("qlikes")||"[]").forEach(x=>ad
 const q="post_id=in.("+ids.join(",")+")",[l,c]=await Promise.all([fetch(FEED_URL+"/rest/v1/likes?select=post_id,gid&"+q+"&limit=1000",{headers:FH}),fetch(FEED_URL+"/rest/v1/comments?select=*&"+q+"&order=created_at.asc&limit=500",{headers:FH})]);
 if(l.ok)(await l.json()).forEach(x=>add(EN.l,x.post_id,x.gid));if(c.ok)(await c.json()).forEach(x=>add(EN.c,x.post_id,x))}
 // The like button, comments button and comment box of one post
-function act(x){if(x.id===undefined)return"";const L=EN.l[x.id]||[],C=EN.c[x.id]||[],me=L.includes(prof.id),o=openC.has(x.id);return`<div class="act"><button type="button" class="lk${me?" on":""}" data-id="${+x.id}" aria-pressed="${me}">\u2665 ${L.length}</button><button type="button" class="cmb" data-id="${+x.id}" aria-expanded="${o}">Comments (${C.length})</button></div><div class="cmw"${o?"":" hidden"}>${C.map(c=>`<div class="cmi">${who(c)}<div>${nmh(c)}${delb(c,"comments")}<p class="nt">${esc(String(c.body))}</p></div></div>`).join("")}<div class="cmf"><input maxlength="200" placeholder="Write a comment..." aria-label="Comment"><button type="button" class="btn cms" data-id="${+x.id}">Send</button></div></div>`}
+function act(x){if(x.id===undefined)return"";const L=EN.l[x.id]||[],C=EN.c[x.id]||[],me=L.includes(prof.id),o=openC.has(x.id);return`<div class="act"><button type="button" class="lk${me?" on":""}" data-id="${+x.id}" aria-pressed="${me}">\u2665 ${L.length}</button><button type="button" class="cmb" data-id="${+x.id}" aria-expanded="${o}">Comments (${C.length})</button><button type="button" class="rp" data-id="${+x.id}">Report</button></div><div class="cmw"${o?"":" hidden"}>${C.map(c=>`<div class="cmi">${who(c)}<div>${nmh(c)}${delb(c,"comments")}<p class="nt">${esc(String(c.body))}</p></div></div>`).join("")}<div class="cmf"><input maxlength="200" placeholder="Write a comment..." aria-label="Comment"><button type="button" class="btn cms" data-id="${+x.id}">Send</button></div></div>`}
 // One click listener for the whole Feed list: like, open comments, send a comment, or (admin) delete
 async function feedClick(e){const t=e.target,id=+(t.dataset&&t.dataset.id);
 if(t.classList.contains("lk")){if(t.classList.contains("on"))return;t.disabled=true;try{await feedPost({post_id:id,gid:prof.id},"likes")}catch(_){}renderFeed(true);return}
+if(t.classList.contains("rp")){if(!confirm("Report this post to the admin?"))return;if(cool()){alert("Please wait a few seconds.");return}const po=t.closest(".post"),d=new FormData();d.append("_subject","Report: Feed post #"+id);d.append("message","Post #"+id+" by "+po.querySelector(".pn").textContent+"\n\n"+po.innerText.slice(0,500)+"\n\nReported by guest "+prof.id);try{const r=await fetch(document.getElementById("fbf").action,{method:"POST",body:d,headers:{Accept:"application/json"}});t.textContent=r.ok?"Reported":"Try again"}catch(_){t.textContent="Try again"}return}
 if(t.classList.contains("cmb")){openC.has(id)?openC.delete(id):openC.add(id);t.setAttribute("aria-expanded",openC.has(id));t.closest(".post").querySelector(".cmw").hidden=!openC.has(id);return}
 if(t.classList.contains("cms")){const inp=t.parentNode.querySelector("input"),v=inp.value.trim();if(!v)return;if(cool()){inp.placeholder="Please wait a few seconds...";return}t.disabled=true;try{if(await feedPost({post_id:id,gid:prof.id,name:prof.name,body:v.slice(0,200)},"comments")){openC.add(id);renderFeed(true);return}}catch(_){}t.disabled=false;inp.placeholder="Could not send, try again";return}
 delPost(e)}
@@ -1109,7 +1125,7 @@ function sdDup(i){const v=SD.g[i],r=Math.floor(i/9),c=i%9;for(let k=0;k<9;k++){i
 // Draw the board: given numbers (blue), selected cell, same row/column/box/number highlight, and clashes in red
 function sdDraw(){const sv=SD.sel>=0?SD.g[SD.sel]:0,sr=Math.floor(SD.sel/9),sc=SD.sel%9;document.querySelectorAll("#sdg .sc").forEach((c,i)=>{const v=SD.g[i],r=Math.floor(i/9),cl=i%9;let k="sc"+(SD.fx[i]?" f":"");if(i===SD.sel)k+=" sel";else if(SD.sel>=0&&(r===sr||cl===sc||(Math.floor(r/3)===Math.floor(sr/3)&&Math.floor(cl/3)===Math.floor(sc/3))||(sv&&v===sv)))k+=" hl";if(v&&sdDup(i))k+=" bad";c.className=k;c.textContent=v||""});document.getElementById("sdt").textContent=sdTime(SD.t)}
 // Put a number in the selected cell (0 = erase). When the board equals the answer the puzzle is solved
-function sdPut(v){const i=SD.sel;if(i<0||SD.fx[i]||SD.done)return;SD.g[i]=v;sdDraw();if(SD.g.every((x,k)=>x===SD.sol[k])){SD.done=true;clearInterval(SD.iv);const key="qsd_"+document.getElementById("sdd").value;let b=0;try{b=+localStorage.getItem(key)||0}catch(e){}const nb=!b||SD.t<b;if(nb)try{localStorage.setItem(key,SD.t)}catch(e){}document.getElementById("sdm").textContent="Solved in "+sdTime(SD.t)+(nb?". New best time!":".");boom();gamePrompt("gp-sudoku","Sudoku",document.getElementById("sdd").selectedOptions[0].text,"Solved in "+sdTime(SD.t)+(SD.h?" + "+SD.h+" hint"+(SD.h>1?"s":""):""))}}
+function sdPut(v){const i=SD.sel;if(i<0||SD.fx[i]||SD.done)return;SD.g[i]=v;sdDraw();if(SD.g.every((x,k)=>x===SD.sol[k])){SD.done=true;clearInterval(SD.iv);const key="qsd_"+document.getElementById("sdd").value;let b=0;try{b=+localStorage.getItem(key)||0}catch(e){}const nb=!b||SD.t<b;if(nb)try{localStorage.setItem(key,SD.t)}catch(e){}document.getElementById("sdm").textContent="Solved in "+sdTime(SD.t)+(nb?". New best time!":".");boom();chk();gamePrompt("gp-sudoku","Sudoku",document.getElementById("sdd").selectedOptions[0].text,"Solved in "+sdTime(SD.t)+(SD.h?" + "+SD.h+" hint"+(SD.h>1?"s":""):""))}}
 function sdHint(){SD.h=(SD.h||0)+1;let i=SD.sel;if(i<0||SD.fx[i]||SD.g[i]===SD.sol[i]){const e=SD.g.map((v,k)=>!SD.fx[k]&&v!==SD.sol[k]?k:-1).filter(k=>k>=0);if(!e.length)return;i=e[Math.floor(Math.random()*e.length)];SD.sel=i}sdPut(SD.sol[i])}
 document.getElementById("sdg").innerHTML=Array.from({length:81},(_,i)=>`<button type="button" class="sc" data-i="${i}" aria-label="Row ${Math.floor(i/9)+1}, column ${i%9+1}"></button>`).join("");
 document.getElementById("sdp").innerHTML=[1,2,3,4,5,6,7,8,9,0].map(v=>`<button type="button" data-v="${v}" aria-label="${v?"Number "+v:"Erase"}">${v||"\u232B"}</button>`).join("");
@@ -1128,7 +1144,7 @@ function snPause(){SK.run=false;clearInterval(SK.iv);document.getElementById("sn
 // Queue a turn. A turn straight back into the snake is ignored
 function snTurn(x,y){const l=SK.q.length?SK.q[SK.q.length-1]:SK.d;if((x===-l.x&&y===-l.y)||(x===l.x&&y===l.y))return;if(SK.q.length<2)SK.q.push({x,y});if(!SK.run)snStart()}
 // One move: hit a wall or yourself = game over, eat the food = grow and score
-function snStep(){if(SK.q.length)SK.d=SK.q.shift();const h={x:SK.s[0].x+SK.d.x,y:SK.s[0].y+SK.d.y};if(h.x<0||h.y<0||h.x>=SKN||h.y>=SKN||SK.s.some((p,i)=>i<SK.s.length-1&&p.x===h.x&&p.y===h.y)){SK.over=true;snPause();const k=document.getElementById("sns").value,H=snHigh();if(SK.sc>(H[k]||0)){H[k]=SK.sc;try{localStorage.setItem("qsnake",JSON.stringify(H))}catch(e){}}document.getElementById("snm").textContent="Game over! Score "+SK.sc+".";snScore();snDraw();if(SK.sc>0)gamePrompt("gp-snake","Snake",document.getElementById("sns").selectedOptions[0].text,"Score "+SK.sc);return}SK.s.unshift(h);if(h.x===SK.f.x&&h.y===SK.f.y){SK.sc++;snFood()}else SK.s.pop();snScore();snDraw()}
+function snStep(){if(SK.q.length)SK.d=SK.q.shift();const h={x:SK.s[0].x+SK.d.x,y:SK.s[0].y+SK.d.y};if(h.x<0||h.y<0||h.x>=SKN||h.y>=SKN||SK.s.some((p,i)=>i<SK.s.length-1&&p.x===h.x&&p.y===h.y)){SK.over=true;snPause();const k=document.getElementById("sns").value,H=snHigh();if(SK.sc>(H[k]||0)){H[k]=SK.sc;try{localStorage.setItem("qsnake",JSON.stringify(H))}catch(e){}}document.getElementById("snm").textContent="Game over! Score "+SK.sc+".";snScore();snDraw();chk();if(SK.sc>0)gamePrompt("gp-snake","Snake",document.getElementById("sns").selectedOptions[0].text,"Score "+SK.sc);return}SK.s.unshift(h);if(h.x===SK.f.x&&h.y===SK.f.y){SK.sc++;snFood()}else SK.s.pop();snScore();snDraw()}
 function snDraw(){const c=document.getElementById("snc"),x=c.getContext("2d"),st=getComputedStyle(document.documentElement),col=n=>st.getPropertyValue(n).trim(),S=SKC;x.fillStyle=col("--bg");x.fillRect(0,0,c.width,c.height);x.globalAlpha=.25;x.fillStyle=col("--line");for(let i=0;i<SKN;i++)for(let j=0;j<SKN;j++)if((i+j)%2===0)x.fillRect(i*S,j*S,S,S);x.globalAlpha=1;x.fillStyle=col("--c3");x.beginPath();x.arc(SK.f.x*S+S/2,SK.f.y*S+S/2,S/2-3,0,7);x.fill();SK.s.forEach((p,i)=>{x.fillStyle=i?col("--yellow"):col("--blue");x.beginPath();if(x.roundRect)x.roundRect(p.x*S+1,p.y*S+1,S-2,S-2,5);else x.rect(p.x*S+1,p.y*S+1,S-2,S-2);x.fill()})}
 document.getElementById("snb").onclick=()=>SK.run?snPause():snStart();
 document.getElementById("sns").onchange=()=>{snPause();snReset()};
@@ -1176,6 +1192,28 @@ document.getElementById("ttp").onclick=()=>gamePrompt("gp-tictac","Tic Tac Toe",
 document.getElementById("ttr").onclick=()=>{TT.sc={X:0,d:0,O:0};ttNew()};
 ["ttm","tty","ttl"].forEach(id=>document.getElementById(id).onchange=()=>{TT.sc={X:0,d:0,O:0};ttNew()});
 ttNew();
+// ===== BADGES: each badge = [id, name, how to get it, icon, test]. chk() gives new badges and shows a message. Earned badges are saved in prof.bd =====
+const BADGES=[
+["first","First steps","Finish your first quiz","\uD83C\uDF31",()=>(prof.n||0)>=1],
+["q10","Getting warm","Finish 10 quizzes","\uD83D\uDD25",()=>(prof.n||0)>=10],
+["q50","Quiz machine","Finish 50 quizzes","\u2699\uFE0F",()=>(prof.n||0)>=50],
+["perfect","Perfect score","Get 100% in a quiz","\uD83D\uDCAF",()=>hist.some(h=>h.s===h.n&&h.n>=5)],
+["both","Both worlds","Play a Python and a Maths quiz","\uD83E\uDDE0",()=>hist.some(h=>h.u==="math")&&hist.some(h=>h.u!=="math")],
+["d3","3-day streak","Finish the Daily Challenge 3 days in a row","\uD83D\uDCC5",()=>(prof.ds||0)>=3],
+["d7","Week warrior","Finish the Daily Challenge 7 days in a row","\uD83C\uDFC6",()=>(prof.ds||0)>=7],
+["fix","Mistake fixer","Master 10 mistakes in Practice","\uD83D\uDEE0\uFE0F",()=>(prof.fx||0)>=10],
+["sudoku","Sudoku solver","Solve a Sudoku puzzle","\uD83E\uDDE9",()=>{try{return["easy","medium","hard"].some(d=>localStorage.getItem("qsd_"+d))}catch(e){return false}}],
+["snake","Snake charmer","Score 10 or more in Snake","\uD83D\uDC0D",()=>Object.values(snHigh()).some(v=>v>=10)],
+["voice","Community voice","Post or comment on the Feed","\uD83D\uDCAC",()=>(prof.fp||0)>=1]];
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{e.hidden=true},4200)}
+function chk(silent){try{prof.bd=prof.bd||{};const n=[];BADGES.forEach(b=>{if(!prof.bd[b[0]]&&b[4]()){prof.bd[b[0]]=Date.now();n.push(b[3]+" "+b[1])}});if(n.length){sv();if(!silent)toast("Badge unlocked: "+n.join(", "))}}catch(e){}}
+function bdDraw(){const e=prof.bd||{};document.getElementById("bdn").textContent=BADGES.filter(b=>e[b[0]]).length+"/"+BADGES.length;document.getElementById("bdgs").innerHTML=BADGES.map(b=>`<div class="bdg ${e[b[0]]?"on":"off"}"><span>${b[3]}</span><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join("")}
+chk(true);
+// ===== INSTALL AS AN APP (PWA): the Install button appears when the browser allows it. The service worker (sw.js) is registered once the page has loaded =====
+let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;document.getElementById("inst").hidden=false});
+addEventListener("appinstalled",()=>{document.getElementById("inst").hidden=true});
+document.getElementById("inst").onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;document.getElementById("inst").hidden=true}};
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 // Clicking the logo goes to the Home page. If already there, scroll to the top
 document.querySelector(".brand").onclick=()=>{if(!location.hash||location.hash==="#home")scrollTo({top:0,behavior:"smooth"})};
 // Show the quiz start screen when the page loads
