@@ -390,6 +390,19 @@ button.av:hover{transform:scale(1.1)}
 .cs.mv.cp::after{width:86%;height:86%;background:none;border:4px solid rgba(0,0,0,.3)}
 .cs:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
 #chs{font-weight:700;margin:6px 0}
+/* Mind Reader */
+.mrq{color:var(--muted);font-family:var(--mono);margin:0 0 4px}
+#mr h3{margin:6px 0 12px;font-size:1.4rem}
+.mra{display:grid;gap:8px;margin:14px 0}
+.mra button{padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:600 1rem var(--sans);cursor:pointer;transition:border-color .2s,transform .1s}
+.mra button:hover{border-color:var(--blue)}
+.mra button:active{transform:scale(.98)}
+.mra button[data-a="1"]{border-color:var(--ok)}
+.mra button[data-a="0"]{border-color:var(--bad)}
+.mrbar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:10px}
+.mrbar div{height:100%;background:linear-gradient(90deg,var(--blue),var(--c3));transition:width .4s}
+#mrn{display:block;width:100%;margin:6px 0 10px;font:400 1rem var(--sans);padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#mr label{font-weight:600}
 /* Turn animations off for people who prefer reduced motion */
 @media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
 </style>
@@ -566,8 +579,8 @@ button.av:hover{transform:scale(1.1)}
 <!-- GAMES PAGE: Sudoku and Snake (logic is in the GAMES block of the JavaScript) -->
 <section id="pg-games" hidden>
 <h1 class="ph">Take a <em class="gt">break</em>.</h1>
-<p class="lead">A little fun between quizzes. Play Sudoku, Snake, Tic Tac Toe or Chess.</p>
-<div class="btns" id="gtabs"><button class="btn alt" type="button" data-g="sudoku">Sudoku</button><button class="btn" type="button" data-g="snake">Snake</button><button class="btn" type="button" data-g="tictac">Tic Tac Toe</button><button class="btn" type="button" data-g="chess">Chess</button></div>
+<p class="lead">A little fun between quizzes. Play Sudoku, Snake, Tic Tac Toe, Chess or Mind Reader.</p>
+<div class="btns" id="gtabs"><button class="btn alt" type="button" data-g="sudoku">Sudoku</button><button class="btn" type="button" data-g="snake">Snake</button><button class="btn" type="button" data-g="tictac">Tic Tac Toe</button><button class="btn" type="button" data-g="chess">Chess</button><button class="btn" type="button" data-g="mind">Mind Reader</button></div>
 <div class="card gcard" id="g-sudoku">
 <div class="gbar"><label>Difficulty <select id="sdd"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label><span class="timer" id="sdt">00:00</span><small id="sdb"></small></div>
 <div class="sdg" id="sdg"></div>
@@ -600,6 +613,10 @@ button.av:hover{transform:scale(1.1)}
 <div class="btns"><button class="btn alt" id="chn" type="button">New game</button><button class="btn" id="chu" type="button">Undo</button></div>
 <p><small>Tap a piece, then a highlighted square. Pawns become a queen when they reach the end.</small></p>
 <div id="gp-chess"></div>
+</div>
+<div class="card gcard" id="g-mind" hidden>
+<div id="mr"></div>
+<div id="gp-mind"></div>
 </div>
 </section>
 
@@ -1129,7 +1146,7 @@ async function sendGame(topic,level,result,note){try{if(cool())return"<p>Please 
 // ===== GAMES: Sudoku + Snake. gamesStop() pauses both when you leave the Games page (wrapped in try because it also runs once before the games are set up) =====
 function gamesStop(){try{clearInterval(SD.iv);SD.iv=null;snPause()}catch(e){}}
 function gamesInit(){if(!SD.g.length)sdNew()}
-document.getElementById("gtabs").onclick=e=>{const g=e.target.dataset&&e.target.dataset.g;if(!g)return;["sudoku","snake","tictac","chess"].forEach(n=>{document.getElementById("g-"+n).hidden=n!==g;document.querySelector('#gtabs [data-g="'+n+'"]').className="btn"+(n===g?" alt":"")});if(g!=="snake")snPause()};
+document.getElementById("gtabs").onclick=e=>{const g=e.target.dataset&&e.target.dataset.g;if(!g)return;["sudoku","snake","tictac","chess","mind"].forEach(n=>{document.getElementById("g-"+n).hidden=n!==g;document.querySelector('#gtabs [data-g="'+n+'"]').className="btn"+(n===g?" alt":"")});if(g!=="snake")snPause()};
 // ----- SUDOKU: g = the board (0 = empty), sol = the answer, fx = true for the given numbers, sel = selected cell, t = seconds -----
 const SD={g:[],sol:[],fx:[],sel:-1,t:0,iv:null,done:false};
 // Numbers that can still go in cell i (not used in its row, column or 3x3 box)
@@ -1307,6 +1324,48 @@ document.getElementById("chb").onclick=e=>{const k=e.target.closest(".cs");if(k)
 document.getElementById("chn").onclick=chNew;document.getElementById("chu").onclick=chUndo;
 ["chm","chl","chy"].forEach(id=>document.getElementById(id).onchange=chNew);
 chNew();
+// ===== MIND READER: a yes/no guessing game (like Akinator). Think of a person or character and the game asks questions to guess it. It can LEARN new characters from you =====
+// MRA = the questions. Every character has one 1 / 0 / 9 (yes / no / not sure) for each question, built from the lists in MRC (names of the "yes" questions, then the "not sure" ones)
+const MRA=[["real","Is your character a real person?"],["male","Is your character male?"],["alive","Is your character alive today?"],["indian","Is your character from India?"],["science","Is your character famous for science, inventions or maths?"],["tech","Is your character connected to technology or computers?"],["sports","Is your character a sports player?"],["cricket","Is your character a cricketer?"],["football","Is your character a footballer?"],["acting","Is your character an actor or actress?"],["cartoon","Is your character a cartoon or anime character?"],["hero","Is your character a superhero?"],["powers","Does your character have magic or superpowers?"],["animal","Is your character an animal or a creature?"],["game","Does your character appear in a video game?"],["old","Was your character born before 1950?"],["nobel","Did your character win a Nobel Prize?"],["boss","Is your character a company founder or CEO?"],["glasses","Does your character wear glasses?"],["mask","Does your character wear a mask or a costume?"],["kid","Is your character a kid or a teenager?"],["book","Does your character come from a book or a comic?"],["music","Is your character a singer or musician?"],["fly","Can your character fly?"],["worldcup","Has your character won a World Cup?"]];
+const MRC=[["Albert Einstein","real male science old nobel",""],["Isaac Newton","real male science old",""],["Marie Curie","real science old nobel",""],["Nikola Tesla","real male science old","tech"],["Alan Turing","real male science tech old",""],["Ada Lovelace","real science tech old",""],["APJ Abdul Kalam","real male indian science old",""],["Srinivasa Ramanujan","real male indian science old",""],["Kalpana Chawla","real indian science",""],["Bill Gates","real male alive tech boss glasses",""],["Steve Jobs","real male tech boss glasses",""],["Elon Musk","real male alive tech boss",""],["Mark Zuckerberg","real male alive tech boss",""],["Sundar Pichai","real male alive indian tech boss",""],["Linus Torvalds","real male alive tech","glasses"],["Guido van Rossum","real male alive tech","glasses"],["Virat Kohli","real male alive indian sports cricket worldcup",""],["MS Dhoni","real male alive indian sports cricket worldcup",""],["Sachin Tendulkar","real male alive indian sports cricket worldcup",""],["Cristiano Ronaldo","real male alive sports football",""],["Lionel Messi","real male alive sports football worldcup",""],["PV Sindhu","real alive indian sports",""],["Shah Rukh Khan","real male alive indian acting",""],["Amitabh Bachchan","real male indian acting old","alive"],["Priyanka Chopra","real alive indian acting",""],["Arijit Singh","real male alive indian music",""],["Taylor Swift","real alive music",""],["Mahatma Gandhi","real male indian old glasses",""],
+["Spider-Man","male hero powers mask book","kid cartoon game"],["Batman","male hero mask book","boss cartoon game"],["Superman","male hero powers mask book fly","glasses cartoon game"],["Wonder Woman","hero powers mask book","cartoon game fly"],["Iron Man","male hero science tech mask book fly","boss cartoon game"],["Harry Potter","male powers kid book glasses fly",""],["Hermione Granger","powers kid book",""],["Mario","male cartoon game",""],["Pikachu","cartoon powers animal game","male kid"],["Doraemon","male cartoon animal book","powers tech fly"],["Shinchan","male cartoon kid book","game"],["Chhota Bheem","male indian cartoon kid","powers"],["Tom (Tom and Jerry)","male cartoon animal",""],["Mickey Mouse","male cartoon animal","game"],["Sherlock Holmes","male book","old science game"],["Goku","male cartoon powers book fly","hero kid game"],["Naruto","male cartoon powers kid book","hero game fly"],["Elsa","cartoon powers","book game"],["Lara Croft","game","book"],["Mowgli","male cartoon kid book","indian"],["Sonic","male cartoon animal game","powers kid"]];
+// Turn the lists into 1 / 0 / 9 strings. Made-up characters are "not sure" about being alive
+const MRB=MRC.map(([n,t,u])=>{const T=t.split(" "),U=u.split(" ");return{n,v:MRA.map(a=>T.includes(a[0])?"1":(U.includes(a[0])||(a[0]==="alive"&&!T.includes("real")))?"9":"0").join("")}});
+const MR={all:[],h:[],rej:[],k:0,g:"",mode:"intro",lastName:""};
+// Built-in characters + the ones you taught the game (saved on this device)
+function mrAll(){let L=[];try{L=JSON.parse(localStorage.getItem("qaki")||"[]")}catch(e){}return MRB.concat(L.filter(x=>x&&typeof x.n==="string"&&new RegExp("^[019]{"+MRA.length+"}$").test(x.v)))}
+// Chance of each character after your answers (a = 1 yes ... 0 no). A small chance is kept so that one wrong answer does not ruin the game
+function mrW(){const A=MR.all,w=A.map(()=>1);MR.h.forEach(([k,a])=>A.forEach((c,i)=>{const v=c.v[k];w[i]*=v==="9"?.55:v==="1"?.1+.9*a:.1+.9*(1-a)}));MR.rej.forEach(n=>A.forEach((c,i)=>{if(c.n===n)w[i]*=.001}));const s=w.reduce((x,y)=>x+y,0)||1;return w.map(x=>x/s)}
+// The best next question = the one that splits the likely characters closest to 50 / 50. -1 = no useful question left
+function mrQ(w){const asked=new Set(MR.h.map(x=>x[0]));let bk=-1,bs=9;MRA.forEach((q,k)=>{if(asked.has(k))return;let p=0;MR.all.forEach((c,i)=>{p+=w[i]*(c.v[k]==="1"?1:c.v[k]==="0"?0:.5)});const s=Math.abs(p-.5)+Math.random()*.02;if(s<bs){bs=s;bk=k}});return bs>.42?-1:bk}
+// Decide: ask another question, make a guess, or give up (after 3 wrong guesses)
+function mrNext(){const w=mrW(),top=w.indexOf(Math.max(...w)),q=MR.h.length;if(MR.rej.length>=3||MR.rej.includes(MR.all[top].n)){MR.mode="lose";mrDraw();return}
+if((w[top]>.75&&q>=4)||q>=22){MR.mode="guess";MR.g=MR.all[top].n;mrDraw();return}const k=mrQ(w);if(k<0){MR.mode="guess";MR.g=MR.all[top].n;mrDraw();return}MR.mode="ask";MR.k=k;mrDraw()}
+function mrStart(){MR.all=mrAll();MR.h=[];MR.rej=[];document.getElementById("gp-mind").innerHTML="";mrNext()}
+// Draw the screen for the current mode: intro, question, guess, win, lose, taught
+function mrDraw(){const el=document.getElementById("mr"),w=MR.mode==="ask"||MR.mode==="guess"?Math.max(...mrW()):0,bar=`<div class="mrbar" aria-hidden="true"><div style="width:${Math.round(w*100)}%"></div></div><small>My confidence: ${Math.round(w*100)}%</small>`;let n=0;try{n=JSON.parse(localStorage.getItem("qaki")||"[]").length}catch(e){}
+if(MR.mode==="intro")el.innerHTML=`<h3>Think of someone</h3><p>Think of a real person or a character from a movie, cartoon, comic or game. I will ask yes or no questions and try to guess who it is. I know ${MRB.length+n} characters${n?" (you taught me "+n+")":""}.</p><div class="btns"><button class="btn alt" type="button" data-m="start">Start</button>${n?'<button class="xq" type="button" data-m="clear">Forget what you taught me</button>':""}</div>`;
+else if(MR.mode==="ask")el.innerHTML=`<p class="mrq">Question ${MR.h.length+1}</p><h3>${esc(MRA[MR.k][1])}</h3><div class="mra"><button type="button" data-a="1">Yes</button><button type="button" data-a=".75">Probably yes</button><button type="button" data-a=".5">Not sure</button><button type="button" data-a=".25">Probably not</button><button type="button" data-a="0">No</button></div>${bar}<div class="btns">${MR.h.length?'<button class="xq" type="button" data-m="back">Back</button>':""}</div>`;
+else if(MR.mode==="guess")el.innerHTML=`<p class="mrq">I think I know...</p><h3>Is it <b>${esc(MR.g)}</b>?</h3>${bar}<div class="btns"><button class="btn alt" type="button" data-m="yes">Yes, that is right</button><button class="btn" type="button" data-m="no">No</button><button class="xq" type="button" data-m="back">Back</button></div>`;
+else if(MR.mode==="win")el.innerHTML=`<h3>I guessed it! \uD83C\uDF89</h3><p>Your character is <b>${esc(MR.g)}</b>. It took me ${MR.h.length} question${MR.h.length===1?"":"s"}.</p><div class="btns"><button class="btn alt" type="button" data-m="again">Play again</button><button class="btn" type="button" data-m="post">Post to Feed</button></div>`;
+else if(MR.mode==="lose")el.innerHTML=`<h3>You beat me!</h3><p>I could not guess it. Teach me, so I can guess it next time.</p><label>Who were you thinking of?<input id="mrn" maxlength="20" placeholder="Name of the person or character"></label><div class="btns"><button class="btn alt" type="button" data-m="teach">Teach me</button><button class="xq" type="button" data-m="again">Skip</button></div><p id="mrm" role="status"></p>`;
+else if(MR.mode==="taught")el.innerHTML=`<h3>Thank you!</h3><p>${esc(MR.msg)}</p><div class="btns"><button class="btn alt" type="button" data-m="again">Play again</button><button class="btn" type="button" data-m="post">Post to Feed</button></div>`}
+// You taught the game a new character. It is saved with the answers you gave (not asked = not sure)
+function mrTeach(){const nm=document.getElementById("mrn").value.trim().slice(0,20),m=document.getElementById("mrm");if(nm.length<2){m.textContent="Please type a name.";return}
+if(MR.all.some(c=>c.n.toLowerCase()===nm.toLowerCase())){MR.lastName=nm;MR.msg=nm+" is already in my list. Maybe my questions confused me. Well played!";MR.mode="taught";mrDraw();gamePrompt("gp-mind","Mind Reader",nm,"I was stumped!");return}
+const v=MRA.map((q,k)=>{const x=MR.h.find(y=>y[0]===k);return x?(x[1]>=.75?"1":x[1]<=.25?"0":"9"):"9"}).join("");let L=[];try{L=JSON.parse(localStorage.getItem("qaki")||"[]")}catch(e){}L.push({n:nm,v});try{localStorage.setItem("qaki",JSON.stringify(L.slice(-100)))}catch(e){}
+MR.lastName=nm;MR.msg="I will remember "+nm+" next time.";MR.mode="taught";mrDraw();gamePrompt("gp-mind","Mind Reader",nm,"I was stumped!")}
+// One click listener for all buttons of the game
+document.getElementById("mr").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.a!==undefined){MR.h.push([MR.k,+b.dataset.a]);mrNext();return}
+const m=b.dataset.m;if(m==="start"||m==="again"){MR.mode="intro";mrStart();document.getElementById("gp-mind").innerHTML=""}
+else if(m==="back"){const x=MR.h.pop();MR.k=x[0];MR.mode="ask";mrDraw()}
+else if(m==="yes"){MR.mode="win";mrDraw();gamePrompt("gp-mind","Mind Reader",MR.g,"Guessed in "+MR.h.length+" questions")}
+else if(m==="no"){MR.rej.push(MR.g);mrNext()}
+else if(m==="teach")mrTeach();
+else if(m==="clear"){if(confirm("Forget all the characters you taught me?")){try{localStorage.removeItem("qaki")}catch(e){}mrDraw()}}
+else if(m==="post"){if(MR.mode==="win")gamePrompt("gp-mind","Mind Reader",MR.g,"Guessed in "+MR.h.length+" questions",true);else gamePrompt("gp-mind","Mind Reader",MR.lastName.slice(0,20),"I was stumped!",true)}};
+mrDraw();
 // Clicking the logo goes to the Home page. If already there, scroll to the top
 document.querySelector(".brand").onclick=()=>{if(!location.hash||location.hash==="#home")scrollTo({top:0,behavior:"smooth"})};
 // Show the quiz start screen when the page loads
