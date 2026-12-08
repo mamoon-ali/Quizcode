@@ -376,6 +376,20 @@ button.av:hover{transform:scale(1.1)}
 .bdg.off{opacity:.45;filter:grayscale(1)}
 .bdg.on{border-color:var(--c3)}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:var(--surface);border:2px solid var(--c3);border-radius:99px;padding:10px 18px;font-weight:700;max-width:90vw;text-align:center;animation:pg .3s ease}
+/* ===== CHESS board: 8 x 8 squares that never change size ===== */
+.chb{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:100%;max-width:420px;aspect-ratio:1;border:3px solid var(--blue);border-radius:10px;overflow:hidden;margin:12px 0}
+.cs{position:relative;display:grid;place-items:center;width:100%;height:100%;min-width:0;padding:0;border:0;overflow:hidden;line-height:1;cursor:pointer;font:400 clamp(1.5rem,8vw,2.7rem)/1 "Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",serif}
+.cs.l{background:#dbe9f5}
+.cs.d{background:#6a9ac0}
+.cs.pw{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 2px #000}
+.cs.pb{color:#10151f;text-shadow:0 0 2px #fff,0 0 1px #fff}
+.cs.lm{box-shadow:inset 0 0 0 100px rgba(120,220,120,.38)}
+.cs.sel{box-shadow:inset 0 0 0 100px rgba(255,214,10,.6)}
+.cs.ck{box-shadow:inset 0 0 0 100px rgba(255,60,60,.6)}
+.cs.mv::after{content:"";position:absolute;inset:0;margin:auto;width:28%;height:28%;border-radius:50%;background:rgba(0,0,0,.3)}
+.cs.mv.cp::after{width:86%;height:86%;background:none;border:4px solid rgba(0,0,0,.3)}
+.cs:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+#chs{font-weight:700;margin:6px 0}
 /* Turn animations off for people who prefer reduced motion */
 @media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
 </style>
@@ -552,8 +566,8 @@ button.av:hover{transform:scale(1.1)}
 <!-- GAMES PAGE: Sudoku and Snake (logic is in the GAMES block of the JavaScript) -->
 <section id="pg-games" hidden>
 <h1 class="ph">Take a <em class="gt">break</em>.</h1>
-<p class="lead">A little fun between quizzes. Play Sudoku, Snake or Tic Tac Toe.</p>
-<div class="btns" id="gtabs"><button class="btn alt" type="button" data-g="sudoku">Sudoku</button><button class="btn" type="button" data-g="snake">Snake</button><button class="btn" type="button" data-g="tictac">Tic Tac Toe</button></div>
+<p class="lead">A little fun between quizzes. Play Sudoku, Snake, Tic Tac Toe or Chess.</p>
+<div class="btns" id="gtabs"><button class="btn alt" type="button" data-g="sudoku">Sudoku</button><button class="btn" type="button" data-g="snake">Snake</button><button class="btn" type="button" data-g="tictac">Tic Tac Toe</button><button class="btn" type="button" data-g="chess">Chess</button></div>
 <div class="card gcard" id="g-sudoku">
 <div class="gbar"><label>Difficulty <select id="sdd"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label><span class="timer" id="sdt">00:00</span><small id="sdb"></small></div>
 <div class="sdg" id="sdg"></div>
@@ -578,6 +592,14 @@ button.av:hover{transform:scale(1.1)}
 <p id="ttsc"></p>
 <div class="btns"><button class="btn alt" id="ttn" type="button">New game</button><button class="btn" id="ttr" type="button">Reset scores</button><button class="btn alt" id="ttp" type="button" hidden>Post score to Feed</button></div>
 <div id="gp-tictac"></div>
+</div>
+<div class="card gcard" id="g-chess" hidden>
+<div class="gbar"><label>Mode <select id="chm"><option value="cpu">vs Computer</option><option value="two">2 Players</option></select></label><label id="chll">Level <select id="chl"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label><label id="chyl">You play <select id="chy"><option value="1">White</option><option value="-1">Black</option></select></label></div>
+<div class="chb" id="chb"></div>
+<p id="chs" role="status"></p>
+<div class="btns"><button class="btn alt" id="chn" type="button">New game</button><button class="btn" id="chu" type="button">Undo</button></div>
+<p><small>Tap a piece, then a highlighted square. Pawns become a queen when they reach the end.</small></p>
+<div id="gp-chess"></div>
 </div>
 </section>
 
@@ -1107,7 +1129,7 @@ async function sendGame(topic,level,result,note){try{if(cool())return"<p>Please 
 // ===== GAMES: Sudoku + Snake. gamesStop() pauses both when you leave the Games page (wrapped in try because it also runs once before the games are set up) =====
 function gamesStop(){try{clearInterval(SD.iv);SD.iv=null;snPause()}catch(e){}}
 function gamesInit(){if(!SD.g.length)sdNew()}
-document.getElementById("gtabs").onclick=e=>{const g=e.target.dataset&&e.target.dataset.g;if(!g)return;["sudoku","snake","tictac"].forEach(n=>{document.getElementById("g-"+n).hidden=n!==g;document.querySelector('#gtabs [data-g="'+n+'"]').className="btn"+(n===g?" alt":"")});if(g!=="snake")snPause()};
+document.getElementById("gtabs").onclick=e=>{const g=e.target.dataset&&e.target.dataset.g;if(!g)return;["sudoku","snake","tictac","chess"].forEach(n=>{document.getElementById("g-"+n).hidden=n!==g;document.querySelector('#gtabs [data-g="'+n+'"]').className="btn"+(n===g?" alt":"")});if(g!=="snake")snPause()};
 // ----- SUDOKU: g = the board (0 = empty), sol = the answer, fx = true for the given numbers, sel = selected cell, t = seconds -----
 const SD={g:[],sol:[],fx:[],sel:-1,t:0,iv:null,done:false};
 // Numbers that can still go in cell i (not used in its row, column or 3x3 box)
@@ -1183,8 +1205,8 @@ function ttMove(i){TT.b[i]=TT.turn;const w=ttWin(TT.b);if(w||TT.b.every(x=>x)){T
 // After a game against the computer: offer to post a win (or a draw on Hard) to the Feed
 function ttEnd(w){if(!ttCpuMode())return;const lv=document.getElementById("ttl"),lt=lv.selectedOptions[0].text;if(w&&TT.b[w[0]]===TT.me)gamePrompt("gp-tictac","Tic Tac Toe",lt,ttRes());else if(!w&&lv.value==="hard")gamePrompt("gp-tictac","Tic Tac Toe",lt,ttRes())}
 // Your click on a cell. Against the computer, it answers after a short pause
-function ttPlay(i){if(TT.over||TT.b[i]||TT.busy)return;const cm=ttCpuMode();if(cm&&TT.turn!==TT.me)return;ttMove(i);if(!TT.over&&cm){TT.busy=true;setTimeout(()=>{TT.busy=false;if(!TT.over)ttMove(ttPick())},450)}}
-function ttNew(){TT.b=Array(9).fill("");TT.turn="X";TT.over=false;TT.busy=false;TT.me=document.getElementById("tty").value;document.getElementById("gp-tictac").innerHTML="";document.getElementById("ttll").hidden=document.getElementById("ttyl").hidden=!ttCpuMode();ttDraw(null);if(ttCpuMode()&&TT.me==="O"){TT.busy=true;setTimeout(()=>{TT.busy=false;ttMove(ttPick())},450)}}
+function ttPlay(i){if(TT.over||TT.b[i]||TT.busy)return;const cm=ttCpuMode();if(cm&&TT.turn!==TT.me)return;ttMove(i);if(!TT.over&&cm){TT.busy=true;const id=TT.id;setTimeout(()=>{if(id!==TT.id)return;TT.busy=false;if(!TT.over)ttMove(ttPick())},450)}}
+function ttNew(){TT.id=(TT.id||0)+1;TT.b=Array(9).fill("");TT.turn="X";TT.over=false;TT.busy=false;TT.me=document.getElementById("tty").value;document.getElementById("gp-tictac").innerHTML="";document.getElementById("ttll").hidden=document.getElementById("ttyl").hidden=!ttCpuMode();ttDraw(null);if(ttCpuMode()&&TT.me==="O"){TT.busy=true;const id=TT.id;setTimeout(()=>{if(id!==TT.id)return;TT.busy=false;ttMove(ttPick())},450)}}
 document.getElementById("ttb").innerHTML=Array.from({length:9},(_,i)=>`<button type="button" class="ttc" data-i="${i}"></button>`).join("");
 document.getElementById("ttb").onclick=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i!==undefined)ttPlay(+i)};
 document.getElementById("ttn").onclick=ttNew;
@@ -1214,6 +1236,77 @@ let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;d
 addEventListener("appinstalled",()=>{document.getElementById("inst").hidden=true});
 document.getElementById("inst").onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;document.getElementById("inst").hidden=true}};
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+// ===== CHESS. Board = 64 numbers (row 0 is the top = rank 8). 1 pawn, 2 knight, 3 bishop, 4 rook, 5 queen, 6 king. White is positive, black is negative =====
+// State S = {b: board, t: side to move (1 white / -1 black), c: castling rights [white king side, white queen side, black king side, black queen side], e: en passant square, h: moves since a pawn move or capture}
+const CHV=[0,100,320,330,500,900,0],KN=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],KG=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]],BD=[[-1,-1],[-1,1],[1,-1],[1,1]],RD=[[-1,0],[1,0],[0,-1],[0,1]];
+// Is square sq attacked by the pieces of color "by"?
+function chAtt(b,sq,by){const r=sq>>3,c=sq&7;const pr=r+(by>0?1:-1);if(pr>=0&&pr<8)for(const dc of[-1,1]){const c2=c+dc;if(c2>=0&&c2<8&&b[pr*8+c2]===by)return true}
+for(const[dr,dc]of KN){const r2=r+dr,c2=c+dc;if(r2>=0&&r2<8&&c2>=0&&c2<8&&b[r2*8+c2]===2*by)return true}
+for(const[dr,dc]of KG){const r2=r+dr,c2=c+dc;if(r2>=0&&r2<8&&c2>=0&&c2<8&&b[r2*8+c2]===6*by)return true}
+for(const[dirs,a]of[[BD,3],[RD,4]])for(const[dr,dc]of dirs){let r2=r+dr,c2=c+dc;while(r2>=0&&r2<8&&c2>=0&&c2<8){const q=b[r2*8+c2];if(q){if(q===a*by||q===5*by)return true;break}r2+=dr;c2+=dc}}return false}
+function chKing(b,t){return b.indexOf(6*t)}
+// All moves that follow the piece rules (the king may still be left in check, chLegal removes those)
+function chPseudo(S){const b=S.b,t=S.t,o=[];for(let i=0;i<64;i++){const p=b[i];if(!p||p*t<0)continue;const r=i>>3,c=i&7,a=Math.abs(p);
+const add=(r2,c2)=>{if(r2<0||r2>7||c2<0||c2>7)return false;const j=r2*8+c2,q=b[j];if(q*t>0)return false;o.push({f:i,t:j});return q===0};
+if(a===1){const d=-t,r1=r+d,start=t>0?6:1,last=t>0?0:7,pu=(j,pr)=>o.push(pr?{f:i,t:j,pr:1}:{f:i,t:j});
+if(r1>=0&&r1<8&&!b[r1*8+c]){pu(r1*8+c,r1===last);if(r===start&&!b[(r+2*d)*8+c])o.push({f:i,t:(r+2*d)*8+c})}
+for(const dc of[-1,1]){const c2=c+dc;if(c2<0||c2>7||r1<0||r1>7)continue;const j=r1*8+c2;if(b[j]*t<0)pu(j,r1===last);else if(j===S.e)o.push({f:i,t:j,ep:1})}}
+else if(a===2)KN.forEach(([dr,dc])=>add(r+dr,c+dc));
+else if(a===6){KG.forEach(([dr,dc])=>add(r+dr,c+dc));const kb=t>0?56:0,rs=t>0?0:2;
+if(i===kb+4&&!chAtt(b,i,-t)){if(S.c[rs]&&!b[kb+5]&&!b[kb+6]&&b[kb+7]===4*t&&!chAtt(b,kb+5,-t)&&!chAtt(b,kb+6,-t))o.push({f:i,t:kb+6,ca:"k"});if(S.c[rs+1]&&!b[kb+1]&&!b[kb+2]&&!b[kb+3]&&b[kb]===4*t&&!chAtt(b,kb+3,-t)&&!chAtt(b,kb+2,-t))o.push({f:i,t:kb+2,ca:"q"})}}
+else for(const[dr,dc]of(a===3?BD:a===4?RD:BD.concat(RD))){let r2=r+dr,c2=c+dc;while(add(r2,c2)){r2+=dr;c2+=dc}}}return o}
+// Play a move and return the NEW state (the old one is not changed)
+function chDo(S,m){const b=S.b.slice(),t=S.t,p=b[m.f],a=Math.abs(p),c=S.c.slice();let e=-1,cap=b[m.t];b[m.t]=m.pr?5*t:p;b[m.f]=0;
+if(m.ep){b[m.t+(t>0?8:-8)]=0;cap=1}
+if(m.ca){const r=(m.f>>3)*8;if(m.ca==="k"){b[r+5]=b[r+7];b[r+7]=0}else{b[r+3]=b[r];b[r]=0}}
+if(a===1&&Math.abs(m.t-m.f)===16)e=(m.f+m.t)/2;
+if(a===6){if(t>0)c[0]=c[1]=false;else c[2]=c[3]=false}
+for(const q of[m.f,m.t]){if(q===63)c[0]=false;if(q===56)c[1]=false;if(q===7)c[2]=false;if(q===0)c[3]=false}
+return{b,t:-t,c,e,h:(a===1||cap)?0:S.h+1}}
+// Only the moves that do not leave your own king in check
+function chLegal(S){return chPseudo(S).filter(m=>{const n=chDo(S,m);return!chAtt(n.b,chKing(n.b,S.t),-S.t)})}
+// Position score for white (material + a small bonus for pieces near the centre and pawns that advance)
+function chEval(S){let v=0;for(let i=0;i<64;i++){const p=S.b[i];if(!p)continue;const a=Math.abs(p),s=p>0?1:-1,r=i>>3,c=i&7,ct=(3.5-Math.abs(r-3.5))+(3.5-Math.abs(c-3.5));let x=CHV[a];if(a===1)x+=(s>0?6-r:r-1)*6+ct*2;else if(a===2)x+=ct*6;else if(a===3)x+=ct*3;else if(a===5)x+=ct;else if(a===6)x-=ct*4;v+=s*x}return v}
+// Moves that capture, best captures first (helps the search to skip bad lines)
+function chOrder(S,L){return L.sort((x,y)=>(Math.abs(S.b[y.t])*10+(y.pr?50:0)-Math.abs(S.b[y.f]))-(Math.abs(S.b[x.t])*10+(x.pr?50:0)-Math.abs(S.b[x.f])))}
+// Looks only at captures so that the search does not stop in the middle of a trade
+function chQ(S,al,be,qd){const st=S.t*chEval(S);if(st>=be)return be;if(st>al)al=st;if(qd<=0)return al;for(const m of chOrder(S,chLegal(S).filter(m=>S.b[m.t]||m.ep||m.pr))){const v=-chQ(chDo(S,m),-be,-al,qd-1);if(v>=be)return be;if(v>al)al=v}return al}
+// Negamax with alpha-beta: tries moves d plies deep and returns the score for the side to move
+function chSearch(S,d,al,be){const L=chLegal(S);if(!L.length)return chAtt(S.b,chKing(S.b,S.t),-S.t)?-99999-d:0;if(d<=0)return chQ(S,al,be,2);for(const m of chOrder(S,L)){const v=-chSearch(chDo(S,m),d-1,-be,-al);if(v>=be)return be;if(v>al)al=v}return al}
+// The computer's move. Easy = random (likes captures). Medium = 2 plies. Hard = 3 plies
+function chBest(S,lv){const L=chLegal(S);if(!L.length)return null;if(lv==="easy"){const cp=L.filter(m=>S.b[m.t]||m.ep),pool=cp.length&&Math.random()<.5?cp:L;return pool[Math.floor(Math.random()*pool.length)]}
+const d=lv==="medium"?2:3;let bs=-1e9,bm=null;for(const m of chOrder(S,L)){const v=-chSearch(chDo(S,m),d-1,-1e9,1e9)+Math.random()*4;if(v>bs){bs=v;bm=m}}return bm}
+function chKey(S){return S.b.join(",")+"|"+S.t+S.c.join("")+S.e}
+// Only kings, or kings and one knight or bishop: nobody can checkmate
+function chInsuf(b){const x=b.filter(p=>p&&Math.abs(p)!==6);return x.length===0||(x.length===1&&(Math.abs(x[0])===2||Math.abs(x[0])===3))}
+// Is the game over? Checkmate, stalemate, 50 moves, repetition, or not enough pieces
+function chStatus(S,rep){const L=chLegal(S),chk=chAtt(S.b,chKing(S.b,S.t),-S.t);if(!L.length)return chk?{over:1,win:-S.t,t:"Checkmate! "+(S.t>0?"Black":"White")+" wins."}:{over:1,win:0,t:"Stalemate. It is a draw."};if(S.h>=100)return{over:1,win:0,t:"Draw by the 50-move rule."};if(chInsuf(S.b))return{over:1,win:0,t:"Draw: not enough pieces to checkmate."};if((rep[chKey(S)]||0)>=3)return{over:1,win:0,t:"Draw by repetition."};return{over:0,chk}}
+// ----- Chess screen. CH.S = position, CH.H = history (for Undo), CH.sel = selected square, CH.mv = its legal moves, CH.lm = last move, CH.me = your color vs the computer -----
+const CH={S:null,H:[],sel:-1,mv:[],lm:null,over:false,busy:false,me:1,flip:false,rep:{},res:null},CHG=["","\u265F","\u265E","\u265D","\u265C","\u265B","\u265A"];
+function chCpu(){return document.getElementById("chm").value==="cpu"}
+function chNew(){CH.id=(CH.id||0)+1;const b=Array(64).fill(0),bk=[4,2,3,5,6,3,2,4];for(let c=0;c<8;c++){b[c]=-bk[c];b[8+c]=-1;b[48+c]=1;b[56+c]=bk[c]}
+CH.S={b,t:1,c:[true,true,true,true],e:-1,h:0};CH.H=[];CH.sel=-1;CH.mv=[];CH.lm=null;CH.over=false;CH.busy=false;CH.res=null;CH.me=+document.getElementById("chy").value;CH.flip=chCpu()&&CH.me<0;CH.rep={};CH.rep[chKey(CH.S)]=1;
+document.getElementById("chll").hidden=document.getElementById("chyl").hidden=!chCpu();document.getElementById("gp-chess").innerHTML="";chDraw();if(chCpu()&&CH.me<0)chCpuMove()}
+// Draw the 64 squares (fixed size grid), pieces, highlights and the status line
+function chDraw(){const S=CH.S,st=CH.over?CH.res:chStatus(S,CH.rep),ks=st.chk?chKing(S.b,S.t):-1;
+document.querySelectorAll("#chb .cs").forEach((e,k)=>{const q=CH.flip?63-k:k,p=S.b[q],cp=CH.mv.find(m=>m.t===q);e.textContent=p?CHG[Math.abs(p)]+"\uFE0E":"";e.className="cs "+(((q>>3)+(q&7))%2?"d":"l")+(p>0?" pw":p<0?" pb":"")+(q===CH.sel?" sel":"")+(CH.lm&&(CH.lm[0]===q||CH.lm[1]===q)?" lm":"")+(cp?" mv"+(p||cp.ep?" cp":""):"")+(q===ks?" ck":"");e.setAttribute("aria-label","Square "+"abcdefgh"[q&7]+(8-(q>>3))+(p?", "+(p>0?"white ":"black ")+["","pawn","knight","bishop","rook","queen","king"][Math.abs(p)]:""))});
+const cm=chCpu();document.getElementById("chs").textContent=st.over?st.t:(cm?(S.t===CH.me?"Your turn":"Computer is thinking..."):(S.t>0?"White":"Black")+" to move")+(st.chk?" - Check!":"")}
+// Play a move, then check if the game ended. Against the computer it answers after a short pause
+function chPlay(m){CH.H.push({S:CH.S,lm:CH.lm});CH.S=chDo(CH.S,m);CH.lm=[m.f,m.t];CH.sel=-1;CH.mv=[];const k=chKey(CH.S);CH.rep[k]=(CH.rep[k]||0)+1;const st=chStatus(CH.S,CH.rep);if(st.over){CH.over=true;CH.res=st;chDraw();chEnd(st);return}chDraw();if(chCpu()&&CH.S.t!==CH.me)chCpuMove()}
+function chCpuMove(){CH.busy=true;chDraw();const id=CH.id;setTimeout(()=>{if(id!==CH.id)return;CH.busy=false;if(CH.over||CH.S.t===CH.me&&chCpu())return;const m=chBest(CH.S,document.getElementById("chl").value);if(m)chPlay(m)},350)}
+// You beat the computer (or drew on Hard): offer to post it to the Feed
+function chEnd(st){if(!chCpu())return;const lt=document.getElementById("chl").selectedOptions[0].text;if(st.win===CH.me)gamePrompt("gp-chess","Chess",lt,"Won as "+(CH.me>0?"White":"Black"));else if(!st.win&&document.getElementById("chl").value==="hard")gamePrompt("gp-chess","Chess",lt,"Drew on Hard")}
+// Tap a square: select your piece, or move the selected piece to a highlighted square
+function chClick(k){if(CH.over||CH.busy)return;const q=CH.flip?63-k:k,S=CH.S,p=S.b[q];if(chCpu()&&S.t!==CH.me)return;
+if(CH.sel>=0){const m=CH.mv.find(x=>x.t===q);if(m){chPlay(m);return}}
+if(p*S.t>0){CH.sel=q;CH.mv=chLegal(S).filter(m=>m.f===q)}else{CH.sel=-1;CH.mv=[]}chDraw()}
+// Undo: takes back your last move (and the computer's answer)
+function chUndo(){if(CH.busy||!CH.H.length)return;let n=chCpu()&&CH.S.t===CH.me&&CH.H.length>=2?2:1;if(chCpu()&&CH.S.t!==CH.me)n=1;let x;while(n--&&CH.H.length)x=CH.H.pop();if(!x)return;CH.S=x.S;CH.lm=x.lm;CH.over=false;CH.res=null;CH.sel=-1;CH.mv=[];CH.rep={};[...CH.H.map(h=>h.S),CH.S].forEach(s=>{const k=chKey(s);CH.rep[k]=(CH.rep[k]||0)+1});document.getElementById("gp-chess").innerHTML="";chDraw()}
+document.getElementById("chb").innerHTML=Array.from({length:64},(_,k)=>`<button type="button" class="cs" data-k="${k}"></button>`).join("");
+document.getElementById("chb").onclick=e=>{const k=e.target.closest(".cs");if(k)chClick(+k.dataset.k)};
+document.getElementById("chn").onclick=chNew;document.getElementById("chu").onclick=chUndo;
+["chm","chl","chy"].forEach(id=>document.getElementById(id).onchange=chNew);
+chNew();
 // Clicking the logo goes to the Home page. If already there, scroll to the top
 document.querySelector(".brand").onclick=()=>{if(!location.hash||location.hash==="#home")scrollTo({top:0,behavior:"smooth"})};
 // Show the quiz start screen when the page loads
