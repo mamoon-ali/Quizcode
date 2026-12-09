@@ -403,6 +403,14 @@ button.av:hover{transform:scale(1.1)}
 .mrbar div{height:100%;background:linear-gradient(90deg,var(--blue),var(--c3));transition:width .4s}
 #mrn{display:block;width:100%;margin:6px 0 10px;font:400 1rem var(--sans);padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 #mr label{font-weight:600}
+/* Code Lab */
+.codecard{max-width:820px}
+.code{display:block;width:100%;font:400 .95rem/1.55 var(--mono);padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;tab-size:4;white-space:pre;overflow:auto;margin:10px 0}
+.code:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.cout{min-height:130px;max-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
+.cout .e{color:var(--bad)}
+.codecard details{margin:6px 0}
+.codecard summary{cursor:pointer;color:var(--muted)}
 /* Turn animations off for people who prefer reduced motion */
 @media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
 </style>
@@ -414,7 +422,7 @@ button.av:hover{transform:scale(1.1)}
 <!-- Order: logo, page list, settings, theme toggle, account icon (right), menu button (phones only) -->
 <a class="brand" href="#home">quizcode<span>.py</span></a>
 <div class="tabs" id="tabs">
-<div class="tg"><span class="th">Learn</span><a href="#home" data-p="home">Home</a><a href="#quiz" data-p="quiz">Python</a><a href="#maths" data-p="maths">Maths</a><a href="#games" data-p="games">Games</a></div>
+<div class="tg"><span class="th">Learn</span><a href="#home" data-p="home">Home</a><a href="#quiz" data-p="quiz">Python</a><a href="#maths" data-p="maths">Maths</a><a href="#code" data-p="code">Code</a><a href="#games" data-p="games">Games</a></div>
 <div class="tg"><span class="th">You</span><a href="#progress" data-p="progress">Progress</a><a href="#feed" data-p="feed">Feed</a></div>
 <div class="tg"><span class="th">Community</span><a href="#submit" data-p="submit">Submit</a></div>
 </div>
@@ -436,6 +444,7 @@ button.av:hover{transform:scale(1.1)}
 <!-- Numbers are filled by JavaScript from the real data (see countUp) -->
 <div class="stats4"><div class="stat rv"><b id="sQ">110</b>Questions</div><div class="stat rv"><b id="sT">12</b>Topics</div><div class="stat rv"><b id="sL">3</b>Levels</div><div class="stat rv"><b id="sS">45</b>Seconds per question</div></div>
 <div class="cta rv" id="daily"><div><h2>Daily Challenge</h2><p id="dtxt">5 Python questions, the same for everyone today.</p></div><a class="btn alt" id="dbtn" href="#quiz">Play today’s challenge</a></div>
+<div class="cta rv"><div><h2>Python Code Lab</h2><p>Write and run Python right in your browser. It starts with print("Hello user").</p></div><a class="btn alt" href="#code">Open Code Lab</a></div>
 <h2 class="sec">The Feed</h2>
 <div class="feedbox rv"><div>
 <p>The Feed is our community wall. It shows scores, game results and tips that players choose to share. You do not need to sign up: you post as your guest profile.</p>
@@ -570,10 +579,25 @@ button.av:hover{transform:scale(1.1)}
 <h1 class="ph">Feed</h1>
 <p class="lead">Scores that players chose to share. Finish a quiz and tap Yes, post to add yours.</p>
 <p class="note" id="fnote" hidden></p>
-<div class="card fm" id="fcomp"><label>Share your own explanation or tip<textarea id="fnote2" rows="3" maxlength="1000" placeholder="Explain a concept in your own words..."></textarea></label><button class="btn" id="fpost" type="button">Post to Feed</button><p id="fcm" role="status"></p></div>
+<div class="card fm" id="fcomp"><label>Share your own explanation or tip<textarea id="fnote2" rows="3" maxlength="300" placeholder="Explain a concept in your own words..."></textarea></label><button class="btn" id="fpost" type="button">Post to Feed</button><p id="fcm" role="status"></p></div>
 <div class="blk" id="lbbox" hidden><div class="gbar"><h2 style="margin:0">Leaderboard</h2><select id="lbw" aria-label="Leaderboard period"><option value="w">This week</option><option value="a">All time</option></select></div><ol class="lb" id="lbl"></ol></div>
 <div class="fbar"><label>Show <select id="ffil"><option value="all">All</option><option value="py">Python</option><option value="math">Maths</option><option value="note">Notes</option><option value="game">Games</option></select></label><button class="btn" id="fref" type="button">Refresh</button></div>
 <div class="flist" id="flist"></div>
+</section>
+
+<!-- CODE LAB PAGE: a Python editor that runs real Python (Pyodide) inside your browser. The logic is in the CODE LAB block of the JavaScript -->
+<section id="pg-code" hidden>
+<h1 class="ph">Python <em class="gt">Code Lab</em></h1>
+<p class="lead">Write Python and run it right here in your browser. Nothing is installed and your code is not sent anywhere.</p>
+<div class="card codecard">
+<div class="gbar"><label>Examples <select id="cex"></select></label><span class="timer" id="cst">Ready</span></div>
+<textarea class="code" id="cin" rows="10" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code">print("Hello user")
+</textarea>
+<details><summary>Input for input() (one line for each input() call)</summary><textarea class="code" id="cinp" rows="3" spellcheck="false" aria-label="Program input"></textarea></details>
+<div class="btns"><button class="btn alt" id="crun" type="button">▶ Run</button><button class="btn" id="cstop" type="button" hidden>Stop</button><button class="btn" id="cclr" type="button">Clear output</button><button class="btn" id="crst" type="button">Reset code</button></div>
+<pre class="cout" id="cout" aria-live="polite" data-empty="1">Output will appear here.</pre>
+<p><small>Press Ctrl + Enter to run. In the editor, Tab adds spaces (press Esc, then Tab, to leave the editor). Real Python 3.12 runs in your browser. The first run downloads about 10 MB, then it is fast. A program that runs longer than 10 seconds is stopped.</small></p>
+</div>
 </section>
 
 <!-- GAMES PAGE: Sudoku and Snake (logic is in the GAMES block of the JavaScript) -->
@@ -930,7 +954,7 @@ function end(){
 }
 // Page switcher: reads the URL hash and shows only that page. The quiz resets to the start screen when you leave it
 function route(){if(ST.anim&&document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.startViewTransition(routeNow);else routeNow()}
-function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile","maths","settings","feed","games"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="settings")fillSet();if(p==="feed")renderFeed();if(p==="feedback")renderFb();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p==="quiz"&&sub!=="py")setSub("py");if(p==="maths"&&sub!=="math")setSub("math");if(p!=="quiz"&&p!=="maths")showStart();if(p!=="games")gamesStop();if(p==="games")try{gamesInit()}catch(e){}if(p==="home"){document.querySelectorAll(".stat b").forEach(countUp);updDaily()}scrollTo(0,0)}
+function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile","maths","settings","feed","games","code"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="settings")fillSet();if(p==="feed")renderFeed();if(p==="feedback")renderFb();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p==="quiz"&&sub!=="py")setSub("py");if(p==="maths"&&sub!=="math")setSub("math");if(p!=="quiz"&&p!=="maths")showStart();if(p!=="games")gamesStop();if(p!=="code")try{cStop()}catch(e){}if(p==="games")try{gamesInit()}catch(e){}if(p==="home"){document.querySelectorAll(".stat b").forEach(countUp);updDaily()}scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 // Confetti animation for a perfect score
 function boom(){if(!ST.anim||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#7cc4f0","#52b4ea","#f08a6b"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
@@ -996,7 +1020,7 @@ const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEac
 document.querySelectorAll(".rv").forEach(el=>io?io.observe(el):el.classList.add("in"));
 // ===== GUEST PROFILE: avatar color comes from the ID (tri-color), level comes from quizzes played =====
 function pm(t){document.getElementById("pmsg").textContent=t}
-function updProf(){const c=["var(--blue)","var(--yellow)","var(--c3)"][[...prof.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3],i=(prof.name.trim()[0]||"G").toUpperCase();document.querySelectorAll(".av").forEach(a=>{a.textContent=i;a.style.background=c});document.getElementById("pchip").title=prof.name;document.querySelector(".eyebrow").textContent="Welcome, "+prof.name}
+function updProf(){try{if(cIsDef(cin.value))cin.value=cDef()}catch(e){}const c=["var(--blue)","var(--yellow)","var(--c3)"][[...prof.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3],i=(prof.name.trim()[0]||"G").toUpperCase();document.querySelectorAll(".av").forEach(a=>{a.textContent=i;a.style.background=c});document.getElementById("pchip").title=prof.name;document.querySelector(".eyebrow").textContent="Welcome, "+prof.name}
 function renderProfile(){updProf();admUI();bdDraw();const n=prof.n||0,tn=hist.reduce((a,x)=>a+x.n,0),avg=tn?Math.round(hist.reduce((a,x)=>a+x.s,0)/tn*100):0;
 document.getElementById("pname").value=prof.name;document.getElementById("phint").textContent=prof.nameAt&&Date.now()-prof.nameAt<14*864e5?"Next name change: "+new Date(prof.nameAt+14*864e5).toLocaleDateString():"You can change your name once every 14 days.";document.getElementById("pid").textContent=prof.id;document.getElementById("psince").textContent=new Date(prof.since).toLocaleDateString();const LS=[["Rookie",0],["Learner",5],["Coder",15],["Pro",30]];let li=0;LS.forEach((x,k)=>{if(n>=x[1])li=k});const nx=LS[li+1];document.getElementById("plv").textContent=LS[li][0];document.getElementById("plb").style.width=(nx?Math.round((n-LS[li][1])/(nx[1]-LS[li][1])*100):100)+"%";document.getElementById("plt").textContent=nx?(n-LS[li][1])+" of "+(nx[1]-LS[li][1])+" quizzes to reach "+nx[0]:"Top level reached";
 document.getElementById("pstats").innerHTML=`<div class="stat"><b>${n}</b>Quizzes played</div><div class="stat"><b>${avg}%</b>Average accuracy</div><div class="stat"><b>${best}%</b>Best score</div><div class="stat"><b>${Object.keys(topics).length}</b>Topics practiced</div>`}
@@ -1004,7 +1028,7 @@ document.getElementById("pstats").innerHTML=`<div class="stat"><b>${n}</b>Quizze
 document.getElementById("psave").onclick=()=>{const v=document.getElementById("pname").value.trim().slice(0,24);if(!v){pm("Please type a name.");return}if(v===prof.name){pm("This is already your name.");return}const left=(prof.nameAt||0)+14*864e5-Date.now();if(prof.nameAt&&left>0){pm("You can change your name again in "+Math.ceil(left/864e5)+" day(s).");return}if(!confirm('Are you sure you want to change your name to "'+v+'"? You can change it only once every 14 days. Old Feed posts keep your old name.'))return;prof.name=v;prof.set=true;prof.nameAt=Date.now();sv();updProf();renderProfile();pm("Name saved. You can change it again after 14 days.")};
 // Backup code = your profile and progress as text. Paste it on another device to restore
 document.getElementById("pexp").onclick=async()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify({h:hist,t:topics,b:best,m:MIST,p:prof})))),a=document.getElementById("pcode");a.value=c;try{await navigator.clipboard.writeText(c);pm("Backup code copied.")}catch(_){a.select();pm("Code created. Copy it from the box.")}};
-document.getElementById("pimp").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("pcode").value.trim()))));if(!Array.isArray(d.h)||!d.t||typeof d.t!=="object"||!d.p||!d.p.id)throw 0;hist=d.h.slice(-30).map(x=>({s:+x.s||0,n:+x.n||1,t:String(x.t),l:String(x.l),u:x.u==="math"?"math":"py",d:+x.d||0}));topics=d.t;best=+d.b||0;MIST=(d.m&&typeof d.m==="object")?d.m:{};prof={id:String(d.p.id).slice(0,8),name:String(d.p.name||"Guest").slice(0,24),since:+d.p.since||Date.now(),n:+d.p.n||0,set:!!d.p.set,nameAt:+d.p.nameAt||0,dd:String(d.p.dd||""),ds:+d.p.ds||0,fp:+d.p.fp||0,fx:+d.p.fx||0,bd:(d.p.bd&&typeof d.p.bd==="object")?d.p.bd:{}};sv();renderProfile();upd();pm("Profile restored.")}catch(_){pm("This code is not valid.")}};
+document.getElementById("pimp").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("pcode").value.trim()))));if(!Array.isArray(d.h)||!d.t||typeof d.t!=="object"||!d.p||!d.p.id)throw 0;hist=d.h.slice(-30).map(x=>({s:+x.s||0,n:+x.n||1,t:String(x.t),l:String(x.l),u:x.u==="math"?"math":"py",d:+x.d||0}));topics=d.t;best=+d.b||0;MIST=(d.m&&typeof d.m==="object")?d.m:{};prof={id:String(d.p.id).slice(0,8),name:String(d.p.name||"Guest").slice(0,24),since:+d.p.since||Date.now(),n:+d.p.n||0,set:!!d.p.set,nameAt:+d.p.nameAt||0,dd:String(d.p.dd||""),ds:+d.p.ds||0,fp:+d.p.fp||0,fx:+d.p.fx||0,cr:+d.p.cr||0,bd:(d.p.bd&&typeof d.p.bd==="object")?d.p.bd:{}};sv();renderProfile();upd();pm("Profile restored.")}catch(_){pm("This code is not valid.")}};
 document.getElementById("prst").onclick=()=>{if(confirm("Delete this guest profile and all saved progress?")){hist=[];topics={};best=0;MIST={};prof=newGuest();sv();renderProfile();upd();pm("New guest profile created.")}};
 sv();updProf();
 // ===== CALCULATOR: cv=number on screen, pv=previous number, op=pending operator, fresh=next digit starts a new number =====
@@ -1063,7 +1087,7 @@ async function renderFeed(keep){const el=document.getElementById("flist");if(kee
 async function renderFb(){const el=document.getElementById("fblist");try{const a=await feedGet("feedback");el.innerHTML=a.length?a.map(x=>`<div class="post">${who(x)}<div>${nmh(x)}${delb(x,"feedback")} <span class="lvl">${esc(String(x.type))}</span><p>${esc(String(x.rating))}</p><p class="nt">${esc(String(x.message))}</p></div></div>`).join(""):"No feedback yet. Be the first!"}catch(_){el.textContent="Could not load feedback."}}
 document.getElementById("lbw").onchange=()=>renderFeed(true);document.getElementById("ffil").onchange=renderFeed;document.getElementById("fref").onclick=renderFeed;
 // Own explanation / tip: posted to the Feed as a note under your guest name
-document.getElementById("fpost").onclick=async()=>{const t=document.getElementById("fnote2"),m=document.getElementById("fcm"),v=t.value.trim();if(!v){m.textContent="Write something first.";return}if(cool()){m.textContent="Please wait a few seconds before posting again.";return}try{if(await feedPost({gid:prof.id,name:prof.name,score:null,total:null,subject:"note",topic:"",level:"",rank:"",note:v.slice(0,1000)})){t.value="";m.textContent="Posted!";renderFeed();return}}catch(e){}m.textContent="Could not post. Try again later."};
+document.getElementById("fpost").onclick=async()=>{const t=document.getElementById("fnote2"),m=document.getElementById("fcm"),v=t.value.trim();if(!v){m.textContent="Write something first.";return}if(cool()){m.textContent="Please wait a few seconds before posting again.";return}try{if(await feedPost({gid:prof.id,name:prof.name,score:null,total:null,subject:"note",topic:"",level:"",rank:"",note:v.slice(0,300)})){t.value="";m.textContent="Posted!";renderFeed();return}}catch(e){}m.textContent="Could not post. Try again later."};
 // ===== PHONE MENU: the page list opens under the top bar and closes after you choose a page. The bar hides while scrolling down =====
 const mBtn=document.getElementById("mbtn"),tBar=document.getElementById("tabs");
 function menu(o){tBar.classList.toggle("open",o);mBtn.setAttribute("aria-expanded",o);mBtn.setAttribute("aria-label",o?"Close menu":"Open menu")}
@@ -1243,7 +1267,8 @@ const BADGES=[
 ["fix","Mistake fixer","Master 10 mistakes in Practice","\uD83D\uDEE0\uFE0F",()=>(prof.fx||0)>=10],
 ["sudoku","Sudoku solver","Solve a Sudoku puzzle","\uD83E\uDDE9",()=>{try{return["easy","medium","hard"].some(d=>localStorage.getItem("qsd_"+d))}catch(e){return false}}],
 ["snake","Snake charmer","Score 10 or more in Snake","\uD83D\uDC0D",()=>Object.values(snHigh()).some(v=>v>=10)],
-["voice","Community voice","Post or comment on the Feed","\uD83D\uDCAC",()=>(prof.fp||0)>=1]];
+["voice","Community voice","Post or comment on the Feed","\uD83D\uDCAC",()=>(prof.fp||0)>=1],
+["code","Code runner","Run a Python program in the Code Lab","\uD83D\uDCBB",()=>(prof.cr||0)>=1]];
 function toast(t){const e=document.getElementById("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{e.hidden=true},4200)}
 function chk(silent){try{prof.bd=prof.bd||{};const n=[];BADGES.forEach(b=>{if(!prof.bd[b[0]]&&b[4]()){prof.bd[b[0]]=Date.now();n.push(b[3]+" "+b[1])}});if(n.length){sv();if(!silent)toast("Badge unlocked: "+n.join(", "))}}catch(e){}}
 function bdDraw(){const e=prof.bd||{};document.getElementById("bdn").textContent=BADGES.filter(b=>e[b[0]]).length+"/"+BADGES.length;document.getElementById("bdgs").innerHTML=BADGES.map(b=>`<div class="bdg ${e[b[0]]?"on":"off"}"><span>${b[3]}</span><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join("")}
@@ -1366,6 +1391,45 @@ else if(m==="teach")mrTeach();
 else if(m==="clear"){if(confirm("Forget all the characters you taught me?")){try{localStorage.removeItem("qaki")}catch(e){}mrDraw()}}
 else if(m==="post"){if(MR.mode==="win")gamePrompt("gp-mind","Mind Reader",MR.g,"Guessed in "+MR.h.length+" questions",true);else gamePrompt("gp-mind","Mind Reader",MR.lastName.slice(0,20),"I was stumped!",true)}};
 mrDraw();
+// ===== CODE LAB: runs real Python (Pyodide) in a Web Worker, so an endless loop can be stopped. Needs internet the first time =====
+// This function is NOT run here. Its text is sent to the Web Worker (see cWorker)
+function CWF(){let py=null;const U="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+self.onmessage=async e=>{const d=e.data;
+if(d.type==="init"){try{importScripts(U+"pyodide.js");py=await loadPyodide({indexURL:U});self.postMessage({type:"ready"})}catch(err){self.postMessage({type:"fail",s:String(err)})}return}
+const lines=d.input?d.input.split("\n"):[];py.setStdin({stdin:()=>lines.length?lines.shift():undefined});py.setStdout({batched:s=>self.postMessage({type:"out",s})});py.setStderr({batched:s=>self.postMessage({type:"err",s})});
+try{await py.runPythonAsync(d.code);py.runPython("import sys\nsys.stdout.flush()\nsys.stderr.flush()");self.postMessage({type:"done"})}catch(err){let m=String(err.message||err);const i=m.indexOf('  File "<exec>"');if(i>=0)m="Traceback (most recent call last):\n"+m.slice(i);self.postMessage({type:"err",s:m.trim()});self.postMessage({type:"done",error:true})}}}
+// The starting program: says hello to the guest name (or the name you saved). JSON.stringify makes the name safe inside the quotes
+function cDef(){return"print("+JSON.stringify("Hello "+prof.name)+")\n"}
+// Is this still the untouched starting program (for any name)?
+function cIsDef(c){return/^print\("Hello .*"\)\s*$/.test(c)}
+const CEX=[["Hello (my name)",cDef(),""],["Loop",'for i in range(1, 6):\n    print("Number", i)\n',""],["Function",'def square(n):\n    return n * n\n\nfor x in [2, 3, 4]:\n    print(x, "squared is", square(x))\n',""],["List comprehension",'nums = [1, 2, 3, 4, 5]\nevens = [n for n in nums if n % 2 == 0]\nprint("Even numbers:", evens)\n',""],["Input",'name = input("Your name: ")\nprint("Hello", name)\n',"Sam"],["Class",'class Dog:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return self.name + " says woof!"\n\nprint(Dog("Rex").speak())\n',""],["Dictionary",'marks = {"Asha": 90, "Ravi": 82}\nfor name, m in marks.items():\n    print(name, "scored", m)\n',""]];
+let cw=null,crunning=false,ct0=0,ctm=null,cEsc=false;
+const cin=document.getElementById("cin"),cinp=document.getElementById("cinp"),cout=document.getElementById("cout");
+function cStat(t){document.getElementById("cst").textContent=t}
+// Add a line to the output (errors are red)
+function cOut(s,e){if(cout.dataset.empty==="1"){cout.textContent="";cout.dataset.empty="0"}const sp=document.createElement("span");if(e)sp.className="e";sp.textContent=s+"\n";cout.append(sp);cout.scrollTop=cout.scrollHeight}
+// Start the worker and wait until Python is loaded
+function cWorker(){return new Promise((res,rej)=>{const w=new Worker(URL.createObjectURL(new Blob(["("+CWF.toString()+")()"],{type:"text/javascript"})));cw=w;w.onmessage=e=>{const d=e.data;if(d.type==="ready")res(w);else if(d.type==="fail")rej(new Error(d.s));else if(d.type==="out")cOut(d.s,false);else if(d.type==="err")cOut(d.s,true);else if(d.type==="done")cDone(d.error)};w.onerror=()=>rej(new Error("worker"));w.postMessage({type:"init"})})}
+function cEnd(){crunning=false;clearTimeout(ctm);document.getElementById("cstop").hidden=true;document.getElementById("crun").disabled=false}
+// The program finished. A run without an error counts for the "Code runner" badge
+function cDone(err){cEnd();cStat(err?"Finished with an error":"Finished in "+((performance.now()-ct0)/1000).toFixed(2)+"s");if(!err){prof.cr=(prof.cr||0)+1;sv();chk()}}
+// Stop the program: the worker is closed (a new one starts on the next run)
+function cStop(){if(cw){cw.terminate();cw=null}if(crunning){cEnd();cStat("Stopped")}}
+async function cRun(){if(crunning)return;crunning=true;document.getElementById("crun").disabled=true;document.getElementById("cstop").hidden=false;
+if(!cw){cStat("Loading Python...");try{await cWorker()}catch(e){cw=null;cOut("Could not load Python. Check your internet connection and try again.",true);cEnd();cStat("Ready");return}}
+cStat("Running...");ct0=performance.now();ctm=setTimeout(()=>{cOut("Stopped: your code ran for more than 10 seconds. It may have an endless loop.",true);cStop()},10000);cw.postMessage({type:"run",code:cin.value,input:cinp.value})}
+document.getElementById("crun").onclick=cRun;
+document.getElementById("cstop").onclick=()=>{cOut("Stopped.",false);cStop()};
+document.getElementById("cclr").onclick=()=>{cout.textContent="Output will appear here.";cout.dataset.empty="1"};
+// Examples list, saving your code on this device, and Reset
+document.getElementById("cex").innerHTML=CEX.map((x,i)=>`<option value="${i}">${esc(x[0])}</option>`).join("");
+function cSave(){try{localStorage.setItem("qlab",cin.value)}catch(e){}}
+try{const sv0=localStorage.getItem("qlab");cin.value=sv0&&!cIsDef(sv0)?sv0:cDef()}catch(e){cin.value=cDef()}
+cin.addEventListener("input",cSave);
+document.getElementById("cex").onchange=e=>{const x=CEX[+e.target.value],cur=cin.value;if(cur.trim()&&!CEX.some(y=>y[1]===cur)&&!cIsDef(cur)&&!confirm("Replace the code in the editor?")){return}cin.value=+e.target.value===0?cDef():x[1];cinp.value=x[2];cSave()};
+document.getElementById("crst").onclick=()=>{if(confirm("Reset the editor to the starting code?")){cin.value=cDef();cinp.value="";document.getElementById("cex").value="0";cSave()}};
+// Keyboard in the editor: Ctrl+Enter runs, Tab adds 4 spaces (Esc then Tab leaves the editor)
+cin.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();cRun();return}if(e.key==="Escape"){cEsc=true;return}if(e.key==="Tab"&&!e.shiftKey){if(cEsc){cEsc=false;return}e.preventDefault();const a=cin.selectionStart,b=cin.selectionEnd;cin.setRangeText("    ",a,b,"end");cSave()}else cEsc=false});
 // Clicking the logo goes to the Home page. If already there, scroll to the top
 document.querySelector(".brand").onclick=()=>{if(!location.hash||location.hash==="#home")scrollTo({top:0,behavior:"smooth"})};
 // Show the quiz start screen when the page loads
