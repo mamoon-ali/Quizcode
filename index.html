@@ -1403,6 +1403,8 @@ mrDraw();
 const PYG=`import sys, json, random, traceback, linecache, builtins
 class _NeedInput(BaseException):
     pass
+_WIN = "needs a desktop window, and a browser tab cannot open one. Run this program on your own computer (Python IDLE or VS Code)."
+_HINTS = {"tkinter": "Tip: Tkinter " + _WIN, "turtle": "Tip: turtle uses Tkinter, so it " + _WIN, "pygame": "Tip: pygame " + _WIN}
 def _qc_run(code, inputs_json, seed):
     inputs = json.loads(inputs_json)
     def _input(prompt=""):
@@ -1431,6 +1433,9 @@ def _qc_run(code, inputs_json, seed):
         while tb is not None and tb.tb_frame.f_code.co_filename != "main.py":
             tb = tb.tb_next
         sys.stderr.write("".join(traceback.format_exception(type(e), e, tb)))
+        hint = _HINTS.get(getattr(e, "name", "")) if isinstance(e, ImportError) else None
+        if hint:
+            sys.stderr.write(chr(10) + hint + chr(10))
         return "error"
     finally:
         sys.stdout.flush()
@@ -1443,6 +1448,7 @@ if(d.type==="init"){try{importScripts(U+"pyodide.js");py=await loadPyodide({inde
 let so=0,se=0;const dO=new TextDecoder(),dE=new TextDecoder();
 py.setStdout({write(b){const n=b.length;let x=b;if(so<d.skipOut)x=b.slice(Math.min(d.skipOut-so,n));so+=n;if(x.length)self.postMessage({type:"out",s:dO.decode(x,{stream:true})});return n}});
 py.setStderr({write(b){const n=b.length;let x=b;if(se<d.skipErr)x=b.slice(Math.min(d.skipErr-se,n));se+=n;if(x.length)self.postMessage({type:"err",s:dE.decode(x,{stream:true})});return n}});
+try{await py.loadPackagesFromImports(d.code)}catch(e){}
 try{const r=run(d.code,JSON.stringify(d.inputs),d.seed);self.postMessage({type:r==="need"?"need":"done",error:r==="error",so,se})}catch(err){self.postMessage({type:"err",s:String(err.message||err)});self.postMessage({type:"done",error:true})}}}
 // ----- Syntax colours (like VS Code): comments, strings, numbers, keywords, functions, classes -----
 const PYK1=new Set("import from as if elif else for while return try except finally with raise yield pass break continue assert del global nonlocal async await".split(" ")),PYK2=new Set("def class lambda is in not and or None True False".split(" ")),PYB=new Set("print input len range int float str list dict set tuple bool sum min max abs sorted reversed enumerate zip map filter open type isinstance round any all pow divmod chr ord bin hex oct id repr format iter next super vars dir help hash callable getattr setattr hasattr exit quit".split(" ")),PYX=new Set("object Exception ValueError TypeError KeyError IndexError NameError ZeroDivisionError AttributeError ImportError RuntimeError StopIteration OSError".split(" "));
