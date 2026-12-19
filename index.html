@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="quizcode.py: short daily Python and Maths quizzes with a timer, clear explanations, levels and progress tracking.">
 <meta name="theme-color" content="#0b1220">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta property="og:title" content="quizcode.py - daily Python and Maths quizzes">
 <meta property="og:description" content="Beat the timer, learn from explanations and share your score.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='22' font-weight='700' text-anchor='middle' fill='%237cc4f0'%3Eq.py%3C/text%3E%3C/svg%3E">
@@ -499,7 +496,6 @@ button.av:hover{transform:scale(1.1)}
 <label class="srow">Animations<input type="checkbox" id="san"></label>
 <label class="srow">Christmas theme (Dec 1 to Jan 6)<input type="checkbox" id="sxm"></label>
 <label class="srow">Show calculator button<input type="checkbox" id="scl"></label></div>
-<div class="blk rv"><h2>App</h2><p>Install quizcode.py like an app on your phone or laptop. On iPhone: tap Share, then Add to Home Screen.</p><div class="btns"><button class="btn alt" id="inst" type="button" hidden>Install app</button></div></div>
 <div class="blk rv"><h2>Data</h2>
 <p>Your settings, progress and guest profile are saved only in this browser.</p>
 <div class="btns"><button class="btn" id="srs" type="button">Reset settings</button><button class="btn" id="sda" type="button">Delete all my data</button></div>
@@ -1000,11 +996,9 @@ function toast(t){const e=document.getElementById("toast");e.textContent=t;e.hid
 function chk(silent){try{prof.bd=prof.bd||{};const n=[];BADGES.forEach(b=>{if(!prof.bd[b[0]]&&b[4]()){prof.bd[b[0]]=Date.now();n.push(b[3]+" "+b[1])}});if(n.length){sv();if(!silent)toast("Badge unlocked: "+n.join(", "))}}catch(e){}}
 function bdDraw(){const e=prof.bd||{};document.getElementById("bdn").textContent=BADGES.filter(b=>e[b[0]]).length+"/"+BADGES.length;document.getElementById("bdgs").innerHTML=BADGES.map(b=>`<div class="bdg ${e[b[0]]?"on":"off"}"><span>${b[3]}</span><b>${esc(b[1])}</b><small>${esc(b[2])}</small></div>`).join("")}
 chk(true);
-// ===== INSTALL AS AN APP (PWA): the Install button appears when the browser allows it. The service worker (sw.js) is registered once the page has loaded =====
-let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;document.getElementById("inst").hidden=false});
-addEventListener("appinstalled",()=>{document.getElementById("inst").hidden=true});
-document.getElementById("inst").onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;document.getElementById("inst").hidden=true}};
-if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+// Clean up: removes the old app (service worker + cache) from browsers that installed it earlier
+if("serviceWorker" in navigator)navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister())).catch(()=>{});
+if(window.caches)caches.keys().then(k=>k.forEach(x=>caches.delete(x))).catch(()=>{});
 // ===== CODE LAB: real Python (Pyodide) runs in a Web Worker, so an endless loop can be stopped. Needs internet the first time =====
 // How input() works in the terminal: when the program asks for input, it stops, the terminal shows a typing line, and after you press Enter the program is run again from the start with your answers (what was already shown is not printed twice). Random numbers use the same seed in every run, so the replay gives the same results.
 const PYG=`import sys, json, random, traceback, linecache, builtins
