@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="quizcode.py: short daily Python and Maths quizzes with a timer, clear explanations, levels, progress tracking and a community feed.">
+<meta name="description" content="quizcode.py: short daily Python and Maths quizzes with a timer, clear explanations, levels and progress tracking.">
 <meta name="theme-color" content="#0b1220">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -243,18 +243,6 @@ main{padding-bottom:96px}
 /* "Animations off" setting: removes motion everywhere except the timer line */
 .noanim *:not(.fill),.noanim *::before,.noanim *::after{animation:none!important;transition:none!important}
 .noanim .rv{opacity:1;transform:none}
-/* ===== FEED ===== */
-.fbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}
-.fbar label{font:.9rem var(--mono);color:var(--muted)}
-.fbar select{font:600 .95rem var(--mono);margin-left:6px;padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
-.fbar .btn{margin-top:0}
-.flist{display:grid;gap:12px;max-width:760px}
-.post{display:flex;gap:14px;border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surface)}
-.post p{margin:4px 0 8px;color:var(--muted)}
-.post small{color:var(--muted)}
-.note{border:2px dashed var(--c3);border-radius:12px;padding:12px 14px;color:var(--muted)}
-.fp{margin:14px 0;padding:14px;border:2px solid var(--blue);border-radius:12px}
-.fp p{margin:0 0 8px}
 /* ===== COMPACT MENU: account icon at the left, small toggle. On phones the pages open from a menu button and the bar hides while scrolling down ===== */
 nav{flex-wrap:nowrap;gap:10px;padding:8px 0}
 .brand{font-size:1.05rem}
@@ -320,43 +308,14 @@ button.av:hover{transform:scale(1.1)}
 .cmf{display:flex;gap:8px;margin-top:8px}
 .cmf input{flex:1;min-width:0;font:400 .95rem var(--sans);padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .cmf .btn{margin-top:0;padding:8px 14px}
-/* ===== GAMES: Sudoku, Tic Tac Toe and Chess ===== */
-.gcard{max-width:460px;margin-top:20px}
+/* ===== SHARED BITS ===== */
 .gbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
 .gbar label{font:.9rem var(--mono);color:var(--muted)}
 .gbar select{font:600 .95rem var(--mono);padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-.sdg{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));width:min(100%,420px);aspect-ratio:1;border:3px solid var(--blue);border-radius:10px;overflow:hidden;margin:12px 0}
-.sc{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 clamp(1rem,4.6vw,1.5rem) var(--mono);padding:0;min-width:0;cursor:pointer;overflow:hidden;line-height:1}
-.sc.f{color:var(--blue);font-weight:800;background:color-mix(in srgb,var(--blue) 9%,var(--surface))}
-.sc.hl{background:color-mix(in srgb,var(--yellow) 16%,var(--surface))}
-.sc.sel{background:color-mix(in srgb,var(--yellow) 38%,var(--surface))}
-.sc.bad{color:var(--bad)}
-.sc:nth-child(9n+3),.sc:nth-child(9n+6){border-right:2px solid var(--blue)}
-.sc:nth-child(n+19):nth-child(-n+27),.sc:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid var(--blue)}
-.sc:focus-visible,.pad button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
-.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:min(100%,420px);margin-bottom:12px}
-.pad button{height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 1.1rem var(--mono);cursor:pointer}
-.pad button:active{background:var(--yellow);color:#000}
 @media (hover:hover) and (min-width:1100px){.tabs a{padding:7px 13px;font-size:.92rem}}
 .xrow{margin-top:14px;text-align:right}
 .xq{background:none;border:0;padding:8px 4px;color:var(--muted);font:600 .9rem var(--sans);text-decoration:underline;cursor:pointer}
 .xq:hover{color:var(--bad)}
-#gp-sudoku{margin-top:8px}
-.ttb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;width:min(100%,320px);aspect-ratio:1;margin:12px 0}
-.ttc{border:2px solid var(--line);border-radius:12px;background:var(--bg);font:800 clamp(2rem,12vw,3.4rem) var(--mono);color:var(--ink);cursor:pointer;padding:0;min-width:0;width:100%;height:100%;display:grid;place-items:center;overflow:hidden;line-height:1}
-.ttc.x{color:var(--blue);animation:fi .25s}
-.ttc.o{color:var(--c3);animation:fi .25s}
-.ttc.w{background:color-mix(in srgb,var(--yellow) 30%,var(--bg));border-color:var(--yellow)}
-.ttc:hover:not(.x):not(.o){border-color:var(--blue)}
-.ttc:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-#tts{font-weight:700;margin:6px 0}
-#ttsc{color:var(--muted);margin:0 0 8px;font-family:var(--mono);font-size:.9rem}
-.feedbox{display:grid;gap:18px;border:2px solid var(--line);border-radius:16px;padding:24px;background:var(--surface)}
-.feedbox p{margin:0;max-width:70ch}
-.feedbox ul{margin:12px 0 0;padding-left:1.2em;color:var(--muted)}
-.feedbox li{margin:6px 0}
-.feedbox .btn{justify-self:start;margin-top:0}
-@media (min-width:900px){.feedbox{grid-template-columns:1fr auto;align-items:center}}
 /* Make the hidden attribute always win (buttons with a display style were staying visible) */
 [hidden]{display:none!important}
 #iprev{display:block;max-width:100%;max-height:62vh;width:auto;margin:0 auto 12px;border-radius:12px}
@@ -370,20 +329,6 @@ button.av:hover{transform:scale(1.1)}
 .bdg.off{opacity:.45;filter:grayscale(1)}
 .bdg.on{border-color:var(--c3)}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:var(--surface);border:2px solid var(--c3);border-radius:99px;padding:10px 18px;font-weight:700;max-width:90vw;text-align:center;animation:pg .3s ease}
-/* ===== CHESS board: 8 x 8 squares that never change size ===== */
-.chb{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:100%;max-width:420px;aspect-ratio:1;border:3px solid var(--blue);border-radius:10px;overflow:hidden;margin:12px 0}
-.cs{position:relative;display:grid;place-items:center;width:100%;height:100%;min-width:0;padding:0;border:0;overflow:hidden;line-height:1;cursor:pointer;font:400 clamp(1.5rem,8vw,2.7rem)/1 "Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",serif}
-.cs.l{background:#dbe9f5}
-.cs.d{background:#6a9ac0}
-.cs.pw{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 2px #000}
-.cs.pb{color:#10151f;text-shadow:0 0 2px #fff,0 0 1px #fff}
-.cs.lm{box-shadow:inset 0 0 0 100px rgba(120,220,120,.38)}
-.cs.sel{box-shadow:inset 0 0 0 100px rgba(255,214,10,.6)}
-.cs.ck{box-shadow:inset 0 0 0 100px rgba(255,60,60,.6)}
-.cs.mv::after{content:"";position:absolute;inset:0;margin:auto;width:28%;height:28%;border-radius:50%;background:rgba(0,0,0,.3)}
-.cs.mv.cp::after{width:86%;height:86%;background:none;border:4px solid rgba(0,0,0,.3)}
-.cs:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
-#chs{font-weight:700;margin:6px 0}
 /* ===== CHRISTMAS THEME (class "xmas" on the page). Dark = deep green, light = cream. Red buttons, gold accents ===== */
 :root.xmas{--bg:#0b1a14;--surface:#122a1f;--ink:#f6f0e4;--muted:#a8c4b2;--blue:#f2c14e;--yellow:#e5484d;--c3:#5fd38d;--line:#27553f}
 :root.xmas[data-theme="light"]{--bg:#fffdf7;--surface:#fcf1e0;--ink:#2a1a14;--muted:#6b5a50;--blue:#b3261e;--yellow:#3fae6a;--c3:#946200;--line:#ead7bd}
@@ -442,8 +387,8 @@ button.av:hover{transform:scale(1.1)}
 <!-- Order: logo, page list, settings, theme toggle, account icon (right), menu button (phones only) -->
 <a class="brand" href="#home">quizcode<span>.py</span></a>
 <div class="tabs" id="tabs">
-<div class="tg"><span class="th">Learn</span><a href="#home" data-p="home">Home</a><a href="#quiz" data-p="quiz">Python</a><a href="#maths" data-p="maths">Maths</a><a href="#code" data-p="code">Code</a><a href="#games" data-p="games">Games</a></div>
-<div class="tg"><span class="th">You</span><a href="#progress" data-p="progress">Progress</a><a href="#feed" data-p="feed">Feed</a></div>
+<div class="tg"><span class="th">Learn</span><a href="#home" data-p="home">Home</a><a href="#quiz" data-p="quiz">Python</a><a href="#maths" data-p="maths">Maths</a><a href="#code" data-p="code">Code</a></div>
+<div class="tg"><span class="th">You</span><a href="#progress" data-p="progress">Progress</a></div>
 <div class="tg"><span class="th">Community</span><a href="#submit" data-p="submit">Submit</a></div>
 </div>
 <a class="pchip gchip" href="#settings" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></a><button id="tgl" class="sw" type="button" role="switch" aria-checked="false" aria-label="Switch to light mode"><svg class="dc" viewBox="0 0 72 34" aria-hidden="true"><g class="stars"><circle cx="12" cy="10" r="1.5"/><circle cx="22" cy="20" r="1.2"/><circle cx="16" cy="26" r="1"/><circle cx="30" cy="9" r="1"/><circle cx="36" cy="25" r="1.2"/><path d="M8 17h14M14 13h10M20 23h10"/></g><g class="clouds"><ellipse cx="52" cy="23" rx="9" ry="4"/><ellipse cx="58" cy="18" rx="6" ry="4"/><ellipse cx="46" cy="19" rx="5" ry="3"/></g></svg><span class="k"></span></button><a class="pchip" id="pchip" href="#profile" aria-label="Guest profile"><span class="av sm"></span></a><button class="mbtn" id="mbtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="tabs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -466,16 +411,6 @@ button.av:hover{transform:scale(1.1)}
 <div class="stats4"><div class="stat rv"><b id="sQ">110</b>Questions</div><div class="stat rv"><b id="sT">12</b>Topics</div><div class="stat rv"><b id="sL">3</b>Levels</div><div class="stat rv"><b id="sS">45</b>Seconds per question</div></div>
 <div class="cta rv"><div><h2>Daily Challenge</h2><p id="dtxt">5 Python questions, the same for everyone today.</p></div><a class="btn alt" id="dbtn" href="#quiz">Play today’s challenge</a></div>
 <div class="cta rv"><div><h2>Python Code Lab</h2><p>Write and run Python right in your browser. It starts with print("Hello user").</p></div><a class="btn alt" href="#code">Open Code Lab</a></div>
-<h2 class="sec">The Feed</h2>
-<div class="feedbox rv"><div>
-<p>The Feed is our community wall. Players share quiz scores, game results and tips. No sign-up needed: you post as your guest profile.</p>
-<ul>
-<li>Post your quiz score, or your Sudoku, Tic Tac Toe and Chess results.</li>
-<li>Share your own explanation or tip, like posts and write comments.</li>
-<li>Tap any avatar or name to see that player’s card. The Leaderboard shows the best scores.</li>
-<li>You decide what to post, and you can switch the posting prompt off in Settings. Rude or spam posts are removed.</li>
-</ul></div>
-<a class="btn alt" href="#feed">Open the Feed</a></div>
 <h2 class="sec">Jump to a topic</h2>
 <p class="chl">Python</p><div class="chipsrow" id="tchips"></div>
 <p class="chl">Maths</p><div class="chipsrow" id="mchips"></div>
@@ -490,10 +425,9 @@ button.av:hover{transform:scale(1.1)}
 <div class="blk rv"><h2>What is quizcode.py?</h2><p>quizcode.py started as a Python quiz page on Instagram and Telegram, with short reels: a code snippet, a countdown and the answer. This website lets you practise the same way, any time.</p></div>
 <div class="blk rv"><h2>What is inside</h2><ul>
 <li>Python and Maths quizzes with levels, topics, timers and step by step explanations</li>
-<li>A Daily Challenge, mistake practice, progress, badges and a leaderboard</li>
+<li>A Daily Challenge, mistake practice, progress and badges</li>
 <li>A Python Code Lab with colours and a terminal</li>
-<li>Games: Sudoku, Tic Tac Toe and Chess</li>
-<li>A community Feed for scores, tips and comments</li></ul></div>
+</ul></div>
 <div class="blk rv"><h2>Who it’s for</h2><p>Beginners and students learning Python, and anyone who wants quick daily practice for exams or interviews.</p></div>
 <div class="blk rv"><h2>Join us</h2><p>Follow the page on Instagram and join the Telegram channel using the buttons below. Share your score in the comments.</p></div>
 </div>
@@ -511,10 +445,8 @@ button.av:hover{transform:scale(1.1)}
 <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <input type="hidden" name="_subject" value="Website feedback - quizcode.py">
 <button class="btn" type="submit" id="fbbtn">Send feedback</button>
-<p id="fbmsg" role="status">Your feedback is shown publicly with your name. Your email stays private.</p>
+<p id="fbmsg" role="status">Your feedback is sent privately to us. Thank you!</p>
 </form>
-<h2 class="sec">What others said</h2>
-<div class="flist" id="fblist"></div>
 </section>
 
 <!-- POLICIES PAGE: privacy, terms and submission policy (linked from the footer) -->
@@ -526,13 +458,12 @@ button.av:hover{transform:scale(1.1)}
 <li>We do not ask you to create an account or a password. Your guest profile (a random ID and the name you choose) and your settings are stored only in your browser.</li>
 <li>Your scores, progress and theme choice are saved only in your own browser. We cannot see them. Clearing your browser data or using Reset progress removes them.</li>
 <li>If you use the Submit or Feedback form, the details you type (name, handle, email, message) are sent to us through Formspree. We use them only to review your quiz or feedback.</li>
-<li>Vercel (hosting), Formspree (forms), Supabase (Feed database) and Google Fonts (fonts) may process basic technical data, such as your IP address, under their own policies.</li>
-<li>If you post a score or note to the Feed, or send Feedback, your display name, guest ID and message become public. Your email stays private. You can ask us to remove a post.</li>
+<li>Vercel (hosting), Formspree (forms), and Google Fonts (fonts) may process basic technical data, such as your IP address, under their own policies.</li>
 <li>The Code Lab downloads Python from jsDelivr. Your code runs in your own browser and is not sent to us.</li>
 <li>We do not sell your data and we do not show ads.</li></ul></div>
 <div class="blk rv"><h2>Terms of Use</h2><ul>
 <li>quizcode.py is made for learning and practice. We try to keep every question and explanation correct, but we cannot promise there are no mistakes. Please tell us if you find one.</li>
-<li>Do not misuse the forms or the Feed with spam, abusive or illegal content, and do not use offensive display names. We may remove posts.</li>
+<li>Do not misuse the forms with spam, abusive or illegal content, and do not use offensive display names.</li>
 <li>We may change or remove content on the website at any time.</li></ul></div>
 <div class="blk rv"><h2>Submission and Credit Policy</h2><ul>
 <li>Every submitted quiz is reviewed before use. We may edit it for clarity or reject it.</li>
@@ -561,7 +492,7 @@ button.av:hover{transform:scale(1.1)}
 <label class="srow">Questions per round<select id="snq"><option value="5">5</option><option value="10">10</option><option value="15">15</option></select></label>
 <label class="srow">Show explanation automatically<input type="checkbox" id="sau"></label>
 <label class="srow">Sound effects<input type="checkbox" id="sso"></label>
-<label class="srow">Ask to post my score to the Feed<input type="checkbox" id="saf"></label></div>
+</div>
 <div class="blk rv"><h2>Look and feel</h2>
 <label class="srow">Theme<select id="sth"><option value="dark">Dark</option><option value="light">Light</option></select></label>
 <label class="srow">Text size<select id="ssz"><option value="small">Small</option><option value="normal">Normal</option><option value="large">Large</option></select></label>
@@ -574,17 +505,6 @@ button.av:hover{transform:scale(1.1)}
 <div class="btns"><button class="btn" id="srs" type="button">Reset settings</button><button class="btn" id="sda" type="button">Delete all my data</button></div>
 <p id="smsg" role="status"></p></div>
 </div>
-</section>
-
-<!-- FEED PAGE: scores that players chose to post. Data comes from the FEED_URL database (see the FEED block in the JavaScript) -->
-<section id="pg-feed" hidden>
-<h1 class="ph">Feed</h1>
-<p class="lead">Scores that players chose to share. Finish a quiz and tap Yes, post to add yours.</p>
-<p class="note" id="fnote" hidden></p>
-<div class="card fm" id="fcomp"><label>Share your own explanation or tip<textarea id="fnote2" rows="5" maxlength="1000" placeholder="Explain a concept in your own words..."></textarea><small id="fcn">0 / 1000</small></label><button class="btn" id="fpost" type="button">Post to Feed</button><p id="fcm" role="status"></p></div>
-<div class="blk" id="lbbox" hidden><div class="gbar"><h2 style="margin:0">Leaderboard</h2><select id="lbw" aria-label="Leaderboard period"><option value="w">This week</option><option value="a">All time</option></select></div><ol class="lb" id="lbl"></ol></div>
-<div class="fbar"><label>Show <select id="ffil"><option value="all">All</option><option value="py">Python</option><option value="math">Maths</option><option value="note">Notes</option><option value="game">Games</option></select></label><button class="btn" id="fref" type="button">Refresh</button></div>
-<div class="flist" id="flist"></div>
 </section>
 
 <!-- CODE LAB PAGE: a Python editor with colours (like VS Code) and a terminal. It runs real Python (Pyodide) inside your browser. The logic is in the CODE LAB block of the JavaScript -->
@@ -605,37 +525,6 @@ button.av:hover{transform:scale(1.1)}
 </div>
 </section>
 
-<!-- GAMES PAGE: Sudoku, Tic Tac Toe and Chess (logic is in the GAMES block of the JavaScript) -->
-<section id="pg-games" hidden>
-<h1 class="ph">Take a <em class="gt">break</em>.</h1>
-<p class="lead">A little fun between quizzes. Play Sudoku, Tic Tac Toe or Chess.</p>
-<div class="btns" id="gtabs"><button class="btn alt" type="button" data-g="sudoku">Sudoku</button><button class="btn" type="button" data-g="tictac">Tic Tac Toe</button><button class="btn" type="button" data-g="chess">Chess</button></div>
-<div class="card gcard" id="g-sudoku">
-<div class="gbar"><label>Difficulty <select id="sdd"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label><span class="timer" id="sdt">00:00</span><small id="sdb"></small></div>
-<div class="sdg" id="sdg"></div>
-<div class="pad" id="sdp"></div>
-<div class="btns"><button class="btn alt" id="sdn" type="button">New puzzle</button><button class="btn" id="sdh" type="button">Hint</button><button class="btn" id="sdc" type="button">Check</button></div>
-<p id="sdm" role="status"></p>
-<div id="gp-sudoku"></div>
-</div>
-<div class="card gcard" id="g-tictac" hidden>
-<div class="gbar"><label>Mode <select id="ttm"><option value="cpu">vs Computer</option><option value="two">2 Players</option></select></label><label id="ttll">Level <select id="ttl"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard" selected>Hard</option></select></label><label id="ttyl">You play <select id="tty"><option value="X">X (first)</option><option value="O">O (second)</option></select></label></div>
-<div class="ttb" id="ttb"></div>
-<p id="tts" role="status"></p>
-<p id="ttsc"></p>
-<div class="btns"><button class="btn alt" id="ttn" type="button">New game</button><button class="btn" id="ttr" type="button">Reset scores</button><button class="btn alt" id="ttp" type="button" hidden>Post score to Feed</button></div>
-<div id="gp-tictac"></div>
-</div>
-<div class="card gcard" id="g-chess" hidden>
-<div class="gbar"><label>Mode <select id="chm"><option value="cpu">vs Computer</option><option value="two">2 Players</option></select></label><label id="chll">Level <select id="chl"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label><label id="chyl">You play <select id="chy"><option value="1">White</option><option value="-1">Black</option></select></label></div>
-<div class="chb" id="chb"></div>
-<p id="chs" role="status"></p>
-<div class="btns"><button class="btn alt" id="chn" type="button">New game</button><button class="btn" id="chu" type="button">Undo</button></div>
-<p><small>Tap a piece, then a highlighted square. Pawns become a queen when they reach the end.</small></p>
-<div id="gp-chess"></div>
-</div>
-</section>
-
 <!-- PROFILE PAGE: guest profile stored in this browser (no login). Logic: newGuest(), renderProfile(), backup code -->
 <section id="pg-profile" hidden>
 <h1 class="ph">Guest profile</h1>
@@ -644,7 +533,6 @@ button.av:hover{transform:scale(1.1)}
 <div class="stats4" id="pstats"></div>
 <div class="card pcard" style="display:block"><h2 style="margin-top:0">Badges (<span id="bdn"></span>)</h2><div class="bdgs" id="bdgs"></div></div>
 <div class="card pcard" style="display:block"><h2 style="margin-top:0">Backup code</h2><p>Create a code to save your progress, or paste a code to restore it.</p><textarea id="pcode" aria-label="Backup code"></textarea><div class="btns"><button class="btn alt" id="pexp" type="button">Create and copy code</button><button class="btn" id="pimp" type="button">Restore from code</button><button class="btn" id="prst" type="button">Reset profile</button></div></div>
-<div class="card pcard adm" id="admbox" hidden><h2 style="margin-top:0">Admin</h2><p id="admst">Log in to delete posts from the Feed and Feedback pages.</p><label>Admin email<input id="aem" type="email" autocomplete="username"></label><label>Password<input id="apw" type="password" autocomplete="current-password"></label><div class="btns"><button class="btn alt" id="alog" type="button">Admin login</button><button class="btn" id="alo" type="button" hidden>Log out</button></div></div>
 </section>
 
 <!-- SUBMIT PAGE: form data goes to Formspree and arrives in your email -->
@@ -699,8 +587,6 @@ button.av:hover{transform:scale(1.1)}
 </main>
 <!-- SHARE IMAGE PREVIEW: opens after you tap "Share image" on the result screen (see shareCard in the JavaScript) -->
 <div class="mod" id="imod" hidden role="dialog" aria-modal="true" aria-label="Share image"><div class="mbox"><button class="mx" id="imx" type="button" aria-label="Close">×</button><img id="iprev" alt="Your score card"><div class="btns"><a class="btn alt" id="idl" download="quizcode-score.png">Download image</a><button class="btn" id="ish" type="button" hidden>Share</button></div><p><small>Post it on your Instagram story and tag us!</small></p></div></div>
-<!-- PLAYER PROFILE CARD: opens when you click an avatar or a name on the Feed, Feedback or Leaderboard (see showCard in the JavaScript) -->
-<div class="mod" id="pmod" hidden role="dialog" aria-modal="true" aria-label="Player profile"><div class="mbox"><button class="mx" id="pmx" type="button" aria-label="Close">×</button><div id="pbody"></div></div></div>
 <div id="toast" role="status" hidden></div>
 <canvas id="snow" hidden aria-hidden="true"></canvas>
 <!-- CALCULATOR: floating button (bottom right) + panel. Logic is in the JS functions calcKey(), cmp(), cdisp() -->
@@ -867,15 +753,8 @@ Object.entries(STEPS_PY).forEach(([i,t])=>BANK[i].s=t);Object.entries(STEPS_M).f
 // The steps of a question: hand-written if it has them, otherwise the explanation split into sentences
 function stepsOf(q){if(q.s)return q.s;return[q.w,q.d].filter(Boolean).join(" ").replace(/([.!?])\s+(?=[A-Z(])/g,"$1|").split("|")}
 // ===== QUIZ STATE. T=seconds per question, i=current question number, score, t=seconds left, tick=timer, Q=questions of this round =====
-// ===== FEED SETTINGS: to share posts between ALL visitors, paste your Supabase Project URL and anon key here (see supabase-feed-setup.sql). Empty = demo mode (posts stay on this device) =====
-const FEED_URL="https://pvxnaxydoncdpghwsuhl.supabase.co",FEED_KEY="sb_publishable_nlPCfW3wwpCvo30D4WCzVg_8lOtvvGI";
-// New "sb_" keys go only in the apikey header. Old JWT-style keys also need the Authorization header
-const FH={apikey:FEED_KEY,"Content-Type":"application/json"};if(!FEED_KEY.startsWith("sb_"))FH.Authorization="Bearer "+FEED_KEY;
-// ADMIN: only these guest IDs (add more inside the brackets) see the Admin box on the Profile page. The real protection is the Supabase login + database rule (see supabase-admin.sql)
-const ADMIN_IDS=["HWP574","PEE2LS"];let ADM=null;try{ADM=sessionStorage.getItem("qadm")}catch(e){}
-function isAdm(){return !!ADM&&ADMIN_IDS.includes(prof.id)}
 // ===== SETTINGS (saved in localStorage "qset"). ST = current settings, DEF = defaults =====
-const DEF={timer:45,nq:5,sound:false,anim:true,size:"normal",auto:false,calc:true,askfeed:true,xmas:true};
+const DEF={timer:45,nq:5,sound:false,anim:true,size:"normal",auto:false,calc:true,xmas:true};
 const XS={raf:0,sized:false}; // Christmas snow state (kept here so it exists before applySet runs at page load)
 let ST={...DEF};try{ST={...DEF,...JSON.parse(localStorage.getItem("qset")||"{}")}}catch(e){}
 if(![0,30,45,60,90].includes(ST.timer))ST.timer=45;if(![5,10,15].includes(ST.nq))ST.nq=5;
@@ -940,16 +819,15 @@ function end(){
  const msg=pc===100?"Perfect score! Show it off on your story.":pc>=60? `Solid. You know your ${sub==="math"?"maths":"Python"}.`:"Good start. Keep practicing.";
  if(pc>best)best=pc;hist.push({s:score,n:N,t:tp,l:lv,u:sub,d:Date.now()});hist=hist.slice(-30);prof.n=(prof.n||0)+1;if(xmasOn())prof.xp=(prof.xp||0)+1;const wasDaily=dailyOn,wasPrac=practiceOn;if(dailyOn){const td=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString();if(prof.dd!==td){prof.ds=prof.dd===y?(prof.ds||0)+1:1;prof.dd=td}dailyOn=false}sv();chk();
  upd();if(pc===100)boom();
- app.innerHTML=`<div class="res"><p>Your score</p><b>${score}/${Q.length}</b><p class="rk">${rk}</p><p>${msg}${practiceOn?" Questions you got right are removed from your mistakes list.":""}</p>${ST.askfeed?`<div class="fp" id="fp"><p>Post your score to the Feed as <b>${esc(prof.name)}</b>?</p><textarea id="fnt" maxlength="1000" placeholder="Add a note or your own explanation (optional)" aria-label="Note for the Feed"></textarea><button class="btn alt" id="fy" type="button">Yes, post</button> <button class="btn" id="fn" type="button">No thanks</button></div>`:""}<button class="btn" id="re">Play again</button> <button class="btn alt" id="shr">Share score</button> <button class="btn" id="shi" type="button">Share image</button></div>`;
+ app.innerHTML=`<div class="res"><p>Your score</p><b>${score}/${Q.length}</b><p class="rk">${rk}</p><p>${msg}${practiceOn?" Questions you got right are removed from your mistakes list.":""}</p><button class="btn" id="re">Play again</button> <button class="btn alt" id="shr">Share score</button> <button class="btn" id="shi" type="button">Share image</button></div>`;
  document.getElementById("re").onclick=newRound;
  document.getElementById("shi").onclick=()=>shareCard({title:wasDaily?"Daily Challenge":wasPrac?"Mistakes Practice":(sub==="math"?"Maths Quiz":"Python Quiz"),big:score+"/"+N,pct:pc,rank:rk,name:prof.name,line:wasDaily?"Same 5 questions for everyone today":(tp==="All"?"Mixed topics":tp)+", "+(lv==="All"?"all levels":lv),text:"I scored "+score+"/"+N+" on quizcode.py. Can you beat me?"});
- // Feed prompt: Yes posts the score, No just closes the box
- const fy=document.getElementById("fy");if(fy){fy.onclick=async()=>{const nt=document.getElementById("fnt").value.trim();fy.disabled=true;document.getElementById("fp").innerHTML=await sendScore(score,N,rk,nt)};document.getElementById("fn").onclick=()=>document.getElementById("fp").remove()}
+
  document.getElementById("shr").onclick=async e=>{const tx=`I scored ${score}/${N} on quizcode.py and got the rank ${rk}! Can you beat me? ${location.origin}/#${sub==="math"?"maths":"quiz"}`;try{if(navigator.share)await navigator.share({text:tx});else{await navigator.clipboard.writeText(tx);e.target.textContent="Copied!"}}catch(_){}};
 }
 // Page switcher: reads the URL hash and shows only that page. The quiz resets to the start screen when you leave it
 function route(){if(ST.anim&&document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.startViewTransition(routeNow);else routeNow()}
-function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile","maths","settings","feed","games","code"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="settings")fillSet();if(p==="feed")renderFeed();if(p==="feedback")renderFb();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p==="quiz"&&sub!=="py")setSub("py");if(p==="maths"&&sub!=="math")setSub("math");if(p!=="quiz"&&p!=="maths")showStart();if(p!=="games")gamesStop();if(p!=="code")try{cStop()}catch(e){}if(p==="games")try{gamesInit()}catch(e){}if(p==="home"){document.querySelectorAll(".stat b").forEach(countUp);updDaily()}scrollTo(0,0)}
+function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile","maths","settings","code"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="settings")fillSet();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p==="quiz"&&sub!=="py")setSub("py");if(p==="maths"&&sub!=="math")setSub("math");if(p!=="quiz"&&p!=="maths")showStart();if(p!=="code")try{cStop()}catch(e){}if(p==="home"){document.querySelectorAll(".stat b").forEach(countUp);updDaily()}scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 // Confetti animation for a perfect score
 function boom(){if(!ST.anim||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=xmasOn()?["#e5484d","#3fae6a","#f2c14e"]:["#7cc4f0","#52b4ea","#f08a6b"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
@@ -1009,14 +887,14 @@ const mc=document.getElementById("mchips");mc.innerHTML=MTP.map(t=>`<a href="#ma
 mc.onclick=e=>{const t=e.target.dataset&&e.target.dataset.tp;if(t){if(sub!=="math")setSub("math");tp=t;document.getElementById("mtp").value=t;showStart()}};
 tc.onclick=e=>{const t=e.target.dataset&&e.target.dataset.tp;if(t){if(sub!=="py")setSub("py");tp=t;document.getElementById("ftp").value=t;showStart()}};
 // Feedback form: sends to Formspree and shows a thank-you message
-document.getElementById("fbf").onsubmit=async e=>{e.preventDefault();const f=e.target,m=document.getElementById("fbmsg"),b=document.getElementById("fbbtn"),d=new FormData(f);if(cool()){m.textContent="Please wait a few seconds before sending again.";return}b.disabled=true;m.textContent="Sending...";let ok=false;try{ok=await feedPost({gid:prof.id,name:(String(d.get("name")||"").trim()||prof.name).slice(0,24),rating:String(d.get("rating")),type:String(d.get("type")),message:String(d.get("message")).trim().slice(0,800)},"feedback")}catch(_){}try{const r=await fetch(f.action,{method:"POST",body:d,headers:{Accept:"application/json"}});ok=ok||r.ok}catch(_){}if(ok){f.reset();m.textContent="Thank you! Your feedback is now shown below.";renderFb()}else m.textContent="Could not send. Please try again.";b.disabled=false};
+document.getElementById("fbf").onsubmit=async e=>{e.preventDefault();const f=e.target,m=document.getElementById("fbmsg"),b=document.getElementById("fbbtn");b.disabled=true;m.textContent="Sending...";try{const r=await fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});if(r.ok){f.reset();m.textContent="Thank you! Your feedback was sent."}else m.textContent="Could not send. Please try again."}catch(_){m.textContent="Could not send. Check your internet and try again."}b.disabled=false};
 // Scroll reveal: elements with class "rv" fade and slide in when they come into view
 const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12}):null;
 document.querySelectorAll(".rv").forEach(el=>io?io.observe(el):el.classList.add("in"));
 // ===== GUEST PROFILE: avatar color comes from the ID (tri-color), level comes from quizzes played =====
 function pm(t){document.getElementById("pmsg").textContent=t}
 function updProf(){try{if(cIsDef(cin.value)){cin.value=cDef();cRender()}}catch(e){}const c=["var(--blue)","var(--yellow)","var(--c3)"][[...prof.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3],i=(prof.name.trim()[0]||"G").toUpperCase();document.querySelectorAll(".av").forEach(a=>{a.textContent=i;a.style.background=c});document.getElementById("pchip").title=prof.name;document.querySelector(".eyebrow").textContent=(xmasOn()?"Merry Christmas, ":"Welcome, ")+prof.name}
-function renderProfile(){updProf();admUI();bdDraw();const n=prof.n||0,tn=hist.reduce((a,x)=>a+x.n,0),avg=tn?Math.round(hist.reduce((a,x)=>a+x.s,0)/tn*100):0;
+function renderProfile(){updProf();bdDraw();const n=prof.n||0,tn=hist.reduce((a,x)=>a+x.n,0),avg=tn?Math.round(hist.reduce((a,x)=>a+x.s,0)/tn*100):0;
 document.getElementById("pname").value=prof.name;document.getElementById("phint").textContent=prof.nameAt&&Date.now()-prof.nameAt<14*864e5?"Next name change: "+new Date(prof.nameAt+14*864e5).toLocaleDateString():"You can change your name once every 14 days.";document.getElementById("pid").textContent=prof.id;document.getElementById("psince").textContent=new Date(prof.since).toLocaleDateString();const LS=[["Rookie",0],["Learner",5],["Coder",15],["Pro",30]];let li=0;LS.forEach((x,k)=>{if(n>=x[1])li=k});const nx=LS[li+1];document.getElementById("plv").textContent=LS[li][0];document.getElementById("plb").style.width=(nx?Math.round((n-LS[li][1])/(nx[1]-LS[li][1])*100):100)+"%";document.getElementById("plt").textContent=nx?(n-LS[li][1])+" of "+(nx[1]-LS[li][1])+" quizzes to reach "+nx[0]:"Top level reached";
 document.getElementById("pstats").innerHTML=`<div class="stat"><b>${n}</b>Quizzes played</div><div class="stat"><b>${avg}%</b>Average accuracy</div><div class="stat"><b>${best}%</b>Best score</div><div class="stat"><b>${Object.keys(topics).length}</b>Topics practiced</div>`}
 // Save a custom display name (also pre-fills the Submit form)
@@ -1052,38 +930,14 @@ addEventListener("keydown",e=>{const c=document.getElementById("calc");if(c.hidd
 // ===== SETTINGS: applySet() puts the settings into effect, fillSet() shows them in the controls, ss() saves them =====
 function ss(){try{localStorage.setItem("qset",JSON.stringify(ST))}catch(e){}}
 function applySet(){const d=document.documentElement;T=ST.timer;d.classList.toggle("noanim",!ST.anim);d.style.fontSize=({small:"90%",normal:"100%",large:"112%"})[ST.size]||"100%";document.getElementById("cfab").hidden=!ST.calc;if(!ST.calc&&!document.getElementById("calc").hidden)tgc();document.getElementById("sS").dataset.n=T;d.classList.toggle("xmas",xmasOn());snow(xmasOn());xmCount();const em=document.querySelector("em.gt");if(em)em.textContent=T?T+" seconds":"no time";updProf()}
-function fillSet(){document.getElementById("sti").value=ST.timer;document.getElementById("snq").value=ST.nq;document.getElementById("sau").checked=ST.auto;document.getElementById("sso").checked=ST.sound;document.getElementById("saf").checked=ST.askfeed;document.getElementById("ssz").value=ST.size;document.getElementById("san").checked=ST.anim;document.getElementById("sxm").checked=ST.xmas;document.getElementById("scl").checked=ST.calc;document.getElementById("sth").value=document.documentElement.getAttribute("data-theme")||"dark"}
+function fillSet(){document.getElementById("sti").value=ST.timer;document.getElementById("snq").value=ST.nq;document.getElementById("sau").checked=ST.auto;document.getElementById("sso").checked=ST.sound;document.getElementById("ssz").value=ST.size;document.getElementById("san").checked=ST.anim;document.getElementById("sxm").checked=ST.xmas;document.getElementById("scl").checked=ST.calc;document.getElementById("sth").value=document.documentElement.getAttribute("data-theme")||"dark"}
 // Short sound for right / wrong answers (only when Sound effects is on)
 function beep(ok){if(!ST.sound)return;try{const A=window.AudioContext||window.webkitAudioContext,c=beep.c||(beep.c=new A()),o=c.createOscillator(),g=c.createGain();o.frequency.value=ok?660:220;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+(ok?.15:.3))}catch(e){}}
 // One listener for all settings controls
-document.getElementById("pg-settings").onchange=e=>{const v=e.target,m={sti:()=>ST.timer=+v.value,snq:()=>ST.nq=+v.value,sau:()=>ST.auto=v.checked,sso:()=>ST.sound=v.checked,saf:()=>ST.askfeed=v.checked,ssz:()=>ST.size=v.value,san:()=>ST.anim=v.checked,sxm:()=>ST.xmas=v.checked,scl:()=>ST.calc=v.checked,sth:()=>theme(v.value)};(m[v.id]||(()=>{}))();ss();applySet();if(v.id==="sti"||v.id==="snq")showStart()};
+document.getElementById("pg-settings").onchange=e=>{const v=e.target,m={sti:()=>ST.timer=+v.value,snq:()=>ST.nq=+v.value,sau:()=>ST.auto=v.checked,sso:()=>ST.sound=v.checked,ssz:()=>ST.size=v.value,san:()=>ST.anim=v.checked,sxm:()=>ST.xmas=v.checked,scl:()=>ST.calc=v.checked,sth:()=>theme(v.value)};(m[v.id]||(()=>{}))();ss();applySet();if(v.id==="sti"||v.id==="snq")showStart()};
 document.getElementById("srs").onclick=()=>{ST={...DEF};ss();applySet();theme("dark");fillSet();showStart();document.getElementById("smsg").textContent="Settings reset."};
 document.getElementById("sda").onclick=()=>{if(confirm("Delete all progress, your guest profile and settings?")){hist=[];topics={};best=0;MIST={};prof=newGuest();sv();ST={...DEF};ss();applySet();theme("dark");fillSet();upd();updProf();document.getElementById("smsg").textContent="All data deleted."}};
 applySet();fillSet();
-// ===== FEED: functions that read and post scores (the FEED_URL and FEED_KEY settings are at the top of the script) =====
-// Read the latest rows of a table ("feed" or "feedback"). Demo mode reads from this device
-async function feedGet(tb="feed",n=50){if(!FEED_URL){try{return JSON.parse(localStorage.getItem("q"+tb)||"[]")}catch(e){return[]}}const r=await fetch(FEED_URL+"/rest/v1/"+tb+"?select=*&order=created_at.desc&limit="+n,{headers:FH});if(!r.ok)throw 0;return r.json()}
-// Add one row to a table. Returns true when saved
-// Every successful post, comment or feedback counts for the "Community voice" badge
-async function feedPost(p,tb){const ok=await feedPost0(p,tb);if(ok&&tb!=="likes"){prof.fp=(prof.fp||0)+1;chk()}return ok}
-async function feedPost0(p,tb="feed"){if(!FEED_URL){const a=await feedGet(tb);a.unshift({...p,id:Date.now(),created_at:new Date().toISOString()});localStorage.setItem("q"+tb,JSON.stringify(a.slice(0,50)));return true}const r=await fetch(FEED_URL+"/rest/v1/"+tb,{method:"POST",headers:{...FH,Prefer:"return=minimal"},body:JSON.stringify(p)});return r.ok}
-// Anti-spam: returns true if the last post was less than 20 seconds ago (shared by scores, notes and feedback)
-function cool(){try{if(Date.now()-(+localStorage.getItem("qfl")||0)<20000)return true;localStorage.setItem("qfl",Date.now())}catch(e){}return false}
-// "Yes, post": posts the score (and the optional note) under the guest name and ID
-async function sendScore(score,N,rk,note){try{if(cool())return"<p>Please wait a few seconds before posting again.</p>";if(await feedPost({gid:prof.id,name:prof.name,score,total:N,subject:sub,topic:tp,level:lv,rank:rk,note:note||null}))return'<p>Posted to the Feed! <a href="#feed">See the Feed</a></p>'}catch(e){}return"<p>Could not post. Try again later.</p>"}
-function ago(d){const m=Math.floor((Date.now()-new Date(d))/6e4);return m<1?"just now":m<60?m+" min ago":m<1440?Math.floor(m/60)+" h ago":Math.floor(m/1440)+" d ago"}
-function avc(id){return["var(--blue)","var(--yellow)","var(--c3)"][[...String(id)].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3]}
-// Avatar + name + ID + time. Every text from the database goes through esc() so nobody can inject code
-function who(x){return`<button type="button" class="av sm pv" data-g="${encodeURIComponent(String(x.gid))}" aria-label="View player profile" style="background:${avc(x.gid)}">${esc(String(x.name)[0]||"G").toUpperCase()}</button>`}
-function nmh(x){return`<button type="button" class="pn pv" data-g="${encodeURIComponent(String(x.gid))}">${esc(String(x.name))}</button> <small>#${esc(String(x.gid))}, ${ago(x.created_at)}</small>`}
-// Draw the Feed page: score posts (with optional note) and notes / own explanations
-async function renderFeed(keep){const el=document.getElementById("flist");if(keep!==true)el.textContent="Loading...";const fn=document.getElementById("fnote");fn.hidden=!!FEED_URL;fn.textContent=FEED_URL?"":"Posts are saved only on this device until a shared database is connected.";try{const f=document.getElementById("ffil").value,all=await feedGet("feed",200),a=all.filter(x=>f==="all"||x.subject===f).slice(0,50);lbDraw(all,f);try{await enGet(a.map(x=>+x.id).filter(Boolean))}catch(e){EN={l:{},c:{}}}el.innerHTML=a.length?a.map(x=>`<div class="post">${who(x)}<div>${nmh(x)}${delb(x,"feed")}${x.subject==="note"?"":x.subject==="game"?`<p>played <b>${esc(String(x.topic))}</b> (${esc(String(x.level))})</p><span class="lvl">${esc(String(x.rank))}</span>`:`<p>scored <b>${+x.score}/${+x.total}</b> (${Math.round(x.score/x.total*100)}%) in ${x.subject==="math"?"Maths":"Python"}, ${esc(String(x.topic))}, ${esc(String(x.level))}</p><span class="lvl">${esc(String(x.rank))}</span>`}${x.note?`<p class="nt">${esc(String(x.note))}</p>`:""}${act(x)}</div></div>`).join(""):"No posts yet. Play a quiz and post your score, or share your own explanation above!"}catch(_){el.textContent="Could not load the feed. Try again."}}
-// Draw the public feedback list on the Feedback page
-async function renderFb(){const el=document.getElementById("fblist");try{const a=await feedGet("feedback");el.innerHTML=a.length?a.map(x=>`<div class="post">${who(x)}<div>${nmh(x)}${delb(x,"feedback")} <span class="lvl">${esc(String(x.type))}</span><p>${esc(String(x.rating))}</p><p class="nt">${esc(String(x.message))}</p></div></div>`).join(""):"No feedback yet. Be the first!"}catch(_){el.textContent="Could not load feedback."}}
-document.getElementById("lbw").onchange=()=>renderFeed(true);document.getElementById("ffil").onchange=renderFeed;document.getElementById("fref").onclick=renderFeed;
-// Own explanation / tip: posted to the Feed as a note under your guest name
-document.getElementById("fnote2").oninput=e=>{document.getElementById("fcn").textContent=e.target.value.length+" / 1000"};
-document.getElementById("fpost").onclick=async()=>{const t=document.getElementById("fnote2"),m=document.getElementById("fcm"),v=t.value.trim();if(!v){m.textContent="Write something first.";return}if(cool()){m.textContent="Please wait a few seconds before posting again.";return}try{if(await feedPost({gid:prof.id,name:prof.name,score:null,total:null,subject:"note",topic:"",level:"",rank:"",note:v.slice(0,1000)})){t.value="";document.getElementById("fcn").textContent="0 / 1000";m.textContent="Posted!";renderFeed();return}}catch(e){}m.textContent="Could not post. Try again later."};
 // ===== PHONE MENU: the page list opens under the top bar and closes after you choose a page. The bar hides while scrolling down =====
 const mBtn=document.getElementById("mbtn"),tBar=document.getElementById("tabs");
 function menu(o){tBar.classList.toggle("open",o);mBtn.setAttribute("aria-expanded",o);mBtn.setAttribute("aria-label",o?"Close menu":"Open menu")}
@@ -1093,22 +947,11 @@ addEventListener("hashchange",()=>menu(false));
 addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
 document.addEventListener("click",e=>{if(!e.target.closest("nav"))menu(false)});
 let lastY=0;addEventListener("scroll",()=>{const y=scrollY;document.querySelector(".top").classList.toggle("hide",innerWidth<1100&&y>lastY&&y>80&&!tBar.classList.contains("open"));lastY=y},{passive:true});
-// ===== ADMIN: log in with the Supabase admin user, then Delete buttons appear on Feed and Feedback posts =====
-function admUI(){const on=ADMIN_IDS.includes(prof.id);document.getElementById("admbox").hidden=!on;document.getElementById("admst").textContent=isAdm()?"Admin mode is ON. Delete buttons are visible on the Feed and Feedback pages.":"Log in to delete posts from the Feed and Feedback pages.";document.getElementById("alog").hidden=isAdm();document.getElementById("alo").hidden=!isAdm()}
-function admOut(){ADM=null;try{sessionStorage.removeItem("qadm")}catch(e){}admUI()}
-function delb(x,tb){return isAdm()&&x.id!==undefined?`<button class="del" type="button" data-t="${tb}" data-id="${+x.id}">Delete</button>`:""}
-document.getElementById("alog").onclick=async()=>{const m=document.getElementById("admst");try{const r=await fetch(FEED_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:FEED_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:document.getElementById("aem").value.trim(),password:document.getElementById("apw").value})}),d=await r.json();if(r.ok&&d.access_token){ADM=d.access_token;try{sessionStorage.setItem("qadm",ADM)}catch(e){}document.getElementById("apw").value="";admUI();return}m.textContent="Login failed. Check the email and password."}catch(_){m.textContent="Could not connect."}};
-document.getElementById("alo").onclick=admOut;
-// Delete one post. The database only allows this for the admin login. return=representation tells us if a row was really deleted
-async function delPost(e){const b=e.target.closest(".del");if(!b||!isAdm()||!confirm("Delete this post for everyone?"))return;b.disabled=true;try{const r=await fetch(FEED_URL+"/rest/v1/"+b.dataset.t+"?id=eq."+b.dataset.id,{method:"DELETE",headers:{apikey:FEED_KEY,Authorization:"Bearer "+ADM,Prefer:"return=representation"}});if(r.status===401){admOut();alert("Admin session expired. Log in again on the Profile page.");return}const d=r.ok?await r.json():[];if(d.length){b.closest(".cmi,.post").remove();return}}catch(_){}b.disabled=false;alert("Could not delete. Check the admin email in supabase-admin.sql.")}
-document.getElementById("flist").onclick=feedClick;document.getElementById("fblist").onclick=delPost;
 // ===== DAILY CHALLENGE: 5 Python questions picked by today's date, so everyone gets the same ones. Finishing it keeps your daily streak =====
 function dpick(){const d=new Date();let x=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();const r=()=>(x=(x*1664525+1013904223)%4294967296)/4294967296,a=BANK.slice();for(let n=a.length-1;n>0;n--){const m=Math.floor(r()*(n+1));[a[n],a[m]]=[a[m],a[n]]}return a.slice(0,5)}
 function updDaily(){const td=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString(),st=prof.dd===td||prof.dd===y?prof.ds||0:0;document.getElementById("dtxt").textContent=(prof.dd===td?"Done for today. Come back tomorrow! ":"5 Python questions, the same for everyone today. ")+(st?"Daily streak: "+st+" day"+(st>1?"s":"")+".":"");document.getElementById("dbtn").textContent=prof.dd===td?"Play again":"Play today\u2019s challenge"}
 document.getElementById("dbtn").onclick=()=>{setSub("py");dailyOn=true;newRound()};
 updDaily();
-// ===== LEADERBOARD (Feed page): best score of each player (guest ID), only quizzes with 5 or more questions =====
-function lbDraw(all,f){const best={};all.filter(x=>x.score!=null&&x.total>=5&&x.subject!=="note"&&(f==="all"||x.subject===f)&&(document.getElementById("lbw").value==="a"||Date.now()-new Date(x.created_at)<6048e5)).forEach(x=>{const p=x.score/x.total,b=best[x.gid];if(!b||p>b.p||(p===b.p&&x.total>b.total))best[x.gid]={p,total:x.total,name:x.name,gid:x.gid,score:x.score}});const t=Object.values(best).sort((a,b)=>b.p-a.p||b.total-a.total).slice(0,10);document.getElementById("lbbox").hidden=f==="note";document.getElementById("lbl").innerHTML=t.map(x=>`<li><button type="button" class="pn pv" data-g="${encodeURIComponent(String(x.gid))}">${esc(String(x.name))}</button> <small>#${esc(String(x.gid))}</small>, ${+x.score}/${+x.total} (${Math.round(x.p*100)}%)</li>`).join("")||"<li>No scores in this period yet.</li>"}
 // ===== SHARE IMAGE: draws a 1080 x 1920 story card on a canvas, shows a preview, and lets you download or share it =====
 let lastImg=null;
 async function shareCard(o){try{await document.fonts.ready}catch(e){}const xm=xmasOn(),A1=xm?"#f2c14e":A1,A2=xm?"#e5484d":A2,A3=xm?"#f6d77a":A3;
@@ -1132,106 +975,6 @@ c.toBlob(b=>{if(lastImg)URL.revokeObjectURL(lastImg);lastImg=URL.createObjectURL
 document.getElementById("imx").onclick=()=>{document.getElementById("imod").hidden=true};
 document.getElementById("imod").onclick=e=>{if(e.target.id==="imod")e.target.hidden=true};
 addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("imod").hidden=true});
-// ===== PLAYER PROFILE CARD: built from that player's public Feed posts (name, ID, scores, activity) =====
-async function showCard(gid){const md=document.getElementById("pmod"),bd=document.getElementById("pbody");md.hidden=false;document.getElementById("pmx").focus();bd.textContent="Loading...";try{let a;if(FEED_URL){const r=await fetch(FEED_URL+"/rest/v1/feed?select=*&gid=eq."+encodeURIComponent(gid)+"&order=created_at.desc&limit=200",{headers:FH});if(!r.ok)throw 0;a=await r.json()}else a=(await feedGet()).filter(x=>x.gid===gid);
-if(!a.length){bd.textContent="No public posts from this player yet.";return}
-const sc=a.filter(x=>x.score!=null&&x.subject!=="note"),tot=sc.reduce((t,x)=>t+x.total,0),pts=sc.reduce((t,x)=>t+x.score,0),pc=x=>Math.round(x.score/x.total*100),top=sc.slice().sort((p,q)=>pc(q)-pc(p)||q.total-p.total)[0],py=sc.filter(x=>x.subject==="py").length,last=a[0],first=a[a.length-1];
-bd.innerHTML=`<div class="pctop"><span class="av" style="background:${avc(gid)}">${esc(String(last.name)[0]||"G").toUpperCase()}</span><div><h3>${esc(String(last.name))}${gid===prof.id?" (you)":""}</h3><small>#${esc(String(gid))}</small>${top?`<div><span class="lvl">${esc(String(top.rank))}</span></div>`:""}</div></div>
-<div class="pcs"><div><b>${sc.length}</b>Quizzes posted</div><div><b>${top?pc(top)+"%":"-"}</b>Best score</div><div><b>${tot?Math.round(pts/tot*100)+"%":"-"}</b>Average</div><div><b>${a.length-sc.length}</b>Notes and games</div></div>
-<p>Python: ${py} quiz${py===1?"":"zes"}, Maths: ${sc.length-py}. Last active ${ago(last.created_at)}. On the Feed since ${new Date(first.created_at).toLocaleDateString()}.</p>
-<h4>Latest posts</h4><ul class="lb">${a.slice(0,3).map(x=>`<li>${x.subject==="note"?"Shared a note":x.subject==="game"?"Played "+x.topic:+x.score+"/"+ +x.total+" in "+(x.subject==="math"?"Maths":"Python")}, ${ago(x.created_at)}</li>`).join("")}</ul>`}catch(_){bd.textContent="Could not load this profile."}}
-document.addEventListener("click",e=>{const b=e.target.closest(".pv");if(b)showCard(decodeURIComponent(b.dataset.g))});
-document.getElementById("pmx").onclick=()=>{document.getElementById("pmod").hidden=true};
-document.getElementById("pmod").onclick=e=>{if(e.target.id==="pmod")e.target.hidden=true};
-addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("pmod").hidden=true});
-// ===== LIKES AND COMMENTS on Feed posts. EN holds the likes (EN.l) and comments (EN.c) of the posts on screen, openC = posts whose comments are open =====
-let EN={l:{},c:{}},openC=new Set();
-async function enGet(ids){EN={l:{},c:{}};if(!ids.length)return;const add=(o,k,v)=>(o[k]=o[k]||[]).push(v);
-if(!FEED_URL){try{JSON.parse(localStorage.getItem("qlikes")||"[]").forEach(x=>add(EN.l,x.post_id,x.gid));JSON.parse(localStorage.getItem("qcomments")||"[]").reverse().forEach(x=>add(EN.c,x.post_id,x))}catch(e){}return}
-const q="post_id=in.("+ids.join(",")+")",[l,c]=await Promise.all([fetch(FEED_URL+"/rest/v1/likes?select=post_id,gid&"+q+"&limit=1000",{headers:FH}),fetch(FEED_URL+"/rest/v1/comments?select=*&"+q+"&order=created_at.asc&limit=500",{headers:FH})]);
-if(l.ok)(await l.json()).forEach(x=>add(EN.l,x.post_id,x.gid));if(c.ok)(await c.json()).forEach(x=>add(EN.c,x.post_id,x))}
-// The like button, comments button and comment box of one post
-function act(x){if(x.id===undefined)return"";const L=EN.l[x.id]||[],C=EN.c[x.id]||[],me=L.includes(prof.id),o=openC.has(x.id);return`<div class="act"><button type="button" class="lk${me?" on":""}" data-id="${+x.id}" aria-pressed="${me}">\u2665 ${L.length}</button><button type="button" class="cmb" data-id="${+x.id}" aria-expanded="${o}">Comments (${C.length})</button><button type="button" class="rp" data-id="${+x.id}">Report</button></div><div class="cmw"${o?"":" hidden"}>${C.map(c=>`<div class="cmi">${who(c)}<div>${nmh(c)}${delb(c,"comments")}<p class="nt">${esc(String(c.body))}</p></div></div>`).join("")}<div class="cmf"><input maxlength="200" placeholder="Write a comment..." aria-label="Comment"><button type="button" class="btn cms" data-id="${+x.id}">Send</button></div></div>`}
-// One click listener for the whole Feed list: like, open comments, send a comment, or (admin) delete
-async function feedClick(e){const t=e.target,id=+(t.dataset&&t.dataset.id);
-if(t.classList.contains("lk")){if(t.classList.contains("on"))return;t.disabled=true;try{await feedPost({post_id:id,gid:prof.id},"likes")}catch(_){}renderFeed(true);return}
-if(t.classList.contains("rp")){if(!confirm("Report this post to the admin?"))return;if(cool()){alert("Please wait a few seconds.");return}const po=t.closest(".post"),d=new FormData();d.append("_subject","Report: Feed post #"+id);d.append("message","Post #"+id+" by "+po.querySelector(".pn").textContent+"\n\n"+po.innerText.slice(0,500)+"\n\nReported by guest "+prof.id);try{const r=await fetch(document.getElementById("fbf").action,{method:"POST",body:d,headers:{Accept:"application/json"}});t.textContent=r.ok?"Reported":"Try again"}catch(_){t.textContent="Try again"}return}
-if(t.classList.contains("cmb")){openC.has(id)?openC.delete(id):openC.add(id);t.setAttribute("aria-expanded",openC.has(id));t.closest(".post").querySelector(".cmw").hidden=!openC.has(id);return}
-if(t.classList.contains("cms")){const inp=t.parentNode.querySelector("input"),v=inp.value.trim();if(!v)return;if(cool()){inp.placeholder="Please wait a few seconds...";return}t.disabled=true;try{if(await feedPost({post_id:id,gid:prof.id,name:prof.name,body:v.slice(0,200)},"comments")){openC.add(id);renderFeed(true);return}}catch(_){}t.disabled=false;inp.placeholder="Could not send, try again";return}
-delPost(e)}
-// ===== POST A GAME RESULT TO THE FEED: asks after a Sudoku win, a Tic Tac Toe game or a Chess game (only if "Ask to post my score to the Feed" is on in Settings) =====
-function gamePrompt(id,topic,level,result,force){const el=document.getElementById(id);if(!ST.askfeed&&!force){el.innerHTML="";return}el.innerHTML=`<div class="fp"><p>Post <b>${esc(result)}</b> to the Feed as <b>${esc(prof.name)}</b>?</p><textarea maxlength="1000" placeholder="Add a note (optional)" aria-label="Note for the Feed"></textarea><button class="btn alt" type="button" data-y="1">Yes, post</button> <button class="btn" type="button" data-y="0">No thanks</button></div>`;
-el.onclick=async e=>{const y=e.target.dataset&&e.target.dataset.y;if(y===undefined)return;if(y==="0"){el.innerHTML="";return}const nt=el.querySelector("textarea").value.trim();e.target.disabled=true;el.firstChild.innerHTML=await sendGame(topic,level,result,nt)}}
-async function sendGame(topic,level,result,note){try{if(cool())return"<p>Please wait a few seconds before posting again.</p>";if(await feedPost({gid:prof.id,name:prof.name,score:null,total:null,subject:"game",topic,level,rank:result,note:note||null}))return'<p>Posted to the Feed! <a href="#feed">See the Feed</a></p>'}catch(e){}return"<p>Could not post. Try again later.</p>"}
-// ===== GAMES: Sudoku, Tic Tac Toe and Chess. gamesStop() stops the Sudoku timer when you leave the Games page (wrapped in try because it also runs once before the games are set up) =====
-function gamesStop(){try{clearInterval(SD.iv);SD.iv=null}catch(e){}}
-function gamesInit(){if(!SD.g.length)sdNew()}
-document.getElementById("gtabs").onclick=e=>{const g=e.target.dataset&&e.target.dataset.g;if(!g)return;["sudoku","tictac","chess"].forEach(n=>{document.getElementById("g-"+n).hidden=n!==g;document.querySelector('#gtabs [data-g="'+n+'"]').className="btn"+(n===g?" alt":"")})};
-// ----- SUDOKU: g = the board (0 = empty), sol = the answer, fx = true for the given numbers, sel = selected cell, t = seconds -----
-const SD={g:[],sol:[],fx:[],sel:-1,t:0,iv:null,done:false};
-// Numbers that can still go in cell i (not used in its row, column or 3x3 box)
-function sdCand(g,i){const r=Math.floor(i/9),c=i%9,u=new Set();for(let k=0;k<9;k++){u.add(g[r*9+k]);u.add(g[k*9+c])}const br=r-r%3,bc=c-c%3;for(let a=0;a<3;a++)for(let b=0;b<3;b++)u.add(g[(br+a)*9+bc+b]);const o=[];for(let v=1;v<=9;v++)if(!u.has(v))o.push(v);return o}
-// Counts the solutions of a board (stops at lim). A good puzzle has exactly 1
-function sdCount(g,lim){let n=0;(function rec(){if(n>=lim)return;let bi=-1,bc=null;for(let i=0;i<81;i++){if(g[i])continue;const c=sdCand(g,i);if(!c.length)return;if(bc===null||c.length<bc.length){bc=c;bi=i;if(c.length===1)break}}if(bi<0){n++;return}for(const v of bc){g[bi]=v;rec();g[bi]=0;if(n>=lim)return}})();return n}
-// A full random valid board
-function sdFull(){const g=Array(81).fill(0);(function rec(i){if(i===81)return true;for(const v of sh(sdCand(g,i))){g[i]=v;if(rec(i+1))return true}g[i]=0;return false})(0);return g}
-function sdNew(){const d=document.getElementById("sdd").value,sol=sdFull(),g=sol.slice(),tg={easy:38,medium:46,hard:52}[d];let rem=0;for(const i of sh([...Array(81).keys()])){if(rem>=tg)break;const v=g[i];g[i]=0;if(sdCount(g.slice(),2)===1)rem++;else g[i]=v}
-SD.sol=sol;SD.g=g;SD.fx=g.map(v=>v>0);SD.sel=-1;SD.t=0;SD.h=0;SD.done=false;document.getElementById("gp-sudoku").innerHTML="";clearInterval(SD.iv);SD.iv=setInterval(()=>{if(!SD.done&&!document.getElementById("pg-games").hidden&&!document.getElementById("g-sudoku").hidden){SD.t++;sdDraw()}},1000);
-let b=0;try{b=+localStorage.getItem("qsd_"+d)||0}catch(e){}document.getElementById("sdb").textContent=b?"Best: "+sdTime(b):"";document.getElementById("sdm").textContent="";sdDraw()}
-function sdTime(t){return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
-// Is the number in cell i also used in its row, column or box?
-function sdDup(i){const v=SD.g[i],r=Math.floor(i/9),c=i%9;for(let k=0;k<9;k++){if(k!==c&&SD.g[r*9+k]===v)return true;if(k!==r&&SD.g[k*9+c]===v)return true}const br=r-r%3,bc=c-c%3;for(let a=0;a<3;a++)for(let b=0;b<3;b++){const j=(br+a)*9+bc+b;if(j!==i&&SD.g[j]===v)return true}return false}
-// Draw the board: given numbers (blue), selected cell, same row/column/box/number highlight, and clashes in red
-function sdDraw(){const sv=SD.sel>=0?SD.g[SD.sel]:0,sr=Math.floor(SD.sel/9),sc=SD.sel%9;document.querySelectorAll("#sdg .sc").forEach((c,i)=>{const v=SD.g[i],r=Math.floor(i/9),cl=i%9;let k="sc"+(SD.fx[i]?" f":"");if(i===SD.sel)k+=" sel";else if(SD.sel>=0&&(r===sr||cl===sc||(Math.floor(r/3)===Math.floor(sr/3)&&Math.floor(cl/3)===Math.floor(sc/3))||(sv&&v===sv)))k+=" hl";if(v&&sdDup(i))k+=" bad";c.className=k;c.textContent=v||""});document.getElementById("sdt").textContent=sdTime(SD.t)}
-// Put a number in the selected cell (0 = erase). When the board equals the answer the puzzle is solved
-function sdPut(v){const i=SD.sel;if(i<0||SD.fx[i]||SD.done)return;SD.g[i]=v;sdDraw();if(SD.g.every((x,k)=>x===SD.sol[k])){SD.done=true;clearInterval(SD.iv);const key="qsd_"+document.getElementById("sdd").value;let b=0;try{b=+localStorage.getItem(key)||0}catch(e){}const nb=!b||SD.t<b;if(nb)try{localStorage.setItem(key,SD.t)}catch(e){}document.getElementById("sdm").textContent="Solved in "+sdTime(SD.t)+(nb?". New best time!":".");boom();chk();gamePrompt("gp-sudoku","Sudoku",document.getElementById("sdd").selectedOptions[0].text,"Solved in "+sdTime(SD.t)+(SD.h?" + "+SD.h+" hint"+(SD.h>1?"s":""):""))}}
-function sdHint(){SD.h=(SD.h||0)+1;let i=SD.sel;if(i<0||SD.fx[i]||SD.g[i]===SD.sol[i]){const e=SD.g.map((v,k)=>!SD.fx[k]&&v!==SD.sol[k]?k:-1).filter(k=>k>=0);if(!e.length)return;i=e[Math.floor(Math.random()*e.length)];SD.sel=i}sdPut(SD.sol[i])}
-document.getElementById("sdg").innerHTML=Array.from({length:81},(_,i)=>`<button type="button" class="sc" data-i="${i}" aria-label="Row ${Math.floor(i/9)+1}, column ${i%9+1}"></button>`).join("");
-document.getElementById("sdp").innerHTML=[1,2,3,4,5,6,7,8,9,0].map(v=>`<button type="button" data-v="${v}" aria-label="${v?"Number "+v:"Erase"}">${v||"\u232B"}</button>`).join("");
-document.getElementById("sdg").onclick=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i!==undefined){SD.sel=+i;sdDraw()}};
-document.getElementById("sdp").onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(v!==undefined)sdPut(+v)};
-document.getElementById("sdn").onclick=sdNew;document.getElementById("sdd").onchange=sdNew;document.getElementById("sdh").onclick=sdHint;
-document.getElementById("sdc").onclick=()=>{const w=SD.g.filter((v,k)=>v&&!SD.fx[k]&&v!==SD.sol[k]).length;document.getElementById("sdm").textContent=w?w+" cell"+(w>1?"s are":" is")+" wrong.":"Looks good so far!"};
-// Keyboard for Sudoku: numbers, arrows and Backspace
-addEventListener("keydown",e=>{if(document.getElementById("pg-games").hidden||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
-if(document.getElementById("g-sudoku").hidden)return;
-if(/^[1-9]$/.test(e.key)){sdPut(+e.key);return}
-if(e.key==="Backspace"||e.key==="Delete"||e.key==="0"){sdPut(0);return}
-const a={ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1}[e.key];if(a){e.preventDefault();const n=(SD.sel<0?40:SD.sel)+a;if(n>=0&&n<81&&!(a===1&&n%9===0)&&!(a===-1&&n%9===8)){SD.sel=n;sdDraw()}}});
-if(!document.getElementById("pg-games").hidden)gamesInit();
-// ===== TIC TAC TOE: b = the 9 cells ("" / "X" / "O"), turn = whose move, me = your symbol against the computer, sc = wins of X, draws, wins of O =====
-const TT={b:Array(9).fill(""),turn:"X",over:false,busy:false,me:"X",sc:{X:0,d:0,O:0}},TL=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-// The winning line (3 cell numbers) or null
-function ttWin(b){for(const l of TL)if(b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[0]]===b[l[2]])return l;return null}
-// Minimax: the computer tries every possible game and picks the best move, so the Hard level cannot be beaten. d = depth (faster wins are better)
-function ttMini(b,t,cpu,d){const w=ttWin(b);if(w)return b[w[0]]===cpu?10-d:d-10;if(b.every(x=>x))return 0;const o=t==="X"?"O":"X";let best=t===cpu?-99:99;for(let i=0;i<9;i++)if(!b[i]){b[i]=t;const v=ttMini(b,o,cpu,d+1);b[i]="";best=t===cpu?Math.max(best,v):Math.min(best,v)}return best}
-// The computer's move. Easy = random. Medium = win if it can, else block you, else random. Hard = minimax
-function ttPick(){const cpu=TT.me==="X"?"O":"X",lv=document.getElementById("ttl").value,free=[...TT.b.keys()].filter(i=>!TT.b[i]),rnd=a=>a[Math.floor(Math.random()*a.length)],fin=s=>free.find(i=>{TT.b[i]=s;const w=ttWin(TT.b);TT.b[i]="";return w});
-if(lv==="easy")return rnd(free);
-if(lv==="medium"){const m=fin(cpu)??fin(TT.me);return m!==undefined?m:(TT.b[4]?rnd(free):4)}
-let bs=-99,bm=[];for(const i of free){TT.b[i]=cpu;const v=ttMini(TT.b,TT.me,cpu,1);TT.b[i]="";if(v>bs){bs=v;bm=[i]}else if(v===bs)bm.push(i)}return rnd(bm)}
-// Your score against the computer this session, as short text for the Feed (for example: Won 3, drew 1, lost 2)
-function ttRes(){const m=TT.me,c=m==="X"?"O":"X";return"Won "+TT.sc[m]+", drew "+TT.sc.d+", lost "+TT.sc[c]}
-function ttCpuMode(){return document.getElementById("ttm").value==="cpu"}
-// Draw the board, the status line and the score line
-function ttDraw(w){document.querySelectorAll("#ttb .ttc").forEach((c,i)=>{const v=TT.b[i];c.textContent=v;c.className="ttc"+(v?" "+v.toLowerCase():"")+(w&&w.includes(i)?" w":"");c.setAttribute("aria-label","Row "+(Math.floor(i/3)+1)+", column "+(i%3+1)+", "+(v||"empty"))});
-const cm=ttCpuMode(),cpu=TT.me==="X"?"O":"X",nm=s=>cm?(s===TT.me?"You":"Computer"):"Player "+s;
-let t;if(TT.over)t=w?(cm?(TT.b[w[0]]===TT.me?"You win! \uD83C\uDF89":"Computer wins."):"Player "+TT.b[w[0]]+" wins! \uD83C\uDF89"):"It is a draw.";else t=cm?(TT.turn===TT.me?"Your turn ("+TT.me+")":"Computer is thinking..."):"Player "+TT.turn+"'s turn";
-document.getElementById("tts").textContent=t;document.getElementById("ttp").hidden=!(cm&&TT.sc.X+TT.sc.d+TT.sc.O>0);document.getElementById("ttsc").textContent=nm("X")+" (X): "+TT.sc.X+"   Draws: "+TT.sc.d+"   "+nm("O")+" (O): "+TT.sc.O}
-// Place a mark, then check for a win or a draw
-function ttMove(i){TT.b[i]=TT.turn;const w=ttWin(TT.b);if(w||TT.b.every(x=>x)){TT.over=true;if(w)TT.sc[TT.b[w[0]]]++;else TT.sc.d++;ttDraw(w);ttEnd(w)}else{TT.turn=TT.turn==="X"?"O":"X";ttDraw(null)}}
-// After a game against the computer: offer to post a win (or a draw on Hard) to the Feed
-function ttEnd(w){if(!ttCpuMode())return;const lv=document.getElementById("ttl"),lt=lv.selectedOptions[0].text;if(w&&TT.b[w[0]]===TT.me)gamePrompt("gp-tictac","Tic Tac Toe",lt,ttRes());else if(!w&&lv.value==="hard")gamePrompt("gp-tictac","Tic Tac Toe",lt,ttRes())}
-// Your click on a cell. Against the computer, it answers after a short pause
-function ttPlay(i){if(TT.over||TT.b[i]||TT.busy)return;const cm=ttCpuMode();if(cm&&TT.turn!==TT.me)return;ttMove(i);if(!TT.over&&cm){TT.busy=true;const id=TT.id;setTimeout(()=>{if(id!==TT.id)return;TT.busy=false;if(!TT.over)ttMove(ttPick())},450)}}
-function ttNew(){TT.id=(TT.id||0)+1;TT.b=Array(9).fill("");TT.turn="X";TT.over=false;TT.busy=false;TT.me=document.getElementById("tty").value;document.getElementById("gp-tictac").innerHTML="";document.getElementById("ttll").hidden=document.getElementById("ttyl").hidden=!ttCpuMode();ttDraw(null);if(ttCpuMode()&&TT.me==="O"){TT.busy=true;const id=TT.id;setTimeout(()=>{if(id!==TT.id)return;TT.busy=false;ttMove(ttPick())},450)}}
-document.getElementById("ttb").innerHTML=Array.from({length:9},(_,i)=>`<button type="button" class="ttc" data-i="${i}"></button>`).join("");
-document.getElementById("ttb").onclick=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i!==undefined)ttPlay(+i)};
-document.getElementById("ttn").onclick=ttNew;
-document.getElementById("ttp").onclick=()=>gamePrompt("gp-tictac","Tic Tac Toe",document.getElementById("ttl").selectedOptions[0].text,ttRes(),true);
-document.getElementById("ttr").onclick=()=>{TT.sc={X:0,d:0,O:0};ttNew()};
-["ttm","tty","ttl"].forEach(id=>document.getElementById(id).onchange=()=>{TT.sc={X:0,d:0,O:0};ttNew()});
-ttNew();
 // ===== CHRISTMAS THEME: red, green and gold colours, snowfall, string lights, a Santa hat and a countdown. Only active from Dec 1 to Jan 6 (and can be switched off in Settings) =====
 function xmasOn(){const d=new Date(),m=d.getMonth();return ST.xmas&&(m===11||(m===0&&d.getDate()<=6))}
 // Snowfall: flakes are drawn on a canvas. It stops when the theme or the animations are switched off
@@ -1251,8 +994,6 @@ const BADGES=[
 ["d3","3-day streak","Finish the Daily Challenge 3 days in a row","\uD83D\uDCC5",()=>(prof.ds||0)>=3],
 ["d7","Week warrior","Finish the Daily Challenge 7 days in a row","\uD83C\uDFC6",()=>(prof.ds||0)>=7],
 ["fix","Mistake fixer","Master 10 mistakes in Practice","\uD83D\uDEE0\uFE0F",()=>(prof.fx||0)>=10],
-["sudoku","Sudoku solver","Solve a Sudoku puzzle","\uD83E\uDDE9",()=>{try{return["easy","medium","hard"].some(d=>localStorage.getItem("qsd_"+d))}catch(e){return false}}],
-["voice","Community voice","Post or comment on the Feed","\uD83D\uDCAC",()=>(prof.fp||0)>=1],
 ["xmas","Festive player","Finish a quiz in the Christmas season","\uD83C\uDF84",()=>(prof.xp||0)>=1],
 ["code","Code runner","Run a Python program in the Code Lab","\uD83D\uDCBB",()=>(prof.cr||0)>=1]];
 function toast(t){const e=document.getElementById("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{e.hidden=true},4200)}
@@ -1264,77 +1005,6 @@ let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;d
 addEventListener("appinstalled",()=>{document.getElementById("inst").hidden=true});
 document.getElementById("inst").onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;document.getElementById("inst").hidden=true}};
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
-// ===== CHESS. Board = 64 numbers (row 0 is the top = rank 8). 1 pawn, 2 knight, 3 bishop, 4 rook, 5 queen, 6 king. White is positive, black is negative =====
-// State S = {b: board, t: side to move (1 white / -1 black), c: castling rights [white king side, white queen side, black king side, black queen side], e: en passant square, h: moves since a pawn move or capture}
-const CHV=[0,100,320,330,500,900,0],KN=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],KG=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]],BD=[[-1,-1],[-1,1],[1,-1],[1,1]],RD=[[-1,0],[1,0],[0,-1],[0,1]];
-// Is square sq attacked by the pieces of color "by"?
-function chAtt(b,sq,by){const r=sq>>3,c=sq&7;const pr=r+(by>0?1:-1);if(pr>=0&&pr<8)for(const dc of[-1,1]){const c2=c+dc;if(c2>=0&&c2<8&&b[pr*8+c2]===by)return true}
-for(const[dr,dc]of KN){const r2=r+dr,c2=c+dc;if(r2>=0&&r2<8&&c2>=0&&c2<8&&b[r2*8+c2]===2*by)return true}
-for(const[dr,dc]of KG){const r2=r+dr,c2=c+dc;if(r2>=0&&r2<8&&c2>=0&&c2<8&&b[r2*8+c2]===6*by)return true}
-for(const[dirs,a]of[[BD,3],[RD,4]])for(const[dr,dc]of dirs){let r2=r+dr,c2=c+dc;while(r2>=0&&r2<8&&c2>=0&&c2<8){const q=b[r2*8+c2];if(q){if(q===a*by||q===5*by)return true;break}r2+=dr;c2+=dc}}return false}
-function chKing(b,t){return b.indexOf(6*t)}
-// All moves that follow the piece rules (the king may still be left in check, chLegal removes those)
-function chPseudo(S){const b=S.b,t=S.t,o=[];for(let i=0;i<64;i++){const p=b[i];if(!p||p*t<0)continue;const r=i>>3,c=i&7,a=Math.abs(p);
-const add=(r2,c2)=>{if(r2<0||r2>7||c2<0||c2>7)return false;const j=r2*8+c2,q=b[j];if(q*t>0)return false;o.push({f:i,t:j});return q===0};
-if(a===1){const d=-t,r1=r+d,start=t>0?6:1,last=t>0?0:7,pu=(j,pr)=>o.push(pr?{f:i,t:j,pr:1}:{f:i,t:j});
-if(r1>=0&&r1<8&&!b[r1*8+c]){pu(r1*8+c,r1===last);if(r===start&&!b[(r+2*d)*8+c])o.push({f:i,t:(r+2*d)*8+c})}
-for(const dc of[-1,1]){const c2=c+dc;if(c2<0||c2>7||r1<0||r1>7)continue;const j=r1*8+c2;if(b[j]*t<0)pu(j,r1===last);else if(j===S.e)o.push({f:i,t:j,ep:1})}}
-else if(a===2)KN.forEach(([dr,dc])=>add(r+dr,c+dc));
-else if(a===6){KG.forEach(([dr,dc])=>add(r+dr,c+dc));const kb=t>0?56:0,rs=t>0?0:2;
-if(i===kb+4&&!chAtt(b,i,-t)){if(S.c[rs]&&!b[kb+5]&&!b[kb+6]&&b[kb+7]===4*t&&!chAtt(b,kb+5,-t)&&!chAtt(b,kb+6,-t))o.push({f:i,t:kb+6,ca:"k"});if(S.c[rs+1]&&!b[kb+1]&&!b[kb+2]&&!b[kb+3]&&b[kb]===4*t&&!chAtt(b,kb+3,-t)&&!chAtt(b,kb+2,-t))o.push({f:i,t:kb+2,ca:"q"})}}
-else for(const[dr,dc]of(a===3?BD:a===4?RD:BD.concat(RD))){let r2=r+dr,c2=c+dc;while(add(r2,c2)){r2+=dr;c2+=dc}}}return o}
-// Play a move and return the NEW state (the old one is not changed)
-function chDo(S,m){const b=S.b.slice(),t=S.t,p=b[m.f],a=Math.abs(p),c=S.c.slice();let e=-1,cap=b[m.t];b[m.t]=m.pr?5*t:p;b[m.f]=0;
-if(m.ep){b[m.t+(t>0?8:-8)]=0;cap=1}
-if(m.ca){const r=(m.f>>3)*8;if(m.ca==="k"){b[r+5]=b[r+7];b[r+7]=0}else{b[r+3]=b[r];b[r]=0}}
-if(a===1&&Math.abs(m.t-m.f)===16)e=(m.f+m.t)/2;
-if(a===6){if(t>0)c[0]=c[1]=false;else c[2]=c[3]=false}
-for(const q of[m.f,m.t]){if(q===63)c[0]=false;if(q===56)c[1]=false;if(q===7)c[2]=false;if(q===0)c[3]=false}
-return{b,t:-t,c,e,h:(a===1||cap)?0:S.h+1}}
-// Only the moves that do not leave your own king in check
-function chLegal(S){return chPseudo(S).filter(m=>{const n=chDo(S,m);return!chAtt(n.b,chKing(n.b,S.t),-S.t)})}
-// Position score for white (material + a small bonus for pieces near the centre and pawns that advance)
-function chEval(S){let v=0;for(let i=0;i<64;i++){const p=S.b[i];if(!p)continue;const a=Math.abs(p),s=p>0?1:-1,r=i>>3,c=i&7,ct=(3.5-Math.abs(r-3.5))+(3.5-Math.abs(c-3.5));let x=CHV[a];if(a===1)x+=(s>0?6-r:r-1)*6+ct*2;else if(a===2)x+=ct*6;else if(a===3)x+=ct*3;else if(a===5)x+=ct;else if(a===6)x-=ct*4;v+=s*x}return v}
-// Moves that capture, best captures first (helps the search to skip bad lines)
-function chOrder(S,L){return L.sort((x,y)=>(Math.abs(S.b[y.t])*10+(y.pr?50:0)-Math.abs(S.b[y.f]))-(Math.abs(S.b[x.t])*10+(x.pr?50:0)-Math.abs(S.b[x.f])))}
-// Looks only at captures so that the search does not stop in the middle of a trade
-function chQ(S,al,be,qd){const st=S.t*chEval(S);if(st>=be)return be;if(st>al)al=st;if(qd<=0)return al;for(const m of chOrder(S,chLegal(S).filter(m=>S.b[m.t]||m.ep||m.pr))){const v=-chQ(chDo(S,m),-be,-al,qd-1);if(v>=be)return be;if(v>al)al=v}return al}
-// Negamax with alpha-beta: tries moves d plies deep and returns the score for the side to move
-function chSearch(S,d,al,be){const L=chLegal(S);if(!L.length)return chAtt(S.b,chKing(S.b,S.t),-S.t)?-99999-d:0;if(d<=0)return chQ(S,al,be,2);for(const m of chOrder(S,L)){const v=-chSearch(chDo(S,m),d-1,-be,-al);if(v>=be)return be;if(v>al)al=v}return al}
-// The computer's move. Easy = random (likes captures). Medium = 2 plies. Hard = 3 plies
-function chBest(S,lv){const L=chLegal(S);if(!L.length)return null;if(lv==="easy"){const cp=L.filter(m=>S.b[m.t]||m.ep),pool=cp.length&&Math.random()<.5?cp:L;return pool[Math.floor(Math.random()*pool.length)]}
-const d=lv==="medium"?2:3;let bs=-1e9,bm=null;for(const m of chOrder(S,L)){const v=-chSearch(chDo(S,m),d-1,-1e9,1e9)+Math.random()*4;if(v>bs){bs=v;bm=m}}return bm}
-function chKey(S){return S.b.join(",")+"|"+S.t+S.c.join("")+S.e}
-// Only kings, or kings and one knight or bishop: nobody can checkmate
-function chInsuf(b){const x=b.filter(p=>p&&Math.abs(p)!==6);return x.length===0||(x.length===1&&(Math.abs(x[0])===2||Math.abs(x[0])===3))}
-// Is the game over? Checkmate, stalemate, 50 moves, repetition, or not enough pieces
-function chStatus(S,rep){const L=chLegal(S),chk=chAtt(S.b,chKing(S.b,S.t),-S.t);if(!L.length)return chk?{over:1,win:-S.t,t:"Checkmate! "+(S.t>0?"Black":"White")+" wins."}:{over:1,win:0,t:"Stalemate. It is a draw."};if(S.h>=100)return{over:1,win:0,t:"Draw by the 50-move rule."};if(chInsuf(S.b))return{over:1,win:0,t:"Draw: not enough pieces to checkmate."};if((rep[chKey(S)]||0)>=3)return{over:1,win:0,t:"Draw by repetition."};return{over:0,chk}}
-// ----- Chess screen. CH.S = position, CH.H = history (for Undo), CH.sel = selected square, CH.mv = its legal moves, CH.lm = last move, CH.me = your color vs the computer -----
-const CH={S:null,H:[],sel:-1,mv:[],lm:null,over:false,busy:false,me:1,flip:false,rep:{},res:null},CHG=["","\u265F","\u265E","\u265D","\u265C","\u265B","\u265A"];
-function chCpu(){return document.getElementById("chm").value==="cpu"}
-function chNew(){CH.id=(CH.id||0)+1;const b=Array(64).fill(0),bk=[4,2,3,5,6,3,2,4];for(let c=0;c<8;c++){b[c]=-bk[c];b[8+c]=-1;b[48+c]=1;b[56+c]=bk[c]}
-CH.S={b,t:1,c:[true,true,true,true],e:-1,h:0};CH.H=[];CH.sel=-1;CH.mv=[];CH.lm=null;CH.over=false;CH.busy=false;CH.res=null;CH.me=+document.getElementById("chy").value;CH.flip=chCpu()&&CH.me<0;CH.rep={};CH.rep[chKey(CH.S)]=1;
-document.getElementById("chll").hidden=document.getElementById("chyl").hidden=!chCpu();document.getElementById("gp-chess").innerHTML="";chDraw();if(chCpu()&&CH.me<0)chCpuMove()}
-// Draw the 64 squares (fixed size grid), pieces, highlights and the status line
-function chDraw(){const S=CH.S,st=CH.over?CH.res:chStatus(S,CH.rep),ks=st.chk?chKing(S.b,S.t):-1;
-document.querySelectorAll("#chb .cs").forEach((e,k)=>{const q=CH.flip?63-k:k,p=S.b[q],cp=CH.mv.find(m=>m.t===q);e.textContent=p?CHG[Math.abs(p)]+"\uFE0E":"";e.className="cs "+(((q>>3)+(q&7))%2?"d":"l")+(p>0?" pw":p<0?" pb":"")+(q===CH.sel?" sel":"")+(CH.lm&&(CH.lm[0]===q||CH.lm[1]===q)?" lm":"")+(cp?" mv"+(p||cp.ep?" cp":""):"")+(q===ks?" ck":"");e.setAttribute("aria-label","Square "+"abcdefgh"[q&7]+(8-(q>>3))+(p?", "+(p>0?"white ":"black ")+["","pawn","knight","bishop","rook","queen","king"][Math.abs(p)]:""))});
-const cm=chCpu();document.getElementById("chs").textContent=st.over?st.t:(cm?(S.t===CH.me?"Your turn":"Computer is thinking..."):(S.t>0?"White":"Black")+" to move")+(st.chk?" - Check!":"")}
-// Play a move, then check if the game ended. Against the computer it answers after a short pause
-function chPlay(m){CH.H.push({S:CH.S,lm:CH.lm});CH.S=chDo(CH.S,m);CH.lm=[m.f,m.t];CH.sel=-1;CH.mv=[];const k=chKey(CH.S);CH.rep[k]=(CH.rep[k]||0)+1;const st=chStatus(CH.S,CH.rep);if(st.over){CH.over=true;CH.res=st;chDraw();chEnd(st);return}chDraw();if(chCpu()&&CH.S.t!==CH.me)chCpuMove()}
-function chCpuMove(){CH.busy=true;chDraw();const id=CH.id;setTimeout(()=>{if(id!==CH.id)return;CH.busy=false;if(CH.over||CH.S.t===CH.me&&chCpu())return;const m=chBest(CH.S,document.getElementById("chl").value);if(m)chPlay(m)},350)}
-// You beat the computer (or drew on Hard): offer to post it to the Feed
-function chEnd(st){if(!chCpu())return;const lt=document.getElementById("chl").selectedOptions[0].text;if(st.win===CH.me)gamePrompt("gp-chess","Chess",lt,"Won as "+(CH.me>0?"White":"Black"));else if(!st.win&&document.getElementById("chl").value==="hard")gamePrompt("gp-chess","Chess",lt,"Drew on Hard")}
-// Tap a square: select your piece, or move the selected piece to a highlighted square
-function chClick(k){if(CH.over||CH.busy)return;const q=CH.flip?63-k:k,S=CH.S,p=S.b[q];if(chCpu()&&S.t!==CH.me)return;
-if(CH.sel>=0){const m=CH.mv.find(x=>x.t===q);if(m){chPlay(m);return}}
-if(p*S.t>0){CH.sel=q;CH.mv=chLegal(S).filter(m=>m.f===q)}else{CH.sel=-1;CH.mv=[]}chDraw()}
-// Undo: takes back your last move (and the computer's answer)
-function chUndo(){if(CH.busy||!CH.H.length)return;let n=chCpu()&&CH.S.t===CH.me&&CH.H.length>=2?2:1;if(chCpu()&&CH.S.t!==CH.me)n=1;let x;while(n--&&CH.H.length)x=CH.H.pop();if(!x)return;CH.S=x.S;CH.lm=x.lm;CH.over=false;CH.res=null;CH.sel=-1;CH.mv=[];CH.rep={};[...CH.H.map(h=>h.S),CH.S].forEach(s=>{const k=chKey(s);CH.rep[k]=(CH.rep[k]||0)+1});document.getElementById("gp-chess").innerHTML="";chDraw()}
-document.getElementById("chb").innerHTML=Array.from({length:64},(_,k)=>`<button type="button" class="cs" data-k="${k}"></button>`).join("");
-document.getElementById("chb").onclick=e=>{const k=e.target.closest(".cs");if(k)chClick(+k.dataset.k)};
-document.getElementById("chn").onclick=chNew;document.getElementById("chu").onclick=chUndo;
-["chm","chl","chy"].forEach(id=>document.getElementById(id).onchange=chNew);
-chNew();
 // ===== CODE LAB: real Python (Pyodide) runs in a Web Worker, so an endless loop can be stopped. Needs internet the first time =====
 // How input() works in the terminal: when the program asks for input, it stops, the terminal shows a typing line, and after you press Enter the program is run again from the start with your answers (what was already shown is not printed twice). Random numbers use the same seed in every run, so the replay gives the same results.
 const PYG=`import sys, json, random, traceback, linecache, builtins
