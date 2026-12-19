@@ -785,7 +785,7 @@ function show(){
  <div class="track"><div class="fill" id="fl"></div></div>
  <pre>${esc(q.c)}</pre><p class="q">${sub==="math"?"What is the answer?":"What does this print?"}</p>
  <div class="opts">${q.o.map((x,k)=>`<button class="opt" data-k="${k}">${esc(x)}</button>`).join("")}</div>
- <p class="why" id="why"></p><div class="stp" id="stp"></div><div id="nx"><button class="btn alt" id="sk">Skip</button></div><div class="xrow"><button class="xq" id="xq" type="button">Exit quiz</button></div>`;
+ <p class="why" id="why"></p><div class="stp" id="steps"></div><div id="nx"><button class="btn alt" id="sk">Skip</button></div><div class="xrow"><button class="xq" id="xq" type="button">Exit quiz</button></div>`;
  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
  document.getElementById("xq").onclick=()=>{if(confirm("Exit this quiz? Your answers in this round will not be saved."))showStart()};
  document.getElementById("sk").onclick=()=>{clearInterval(tick);if(i===Q.length-1)end();else{i++;show()}};
@@ -805,7 +805,7 @@ function pick(k){
  const why=document.getElementById("why"),vd=k===q.a?"Correct.":k<0?"Time's up.":"Not quite.",full=`<b>${vd}</b> Answer: <code>${esc(q.o[q.a])}</code><br>${esc(q.w)}${q.d?"<br><br>"+esc(q.d):""}`;let open=ST.auto;why.innerHTML=open?full:`<b>${vd}</b>`;
  const last=i===Q.length-1;
  document.getElementById("nx").innerHTML=`<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn alt" id="ex">${ST.auto?"Hide":"Show"} explanation</button><button class="btn" id="sbs" type="button">Step by step</button><button class="btn" id="go">${last?"See my score":"Next question"}</button></div>`;
- let si=0;const stl=stepsOf(q);document.getElementById("sbs").onclick=e=>{if(si>=stl.length)return;si++;document.getElementById("stp").innerHTML=stl.slice(0,si).map((t,i)=>`<div class="sti"><b>Step ${i+1}</b> ${esc(t)}</div>`).join("");e.target.textContent=si<stl.length?"Next step ("+si+"/"+stl.length+")":"All steps shown";if(si>=stl.length)e.target.disabled=true};
+ let si=0;const stl=stepsOf(q);document.getElementById("sbs").onclick=e=>{if(si>=stl.length)return;si++;document.getElementById("steps").innerHTML=stl.slice(0,si).map((t,i)=>`<div class="sti"><b>Step ${i+1}</b> ${esc(t)}</div>`).join("");e.target.textContent=si<stl.length?"Next step ("+si+"/"+stl.length+")":"All steps shown";if(si>=stl.length)e.target.disabled=true};
  document.getElementById("ex").onclick=e=>{open=!open;why.innerHTML=open?full:`<b>${vd}</b>`;e.target.textContent=open?"Hide explanation":"Show explanation"};
  const g=document.getElementById("go");g.onclick=()=>{if(last)end();else{i++;show()}};g.focus();
 }
