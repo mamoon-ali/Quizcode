@@ -396,6 +396,41 @@ button.av:hover{transform:scale(1.1)}
 @keyframes twk{from{opacity:.35}to{opacity:1}}
 /* Santa hat on the logo */
 .xmas .brand::before{content:"";display:inline-block;width:22px;height:22px;margin-right:6px;vertical-align:-5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 24Q8 6 24 4Q22 14 28 24Z' fill='%23e5484d'/%3E%3Crect x='2' y='22' width='28' height='7' rx='3.5' fill='%23fff' stroke='%23c9b79a'/%3E%3Ccircle cx='25' cy='5' r='4' fill='%23fff' stroke='%23c9b79a'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Code Lab: editor colours like VS Code (dark = Dark+, light = Light+) and a terminal */
+.codecard{max-width:860px}
+:root{--ebg:#1e1e1e;--efg:#d4d4d4;--eln:#858585;--ek1:#c586c0;--ek2:#569cd6;--es:#ce9178;--en:#b5cea8;--ec:#6a9955;--ef:#dcdcaa;--ecl:#4ec9b0;--ev:#9cdcfe}
+:root[data-theme="light"]{--ebg:#fff;--efg:#1f1f1f;--eln:#237893;--ek1:#af00db;--ek2:#0000ff;--es:#a31515;--en:#098658;--ec:#008000;--ef:#795e26;--ecl:#267f99;--ev:#001080}
+.ed{border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--ebg);margin:10px 0}
+.edh{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:color-mix(in srgb,var(--ebg) 88%,#808080);border-bottom:1px solid var(--line);font:600 .8rem var(--mono);color:var(--efg)}
+.edt{border-bottom:2px solid var(--ek2);padding-bottom:2px}
+.edk{opacity:.55;font-weight:400}
+.edb{display:flex;height:min(52vh,340px)}
+.ln,.hl,.code{margin:0;border:0;border-radius:0;font:400 16px/1.55 var(--mono);padding:12px 0;tab-size:4;white-space:pre}
+.ln{flex:none;min-width:2.6em;padding:12px 10px 12px 12px;text-align:right;color:var(--eln);background:var(--ebg);overflow:hidden;user-select:none}
+.edw{position:relative;flex:1;min-width:0}
+.hl{position:absolute;inset:0;padding:12px;overflow:hidden;pointer-events:none;color:var(--efg);background:none}
+.code{position:relative;display:block;width:100%;height:100%;padding:12px;background:transparent;color:transparent;caret-color:var(--efg);resize:none;overflow:auto;outline:none}
+.code::selection{background:rgba(86,156,214,.45);color:transparent}
+.edw:focus-within{box-shadow:inset 0 0 0 2px var(--blue)}
+.hl .c{color:var(--ec);font-style:italic}
+.hl .s{color:var(--es)}
+.hl .n{color:var(--en)}
+.hl .k1{color:var(--ek1)}
+.hl .k2{color:var(--ek2)}
+.hl .f,.hl .d{color:var(--ef)}
+.hl .cl{color:var(--ecl)}
+.hl .v{color:var(--ev)}
+.tmh{margin-top:14px;padding:6px 12px;background:#252526;color:#ccc;font:700 .75rem var(--mono);letter-spacing:.08em;border-radius:10px 10px 0 0;border:2px solid var(--line);border-bottom:0}
+.tm{min-height:150px;max-height:340px;overflow:auto;padding:12px;background:#0c0c0c;color:#cccccc;font:400 15px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;border:2px solid var(--line);border-radius:0 0 10px 10px;margin-bottom:12px}
+.tm:empty::before{content:"Output appears here. Press Run.";color:#6b6b6b}
+.tm .e{color:#f14c4c}
+.tm .m{color:#7d7d7d}
+.tm .te{color:#3dc9b0}
+.tin{background:transparent;border:0;outline:0;color:#3dc9b0;font:inherit;padding:0;margin:0;caret-color:#fff;min-width:8ch}
+.codecard details{margin:6px 0}
+/* Home topic labels and the footer edition line */
+.chl{margin:14px 0 8px;color:var(--muted);font:600 .85rem var(--mono)}
+.ed26{flex-basis:100%;margin:0;color:var(--muted);font:.8rem var(--mono)}
 /* Turn animations off for people who prefer reduced motion */
 @media (prefers-reduced-motion:reduce){.fill{transition:none}#tp::after{animation:none}section[id^="pg-"]:not([hidden]),#app>*{animation:none}.sw .k{transition:none}}
 </style>
