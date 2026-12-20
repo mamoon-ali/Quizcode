@@ -339,7 +339,6 @@ button.av:hover{transform:scale(1.1)}
 :root.xmas[data-theme="light"]{--bg:#fffdf7;--surface:#fcf1e0;--ink:#2a1a14;--muted:#6b5a50;--blue:#b3261e;--yellow:#3fae6a;--c3:#946200;--line:#ead7bd}
 .xmas nav .sw{background:#0b1a14}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
-.xcount{margin:16px 0 0;color:var(--blue);font:700 .95rem var(--mono)}
 /* Santa (drawn as an SVG) flying across the Home page and dropping gifts (see santa() in the JavaScript) */
 #santa{position:fixed;top:12vh;left:0;z-index:44;pointer-events:none;animation:santa 11s linear forwards;will-change:transform}
 #santa svg{display:block;width:clamp(210px,38vw,360px);height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));animation:bob 1.4s ease-in-out infinite}
@@ -419,7 +418,6 @@ button.av:hover{transform:scale(1.1)}
 <h1>Learn Python in <em class="gt">45 seconds</em>.</h1>
 <p class="lead">Pick a topic, beat the timer and learn from clear explanations. A little practice every day makes you a better coder.</p>
 <div class="btns"><a class="btn alt" href="#quiz">Start quiz</a><a class="btn" href="#code">Code Lab</a></div>
-<p class="xcount" id="xcd" hidden></p>
 </div><div>
 <div class="term" aria-hidden="true"><div class="tb">python 3</div><pre id="tp"></pre></div>
 <div class="tipc"><b>Python tip of the day</b><p id="tip"></p></div>
@@ -920,7 +918,7 @@ const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEac
 document.querySelectorAll(".rv").forEach(el=>io?io.observe(el):el.classList.add("in"));
 // ===== GUEST PROFILE: avatar color comes from the ID (tri-color), level comes from quizzes played =====
 function pm(t){document.getElementById("pmsg").textContent=t}
-function updProf(){try{if(cIsDef(cin.value)){cin.value=cDef();cRender()}}catch(e){}const c=["var(--blue)","var(--yellow)","var(--c3)"][[...prof.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3],i=(prof.name.trim()[0]||"G").toUpperCase();document.querySelectorAll(".av").forEach(a=>{a.textContent=i;a.style.background=c});document.getElementById("pchip").title=prof.name;document.querySelector(".eyebrow").textContent=(xmasOn()?"Merry Christmas, ":"Welcome, ")+prof.name}
+function updProf(){try{if(cIsDef(cin.value)){cin.value=cDef();cRender()}}catch(e){}const c=["var(--blue)","var(--yellow)","var(--c3)"][[...prof.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3],i=(prof.name.trim()[0]||"G").toUpperCase();document.querySelectorAll(".av").forEach(a=>{a.textContent=i;a.style.background=c});document.getElementById("pchip").title=prof.name;document.querySelector(".eyebrow").textContent="Welcome, "+prof.name}
 function renderProfile(){updProf();bdDraw();const n=prof.n||0,tn=hist.reduce((a,x)=>a+x.n,0),avg=tn?Math.round(hist.reduce((a,x)=>a+x.s,0)/tn*100):0;
 document.getElementById("pname").value=prof.name;document.getElementById("phint").textContent=prof.nameAt&&Date.now()-prof.nameAt<14*864e5?"Next name change: "+new Date(prof.nameAt+14*864e5).toLocaleDateString():"You can change your name once every 14 days.";document.getElementById("pid").textContent=prof.id;document.getElementById("psince").textContent=new Date(prof.since).toLocaleDateString();const LS=[["Rookie",0],["Learner",5],["Coder",15],["Pro",30]];let li=0;LS.forEach((x,k)=>{if(n>=x[1])li=k});const nx=LS[li+1];document.getElementById("plv").textContent=LS[li][0];document.getElementById("plb").style.width=(nx?Math.round((n-LS[li][1])/(nx[1]-LS[li][1])*100):100)+"%";document.getElementById("plt").textContent=nx?(n-LS[li][1])+" of "+(nx[1]-LS[li][1])+" quizzes to reach "+nx[0]:"Top level reached";
 document.getElementById("pstats").innerHTML=`<div class="stat"><b>${n}</b>Quizzes played</div><div class="stat"><b>${avg}%</b>Average accuracy</div><div class="stat"><b>${best}%</b>Best score</div><div class="stat"><b>${Object.keys(topics).length}</b>Topics practiced</div>`}
@@ -956,7 +954,7 @@ document.getElementById("cfab").onclick=tgc;
 addEventListener("keydown",e=>{const c=document.getElementById("calc");if(c.hidden)return;if(e.key==="Escape"){tgc();document.getElementById("cfab").focus();return}if(!(c.contains(e.target)||e.target.id==="cfab"))return;const m={"*":"\u00D7","/":"\u00F7","Enter":"=","=":"=","Backspace":"\u232B","Delete":"C","c":"C","C":"C","+":"+","-":"-",".":".","%":"%"},k=/^\d$/.test(e.key)?e.key:m[e.key];if(k){e.preventDefault();calcKey(k)}});
 // ===== SETTINGS: applySet() puts the settings into effect, fillSet() shows them in the controls, ss() saves them =====
 function ss(){try{localStorage.setItem("qset",JSON.stringify(ST))}catch(e){}}
-function applySet(){const d=document.documentElement;T=ST.timer;d.classList.toggle("noanim",!ST.anim);d.style.fontSize=({small:"90%",normal:"100%",large:"112%"})[ST.size]||"100%";document.getElementById("cfab").hidden=!ST.calc;if(!ST.calc&&!document.getElementById("calc").hidden)tgc();document.getElementById("sS").dataset.n=T;d.classList.toggle("xmas",xmasOn());snow(xmasOn());santa(xmasOn()&&XS.p==="home");xmCount();const em=document.querySelector("em.gt");if(em)em.textContent=T?T+" seconds":"no time";updProf()}
+function applySet(){const d=document.documentElement;T=ST.timer;d.classList.toggle("noanim",!ST.anim);d.style.fontSize=({small:"90%",normal:"100%",large:"112%"})[ST.size]||"100%";document.getElementById("cfab").hidden=!ST.calc;if(!ST.calc&&!document.getElementById("calc").hidden)tgc();document.getElementById("sS").dataset.n=T;d.classList.toggle("xmas",xmasOn());snow(xmasOn());santa(xmasOn()&&XS.p==="home");const em=document.querySelector("em.gt");if(em)em.textContent=T?T+" seconds":"no time";updProf()}
 function fillSet(){document.getElementById("sti").value=ST.timer;document.getElementById("snq").value=ST.nq;document.getElementById("sau").checked=ST.auto;document.getElementById("sso").checked=ST.sound;document.getElementById("ssz").value=ST.size;document.getElementById("san").checked=ST.anim;document.getElementById("sxm").checked=ST.xmas;document.getElementById("scl").checked=ST.calc;document.getElementById("sth").value=document.documentElement.getAttribute("data-theme")||"dark"}
 // Short sound for right / wrong answers (only when Sound effects is on)
 function beep(ok){if(!ST.sound)return;try{const A=window.AudioContext||window.webkitAudioContext,c=beep.c||(beep.c=new A()),o=c.createOscillator(),g=c.createGain();o.frequency.value=ok?660:220;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+(ok?.15:.3))}catch(e){}}
@@ -1002,7 +1000,7 @@ c.toBlob(b=>{if(lastImg)URL.revokeObjectURL(lastImg);lastImg=URL.createObjectURL
 document.getElementById("imx").onclick=()=>{document.getElementById("imod").hidden=true};
 document.getElementById("imod").onclick=e=>{if(e.target.id==="imod")e.target.hidden=true};
 addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("imod").hidden=true});
-// ===== CHRISTMAS THEME: red, green and gold colours, snowfall, string lights, a Santa hat and a countdown. Only active from Dec 1 to Jan 31 (and can be switched off in Settings) =====
+// ===== CHRISTMAS THEME: red, green and gold colours, snowfall, string lights, and a Santa hat. Only active from Dec 1 to Jan 31 (and can be switched off in Settings) =====
 function xmasOn(){const d=new Date(),m=d.getMonth();return ST.xmas&&(m===11||m===0)}
 // Snowfall: flakes are drawn on a canvas. It stops when the theme or the animations are switched off
 function snow(on){const c=document.getElementById("snow");if(!on||!ST.anim||matchMedia("(prefers-reduced-motion:reduce)").matches){cancelAnimationFrame(XS.raf);XS.raf=0;c.hidden=true;return}
@@ -1022,8 +1020,6 @@ clearInterval(c.gi);c.gi=setInterval(()=>{const r=s.getBoundingClientRect(),x=r.
 setTimeout(()=>{clearInterval(c.gi);s.remove()},11500)}
 c.st=setTimeout(fly,22000)};
 c.st=setTimeout(fly,2500)}
-// "12 days to Christmas" on the Home page
-function xmCount(){const e=document.getElementById("xcd");e.hidden=!xmasOn();if(e.hidden)return;const n=new Date(),m=n.getMonth(),dd=Math.round((new Date(n.getFullYear(),11,25)-new Date(n.getFullYear(),m,n.getDate()))/864e5);e.textContent=m===0?"Happy New Year!":dd>1?dd+" days to Christmas":dd===1?"1 day to Christmas":dd===0?"Merry Christmas!":"Merry Christmas week!"}
 // ===== BADGES: each badge = [id, name, how to get it, icon, test]. chk() gives new badges and shows a message. Earned badges are saved in prof.bd =====
 function toast(t){const e=document.getElementById("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{e.hidden=true},4200)}
 function chk(silent){try{prof.bd=prof.bd||{};const n=[];BADGES.forEach(b=>{if(!prof.bd[b[0]]&&b[4]()){prof.bd[b[0]]=Date.now();n.push(b[3]+" "+b[1])}});if(n.length){sv();if(!silent)toast("Badge unlocked: "+n.join(", "))}}catch(e){}}
@@ -1099,7 +1095,7 @@ const cin=document.getElementById("cin"),chh=document.getElementById("chh"),cln=
 function cDef(){return"print("+JSON.stringify("Hello "+prof.name)+")\n"}
 // Is this still the untouched starting program (for any name)?
 function cIsDef(c){return/^print\("Hello .*"\)\s*$/.test(c)}
-const CEX=[["Hello (my name)",cDef()],["Input",'name = input("Your name: ")\nage = int(input("Your age: "))\nprint("Hello", name)\nprint("Next year you will be", age + 1)\n'],["Loop",'for i in range(1, 6):\n    print("Number", i)\n'],["Function",'def square(n):\n    return n * n\n\nfor x in [2, 3, 4]:\n    print(x, "squared is", square(x))\n'],["List comprehension",'nums = [1, 2, 3, 4, 5]\nevens = [n for n in nums if n % 2 == 0]\nprint("Even numbers:", evens)\n'],["Class",'class Dog:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return self.name + " says woof!"\n\nprint(Dog("Rex").speak())\n'],["Dictionary",'marks = {"Asha": 90, "Ravi": 82}\nfor name, m in marks.items():\n    print(name, "scored", m)\n'],["Christmas tree",'height = 6\nfor i in range(height):\n    print(" " * (height - i - 1) + "*" * (2 * i + 1))\nprint(" " * (height - 1) + "|")\nprint("Merry Christmas!")\n'],["Guess the number",'import random\nsecret = random.randint(1, 10)\nwhile True:\n    g = int(input("Guess (1-10): "))\n    if g == secret:\n        print("Correct!")\n        break\n    print("Too low" if g < secret else "Too high")\n']];
+const CEX=[["Hello (my name)",cDef()],["Input",'name = input("Your name: ")\nage = int(input("Your age: "))\nprint("Hello", name)\nprint("Next year you will be", age + 1)\n'],["Loop",'for i in range(1, 6):\n    print("Number", i)\n'],["Function",'def square(n):\n    return n * n\n\nfor x in [2, 3, 4]:\n    print(x, "squared is", square(x))\n'],["List comprehension",'nums = [1, 2, 3, 4, 5]\nevens = [n for n in nums if n % 2 == 0]\nprint("Even numbers:", evens)\n'],["Class",'class Dog:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return self.name + " says woof!"\n\nprint(Dog("Rex").speak())\n'],["Dictionary",'marks = {"Asha": 90, "Ravi": 82}\nfor name, m in marks.items():\n    print(name, "scored", m)\n'],["Christmas tree",'height = 6\nfor i in range(height):\n    print(" " * (height - i - 1) + "*" * (2 * i + 1))\nprint(" " * (height - 1) + "|")\n'],["Guess the number",'import random\nsecret = random.randint(1, 10)\nwhile True:\n    g = int(input("Guess (1-10): "))\n    if g == secret:\n        print("Correct!")\n        break\n    print("Too low" if g < secret else "Too high")\n']];
 // Redraw the colours and the line numbers, and keep them lined up with the text
 function cRender(){chh.innerHTML=hlPy(cin.value)+"\n";const n=cin.value.split("\n").length;cln.textContent=Array.from({length:n},(_,i)=>i+1).join("\n");cScroll()}
 function cScroll(){chh.scrollTop=cln.scrollTop=cin.scrollTop;chh.scrollLeft=cin.scrollLeft}
