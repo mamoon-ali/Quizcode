@@ -339,6 +339,13 @@ button.av:hover{transform:scale(1.1)}
 :root.xmas[data-theme="light"]{--bg:#fffdf7;--surface:#fcf1e0;--ink:#2a1a14;--muted:#6b5a50;--blue:#b3261e;--yellow:#3fae6a;--c3:#946200;--line:#ead7bd}
 .xmas nav .sw{background:#0b1a14}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+/* ===== NEW YEAR THEME (class "ny" on the page). Dark = midnight purple, light = soft cream. Pink buttons, gold accents, fireworks ===== */
+:root.ny{--bg:#0a0a1f;--surface:#14122e;--ink:#f5f0ff;--muted:#aaa6cf;--blue:#ffd166;--yellow:#ff5fa2;--c3:#7ae7ff;--line:#2b2760}
+:root.ny[data-theme="light"]{--bg:#fffdf5;--surface:#f6efff;--ink:#1d1630;--muted:#5d5575;--blue:#6a2fc0;--yellow:#ffc233;--c3:#c2185b;--line:#e4d9f5}
+.ny nav .sw{background:#0a0a1f}
+#fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+/* Party hat on the logo */
+.ny .brand::before{content:"";display:inline-block;width:22px;height:22px;margin-right:6px;vertical-align:-5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4L6 29h20z' fill='%23ff5fa2'/%3E%3Cpath d='M12 15l10 4M9.5 22l14 5' stroke='%23ffd166' stroke-width='3'/%3E%3Ccircle cx='16' cy='4' r='3' fill='%237ae7ff'/%3E%3C/svg%3E") center/contain no-repeat}
 /* Santa (drawn as an SVG) flying across the Home page and dropping gifts (see santa() in the JavaScript) */
 #santa{position:fixed;top:12vh;left:0;z-index:44;pointer-events:none;animation:santa 11s linear forwards;will-change:transform}
 #santa svg{display:block;width:clamp(210px,38vw,360px);height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));animation:bob 1.4s ease-in-out infinite}
@@ -354,6 +361,8 @@ button.av:hover{transform:scale(1.1)}
 /* String lights under the top bar (two rows of bulbs that twinkle one after the other) */
 .xmas .top::before,.xmas .top::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;pointer-events:none;background:radial-gradient(circle at 12px 6px,#e5484d 4px,transparent 5px),radial-gradient(circle at 36px 8px,#f2c14e 4px,transparent 5px),radial-gradient(circle at 60px 6px,#3fae6a 4px,transparent 5px),radial-gradient(circle at 84px 8px,#4aa3df 4px,transparent 5px);background-size:96px 12px;background-repeat:repeat-x;animation:twk 1.6s ease-in-out infinite alternate}
 .xmas .top::before{background-position:48px 0;animation-delay:.8s}
+.ny .top::before,.ny .top::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;pointer-events:none;background:radial-gradient(circle at 12px 6px,#ff5fa2 4px,transparent 5px),radial-gradient(circle at 36px 8px,#ffd166 4px,transparent 5px),radial-gradient(circle at 60px 6px,#7ae7ff 4px,transparent 5px),radial-gradient(circle at 84px 8px,#b388ff 4px,transparent 5px);background-size:96px 12px;background-repeat:repeat-x;animation:twk 1.6s ease-in-out infinite alternate}
+.ny .top::before{background-position:48px 0;animation-delay:.8s}
 @keyframes twk{from{opacity:.35}to{opacity:1}}
 /* Santa hat on the logo */
 .xmas .brand::before{content:"";display:inline-block;width:22px;height:22px;margin-right:6px;vertical-align:-5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 24Q8 6 24 4Q22 14 28 24Z' fill='%23e5484d'/%3E%3Crect x='2' y='22' width='28' height='7' rx='3.5' fill='%23fff' stroke='%23c9b79a'/%3E%3Ccircle cx='25' cy='5' r='4' fill='%23fff' stroke='%23c9b79a'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -512,7 +521,7 @@ button.av:hover{transform:scale(1.1)}
 <label class="srow">Theme<select id="sth"><option value="dark">Dark</option><option value="light">Light</option></select></label>
 <label class="srow">Text size<select id="ssz"><option value="small">Small</option><option value="normal">Normal</option><option value="large">Large</option></select></label>
 <label class="srow">Animations<input type="checkbox" id="san"></label>
-<label class="srow">Christmas theme (Dec 1 to Jan 31)<input type="checkbox" id="sxm"></label>
+<label class="srow">Festive themes (Christmas, New Year)<input type="checkbox" id="sxm"></label>
 <label class="srow">Show calculator button<input type="checkbox" id="scl"></label></div>
 <div class="blk rv"><h2>Data</h2>
 <p>Your settings, progress and guest profile are saved only in this browser.</p>
@@ -603,6 +612,7 @@ button.av:hover{transform:scale(1.1)}
 <div class="mod" id="imod" hidden role="dialog" aria-modal="true" aria-label="Share image"><div class="mbox"><button class="mx" id="imx" type="button" aria-label="Close">×</button><img id="iprev" alt="Your score card"><div class="btns"><a class="btn alt" id="idl" download="quizcode-score.png">Download image</a><button class="btn" id="ish" type="button" hidden>Share</button></div><p><small>Post it on your Instagram story and tag us!</small></p></div></div>
 <div id="toast" role="status" hidden></div>
 <canvas id="snow" hidden aria-hidden="true"></canvas>
+<canvas id="fw" hidden aria-hidden="true"></canvas>
 <!-- CALCULATOR: floating button (bottom right) + panel. Logic is in the JS functions calcKey(), cmp(), cdisp() -->
 <button class="fab" id="cfab" type="button" aria-expanded="false" aria-controls="calc" aria-label="Open calculator"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></button>
 <div class="calc" id="calc" hidden role="dialog" aria-label="Calculator"><div class="cd"><small id="cprev"></small><span id="cval">0</span></div><div class="ckeys" id="ckeys"></div></div>
@@ -830,7 +840,7 @@ function pick(k){
 function end(){
  const R=sub==="math"?["Math Newbie","Number Cruncher","Problem Solver","Math Whiz","Math Ninja","Math Legend"]:["Python Newbie","Script Kiddie","Code Learner","Pythonista","Python Ninja","Python Legend"];const N=Q.length,pc=Math.round(score/N*100),rk=R[Math.round(score/N*5)];
  const msg=pc===100?"Perfect score! Show it off on your story.":pc>=60? `Solid. You know your ${sub==="math"?"maths":"Python"}.`:"Good start. Keep practicing.";
- if(pc>best)best=pc;hist.push({s:score,n:N,t:tp,l:lv,u:sub,d:Date.now(),r:RV.slice()});hist=hist.slice(-50);prof.n=(prof.n||0)+1;if(xmasOn())prof.xp=(prof.xp||0)+1;const wasDaily=dailyOn;if(dailyOn){const td=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString();if(prof.dd!==td){prof.ds=prof.dd===y?(prof.ds||0)+1:1;prof.dd=td}dailyOn=false}sv();chk();
+ if(pc>best)best=pc;hist.push({s:score,n:N,t:tp,l:lv,u:sub,d:Date.now(),r:RV.slice()});hist=hist.slice(-50);prof.n=(prof.n||0)+1;if(season())prof.xp=(prof.xp||0)+1;const wasDaily=dailyOn;if(dailyOn){const td=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString();if(prof.dd!==td){prof.ds=prof.dd===y?(prof.ds||0)+1:1;prof.dd=td}dailyOn=false}sv();chk();
  upd();if(pc===100)boom();
  app.innerHTML=`<div class="res"><p>Your score</p><b>${score}/${Q.length}</b><p class="rk">${rk}</p><p>${msg}</p><button class="btn" id="re">Play again</button> <button class="btn alt" id="shr">Share score</button> <button class="btn" id="shi" type="button">Share image</button></div>`;
  document.getElementById("re").onclick=newRound;
@@ -847,14 +857,14 @@ const BADGES=[
 ["both","Both worlds","Play a Python and a Maths quiz","\uD83E\uDDE0",()=>hist.some(h=>h.u==="math")&&hist.some(h=>h.u!=="math")],
 ["d3","3-day streak","Finish the Daily Challenge 3 days in a row","\uD83D\uDCC5",()=>(prof.ds||0)>=3],
 ["d7","Week warrior","Finish the Daily Challenge 7 days in a row","\uD83C\uDFC6",()=>(prof.ds||0)>=7],
-["xmas","Festive player","Finish a quiz in the Christmas season","\uD83C\uDF84",()=>(prof.xp||0)>=1],
+["xmas","Festive player","Finish a quiz during Christmas or New Year","\uD83C\uDF84",()=>(prof.xp||0)>=1],
 ["code","Code runner","Run a Python program in the Code Lab","\uD83D\uDCBB",()=>(prof.cr||0)>=1]];
 // Page switcher: reads the URL hash and shows only that page. The quiz resets to the start screen when you leave it
 function route(){if(ST.anim&&document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.startViewTransition(routeNow);else routeNow()}
 function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile","maths","settings","code"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="settings")fillSet();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p==="quiz"&&sub!=="py")setSub("py");if(p==="maths"&&sub!=="math")setSub("math");if(p!=="quiz"&&p!=="maths")showStart();if(p!=="code")try{cStop()}catch(e){}if(p==="home"){document.querySelectorAll(".stat b").forEach(countUp);updDaily()}XS.p=p;santa(xmasOn()&&p==="home");scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 // Confetti animation for a perfect score
-function boom(){if(!ST.anim||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=xmasOn()?["#e5484d","#3fae6a","#f2c14e"]:["#7cc4f0","#52b4ea","#f08a6b"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+function boom(){if(!ST.anim||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=xmasOn()?["#e5484d","#3fae6a","#f2c14e"]:nyOn()?["#ff5fa2","#ffd166","#7ae7ff"]:["#7cc4f0","#52b4ea","#f08a6b"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
 // Python tips: one tip is chosen by the day number, so it changes daily
 const TIPS=["Use enumerate() to get the index and the value in a loop.","f-strings make formatting easy: f'Hi {name}'.","List comprehension: [x * 2 for x in nums] builds a list in one line.","zip() lets you loop over two lists together.","set() removes duplicates from a list.","Use with open(...) so the file closes automatically.","dict.get(key, default) avoids a KeyError."];
 document.getElementById("tip").textContent=TIPS[Math.floor(Date.now()/864e5)%TIPS.length];
@@ -954,7 +964,7 @@ document.getElementById("cfab").onclick=tgc;
 addEventListener("keydown",e=>{const c=document.getElementById("calc");if(c.hidden)return;if(e.key==="Escape"){tgc();document.getElementById("cfab").focus();return}if(!(c.contains(e.target)||e.target.id==="cfab"))return;const m={"*":"\u00D7","/":"\u00F7","Enter":"=","=":"=","Backspace":"\u232B","Delete":"C","c":"C","C":"C","+":"+","-":"-",".":".","%":"%"},k=/^\d$/.test(e.key)?e.key:m[e.key];if(k){e.preventDefault();calcKey(k)}});
 // ===== SETTINGS: applySet() puts the settings into effect, fillSet() shows them in the controls, ss() saves them =====
 function ss(){try{localStorage.setItem("qset",JSON.stringify(ST))}catch(e){}}
-function applySet(){const d=document.documentElement;T=ST.timer;d.classList.toggle("noanim",!ST.anim);d.style.fontSize=({small:"90%",normal:"100%",large:"112%"})[ST.size]||"100%";document.getElementById("cfab").hidden=!ST.calc;if(!ST.calc&&!document.getElementById("calc").hidden)tgc();document.getElementById("sS").dataset.n=T;d.classList.toggle("xmas",xmasOn());snow(xmasOn());santa(xmasOn()&&XS.p==="home");const em=document.querySelector("em.gt");if(em)em.textContent=T?T+" seconds":"no time";updProf()}
+function applySet(){const d=document.documentElement;T=ST.timer;d.classList.toggle("noanim",!ST.anim);d.style.fontSize=({small:"90%",normal:"100%",large:"112%"})[ST.size]||"100%";document.getElementById("cfab").hidden=!ST.calc;if(!ST.calc&&!document.getElementById("calc").hidden)tgc();document.getElementById("sS").dataset.n=T;d.classList.toggle("xmas",xmasOn());d.classList.toggle("ny",nyOn());snow(xmasOn());fireworks(nyOn());santa(xmasOn()&&XS.p==="home");const em=document.querySelector("em.gt");if(em)em.textContent=T?T+" seconds":"no time";updProf()}
 function fillSet(){document.getElementById("sti").value=ST.timer;document.getElementById("snq").value=ST.nq;document.getElementById("sau").checked=ST.auto;document.getElementById("sso").checked=ST.sound;document.getElementById("ssz").value=ST.size;document.getElementById("san").checked=ST.anim;document.getElementById("sxm").checked=ST.xmas;document.getElementById("scl").checked=ST.calc;document.getElementById("sth").value=document.documentElement.getAttribute("data-theme")||"dark"}
 // Short sound for right / wrong answers (only when Sound effects is on)
 function beep(ok){if(!ST.sound)return;try{const A=window.AudioContext||window.webkitAudioContext,c=beep.c||(beep.c=new A()),o=c.createOscillator(),g=c.createGain();o.frequency.value=ok?660:220;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+(ok?.15:.3))}catch(e){}}
@@ -979,9 +989,9 @@ document.getElementById("dbtn").onclick=()=>{setSub("py");dailyOn=true;newRound(
 updDaily();
 // ===== SHARE IMAGE: draws a 1080 x 1920 story card on a canvas, shows a preview, and lets you download or share it =====
 let lastImg=null;
-async function shareCard(o){try{await document.fonts.ready}catch(e){}const xm=xmasOn(),A1=xm?"#f2c14e":"#7cc4f0",A2=xm?"#e5484d":"#f08a6b",A3=xm?"#f6d77a":"#52b4ea";
+async function shareCard(o){try{await document.fonts.ready}catch(e){}const xm=xmasOn(),ny=nyOn(),A1=xm?"#f2c14e":ny?"#ffd166":"#7cc4f0",A2=xm?"#e5484d":ny?"#ff5fa2":"#f08a6b",A3=xm?"#f6d77a":ny?"#7ae7ff":"#52b4ea";
 const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d"),SANS='"Bricolage Grotesque",system-ui,sans-serif',MONO='"JetBrains Mono",ui-monospace,monospace',rr=(a,b,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)};
-const g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,xm?"#0a1a12":"#0b1220");g.addColorStop(1,xm?"#14382a":"#17294a");x.fillStyle=g;x.fillRect(0,0,1080,1920);
+const g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,xm?"#0a1a12":ny?"#0a0a1f":"#0b1220");g.addColorStop(1,xm?"#14382a":ny?"#2a1450":"#17294a");x.fillStyle=g;x.fillRect(0,0,1080,1920);
 const glow=(cx,cy,r,col)=>{const q=x.createRadialGradient(cx,cy,0,cx,cy,r);q.addColorStop(0,col);q.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=q;x.fillRect(cx-r,cy-r,2*r,2*r)};glow(920,260,620,A1+"4d");glow(100,1660,560,A2+"38");
 // brand
 x.textBaseline="alphabetic";x.textAlign="left";x.font="700 70px "+MONO;const w1=x.measureText("quizcode").width,w2=x.measureText(".py").width,x0=540-(w1+w2)/2;x.fillStyle="#e9eef7";x.fillText("quizcode",x0,210);x.fillStyle=A1;x.fillText(".py",x0+w1,210);
@@ -1000,13 +1010,26 @@ c.toBlob(b=>{if(lastImg)URL.revokeObjectURL(lastImg);lastImg=URL.createObjectURL
 document.getElementById("imx").onclick=()=>{document.getElementById("imod").hidden=true};
 document.getElementById("imod").onclick=e=>{if(e.target.id==="imod")e.target.hidden=true};
 addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("imod").hidden=true});
-// ===== CHRISTMAS THEME: red, green and gold colours, snowfall, string lights, and a Santa hat. Only active from Dec 1 to Jan 31 (and can be switched off in Settings) =====
-function xmasOn(){const d=new Date(),m=d.getMonth();return ST.xmas&&(m===11||m===0)}
+// ===== CHRISTMAS THEME: red, green and gold colours, snowfall, string lights, and a Santa hat. Only active from Dec 20 to Dec 30 (and can be switched off in Settings). The New Year theme (fireworks) runs from Dec 31 to Jan 7 =====
+// Season: Christmas theme from 20 to 30 December, New Year theme from 31 December to 7 January. Change the dates here
+function season(){if(!ST.xmas)return"";const d=new Date(),m=d.getMonth(),n=d.getDate();if(m===11&&n>=20&&n<=30)return"xmas";if((m===11&&n===31)||(m===0&&n<=7))return"ny";return""}
+function xmasOn(){return season()==="xmas"}
+function nyOn(){return season()==="ny"}
 // Snowfall: flakes are drawn on a canvas. It stops when the theme or the animations are switched off
 function snow(on){const c=document.getElementById("snow");if(!on||!ST.anim||matchMedia("(prefers-reduced-motion:reduce)").matches){cancelAnimationFrame(XS.raf);XS.raf=0;c.hidden=true;return}
 if(XS.raf)return;c.hidden=false;const x=c.getContext("2d"),F=[];let W,H;const rs=()=>{c.width=innerWidth;c.height=innerHeight};rs();if(!XS.sized){XS.sized=true;addEventListener("resize",()=>{if(XS.raf)rs()})}W=c.width;H=c.height;
 const n=innerWidth<700?40:80;for(let i=0;i<n;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.5,v:.4+Math.random()*1.1,s:Math.random()*6.28});
 (function f(){W=c.width;H=c.height;x.clearRect(0,0,W,H);x.fillStyle=document.documentElement.dataset.theme==="light"?"rgba(110,150,185,.7)":"rgba(255,255,255,.85)";x.beginPath();for(const p of F){p.s+=.01;p.y+=p.v;p.x+=Math.sin(p.s)*.5;if(p.y>H+5){p.y=-5;p.x=Math.random()*W}x.moveTo(p.x+p.r,p.y);x.arc(p.x,p.y,p.r,0,6.3)}x.fill();XS.raf=requestAnimationFrame(f)})()}
+// Fireworks for the New Year theme: rockets rise and burst into coloured sparks. Stops when the theme or the animations are switched off
+function fireworks(on){const c=document.getElementById("fw");
+if(!on||!ST.anim||matchMedia("(prefers-reduced-motion:reduce)").matches){cancelAnimationFrame(XS.fr);XS.fr=0;c.hidden=true;return}
+if(XS.fr)return;c.hidden=false;const x=c.getContext("2d"),R=[],P=[],COL=["#ffd166","#ff5fa2","#7ae7ff","#b388ff","#ffffff","#7dff9b"],pick=()=>COL[Math.floor(Math.random()*COL.length)],N=innerWidth<700?30:46;let W,H,last=0;
+const rs=()=>{c.width=innerWidth;c.height=innerHeight};rs();if(!XS.fsized){XS.fsized=true;addEventListener("resize",()=>{if(XS.fr)rs()})}
+(function f(t){W=c.width;H=c.height;x.clearRect(0,0,W,H);
+if(t-last>1100){last=t;R.push({x:W*(.15+Math.random()*.7),y:H,ty:H*(.12+Math.random()*.33),v:H/90*(1+Math.random()*.3),col:pick()})}
+for(let i=R.length-1;i>=0;i--){const r=R[i];r.y-=r.v;x.fillStyle="#fff";x.fillRect(r.x-1,r.y,2,10);if(r.y<=r.ty){for(let k=0;k<N;k++){const a=Math.PI*2*k/N,v=1.2+Math.random()*3.2;P.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,col:Math.random()<.3?pick():r.col})}R.splice(i,1)}}
+for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.l-=.013;if(p.l<=0){P.splice(i,1);continue}x.globalAlpha=p.l;x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,2,0,6.3);x.fill()}
+x.globalAlpha=1;XS.fr=requestAnimationFrame(f)})(0)}
 // Santa flies across the top of the HOME page every 22 seconds and throws gifts down. Runs only in the Christmas season, only on Home, and only when animations are on
 const SANTA_SVG=`<svg viewBox="0 0 360 130" xmlns="http://www.w3.org/2000/svg"><defs><g id="sd-r"><path d="M28 46L14 58M33 47L23 61M56 46L69 56M60 44L74 51" stroke="#7c5329" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="68" cy="33" r="4" fill="#fff"/><ellipse cx="42" cy="38" rx="25" ry="12" fill="#9a6a3a"/><path d="M16 31L25 28L17 13L9 17Z" fill="#9a6a3a"/><circle cx="11" cy="19" r="8" fill="#a97843"/><ellipse cx="4" cy="23" rx="5" ry="4" fill="#7c5329"/><circle cx="10" cy="17" r="1.3" fill="#222"/><path d="M12 12L13 2M13 6L8 4M13 4L18 1M16 13L21 4M21 7L26 6" stroke="#6b4423" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M26 29Q42 25 58 31" stroke="#e5484d" stroke-width="3" fill="none"/></g></defs><path d="M74 62L116 66M166 66L205 72" stroke="#f2c14e" stroke-width="1.6" fill="none"/><g transform="translate(100 30) scale(.95)"><use href="#sd-r" class="sd-rd" style="animation-delay:-.25s"/></g><g transform="translate(6 24)"><use href="#sd-r" class="sd-rd"/><circle cx="-1" cy="23" r="7" fill="#ff3b3b" opacity=".3" class="sd-nose"/><circle cx="-1" cy="23" r="3.6" fill="#ff3b3b"/></g><path d="M300 70Q296 40 320 34Q344 40 340 70Z" fill="#b9822f"/><path d="M310 38Q320 44 330 38" stroke="#e5484d" stroke-width="3" fill="none"/><rect x="302" y="26" width="14" height="14" fill="#3fae6a"/><rect x="308" y="26" width="3" height="14" fill="#fff"/><rect x="322" y="22" width="14" height="14" fill="#4aa3df"/><rect x="328" y="22" width="3" height="14" fill="#f2c14e"/><path d="M205 68L335 68Q338 98 312 104L232 104Q208 100 205 68Z" fill="#d62839"/><path d="M208 80L333 80" stroke="#f2c14e" stroke-width="3"/><path d="M205 68Q194 62 198 52" stroke="#f2c14e" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M230 104V112M310 104V112" stroke="#f2c14e" stroke-width="3"/><path d="M196 117Q200 112 215 112L330 112Q346 112 347 102" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M240 72Q240 42 262 42Q284 42 284 72Z" fill="#e5484d"/><rect x="240" y="60" width="44" height="5" fill="#222"/><rect x="258" y="59" width="8" height="7" fill="#f2c14e"/><path d="M248 52L222 58" stroke="#e5484d" stroke-width="7" stroke-linecap="round"/><circle cx="219" cy="58" r="4.5" fill="#f5c9a0"/><path d="M219 56Q150 50 70 58" stroke="#f2c14e" stroke-width="1" fill="none"/><circle cx="262" cy="31" r="11" fill="#f5c9a0"/><path d="M251 31Q252 52 262 52Q272 52 273 31Q262 40 251 31Z" fill="#fff"/><circle cx="258" cy="28" r="1.1" fill="#222"/><circle cx="266" cy="28" r="1.1" fill="#222"/><circle cx="262" cy="32" r="2" fill="#e8a08a"/><path d="M250 25Q252 6 274 8L275 25Z" fill="#e5484d"/><circle cx="276" cy="9" r="4.5" fill="#fff"/><rect x="248" y="21" width="28" height="7" rx="3.5" fill="#fff"/></svg>`;
 const GIFT_COL=[["#e5484d","#f2c14e"],["#3fae6a","#ffffff"],["#4aa3df","#f2c14e"],["#f2c14e","#e5484d"],["#9b59d0","#ffffff"]];
