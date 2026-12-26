@@ -236,6 +236,25 @@ main{padding-bottom:96px}
 .mk p{margin:6px 0;max-width:none}
 .mk .no{color:var(--bad)}
 .mk .yes{color:var(--ok)}
+/* Problems page */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:8px}
+.pcd{display:grid;gap:4px;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .25s,transform .25s}
+.pcd:hover{border-color:var(--blue);transform:translateY(-3px)}
+.pcd:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pcd.ok{border-color:var(--ok)}
+.pcd span{font:600 .85rem var(--mono);color:var(--muted)}
+.pcd.ok span{color:var(--ok)}
+.pcd small{color:var(--muted)}
+.pio{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pio pre{margin:4px 0 0}
+.pio small{color:var(--muted)}
+#pg-problems .blk h4{margin:14px 0 4px}
+#pg-problems .yes{color:var(--ok)}
+#pg-problems .no{color:var(--bad)}
+.ptl{list-style:none;padding:0;margin:8px 0}
+.ptl li{margin:8px 0}
+.ptl pre{margin:6px 0;font-size:.9rem}
+#pres{margin-top:14px}
 /* Level progress bar on the profile page */
 .lvbar{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px;width:min(320px,100%)}
 .lvbar div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--yellow));border-radius:9px;transition:width .8s cubic-bezier(.22,1,.36,1)}
@@ -412,7 +431,7 @@ button.av:hover{transform:scale(1.1)}
 <!-- Order: logo, page list, settings, theme toggle, account icon (right), menu button (phones only) -->
 <a class="brand" href="#home">quizcode<span>.py</span></a>
 <div class="tabs" id="tabs">
-<div class="tg"><span class="th">Learn</span><a href="#home" data-p="home">Home</a><a href="#quiz" data-p="quiz">Python</a><a href="#maths" data-p="maths">Maths</a><a href="#code" data-p="code">Code</a></div>
+<div class="tg"><span class="th">Learn</span><a href="#home" data-p="home">Home</a><a href="#quiz" data-p="quiz">Python</a><a href="#maths" data-p="maths">Maths</a><a href="#code" data-p="code">Code</a><a href="#problems" data-p="problems">Problems</a></div>
 <div class="tg"><span class="th">You</span><a href="#progress" data-p="progress">Progress</a></div>
 <div class="tg"><span class="th">Community</span><a href="#submit" data-p="submit">Submit</a></div>
 </div>
@@ -435,6 +454,7 @@ button.av:hover{transform:scale(1.1)}
 <div class="stats4"><div class="stat rv"><b id="sQ">110</b>Questions</div><div class="stat rv"><b id="sT">12</b>Topics</div><div class="stat rv"><b id="sL">3</b>Levels</div><div class="stat rv"><b id="sS">45</b>Seconds per question</div></div>
 <div class="cta rv"><div><h2>Daily Challenge</h2><p id="dtxt">5 Python questions, the same for everyone today.</p></div><a class="btn alt" id="dbtn" href="#quiz">Play today’s challenge</a></div>
 <div class="cta rv"><div><h2>Python Code Lab</h2><p>Write and run Python right in your browser. It starts with print("Hello user").</p></div><a class="btn alt" href="#code">Open Code Lab</a></div>
+<div class="cta rv"><div><h2>Coding Problems</h2><p>Write your own code, pass all the test cases and earn points.</p></div><a class="btn alt" href="#problems">Solve problems</a></div>
 <h2 class="sec">Jump to a topic</h2>
 <p class="chl">Python</p><div class="chipsrow" id="tchips"></div>
 <p class="chl">Maths</p><div class="chipsrow" id="mchips"></div>
@@ -451,6 +471,7 @@ button.av:hover{transform:scale(1.1)}
 <li>Python and Maths quizzes with levels, topics, timers and step by step explanations</li>
 <li>A Daily Challenge, progress with full quiz history, mistakes list and badges</li>
 <li>A Python Code Lab with colours and a terminal</li>
+<li>Coding Problems: write your own code, pass the test cases and earn points</li>
 </ul></div>
 <div class="blk rv"><h2>Who it’s for</h2><p>Beginners and students learning Python, and anyone who wants quick daily practice for exams or interviews.</p></div>
 <div class="blk rv"><h2>Join us</h2><p>Follow the page on Instagram and join the Telegram channel using the buttons below. Share your score in the comments.</p></div>
@@ -483,7 +504,7 @@ button.av:hover{transform:scale(1.1)}
 <li>Your scores, quiz history (questions and your answers), progress and theme choice are saved only in your own browser. We cannot see them. Clearing your browser data or using Reset progress removes them.</li>
 <li>If you use the Submit or Feedback form, the details you type (name, handle, email, message) are sent to us through Formspree. We use them only to review your quiz or feedback.</li>
 <li>Vercel (hosting), Formspree (forms), and Google Fonts (fonts) may process basic technical data, such as your IP address, under their own policies.</li>
-<li>The Code Lab downloads Python from jsDelivr. Your code runs in your own browser and is not sent to us.</li>
+<li>The Code Lab and the Problems page download Python from jsDelivr. Your code runs in your own browser and is not sent to us. Your problem points and saved solutions stay in your browser too.</li>
 <li>We do not sell your data and we do not show ads.</li></ul></div>
 <div class="blk rv"><h2>Terms of Use</h2><ul>
 <li>quizcode.py is made for learning and practice. We try to keep every question and explanation correct, but we cannot promise there are no mistakes. Please tell us if you find one.</li>
@@ -528,6 +549,13 @@ button.av:hover{transform:scale(1.1)}
 <div class="btns"><button class="btn" id="srs" type="button">Reset settings</button><button class="btn" id="sda" type="button">Delete all my data</button></div>
 <p id="smsg" role="status"></p></div>
 </div>
+</section>
+
+<!-- PROBLEMS PAGE: a list of coding problems. The user writes Python, presses Submit, and the code is run on every test case (Python runs in the browser, same as the Code Lab). All tests passed = points (once per problem). Data is in PROBS, logic is in the PROBLEMS block of the JavaScript -->
+<section id="pg-problems" hidden>
+<h1 class="ph">Coding <em class="gt">Problems</em></h1>
+<p class="lead">Write the code yourself. Pass every test case to earn points.</p>
+<div id="pbody2"></div>
 </section>
 
 <!-- CODE LAB PAGE: a Python editor with colours (like VS Code) and a terminal. It runs real Python (Pyodide) inside your browser. The logic is in the CODE LAB block of the JavaScript -->
@@ -848,6 +876,26 @@ function end(){
 
  document.getElementById("shr").onclick=async e=>{const tx=`I scored ${score}/${N} on quizcode.py and got the rank ${rk}! Can you beat me? ${location.origin}/#${sub==="math"?"maths":"quiz"}`;try{if(navigator.share)await navigator.share({text:tx});else{await navigator.clipboard.writeText(tx);e.target.textContent="Copied!"}}catch(_){}};
 }
+// ===== PROBLEMS DATA. id, t=title, l=level, p=points, d=statement, inf/outf=input and output format, st=starting code, tests=[{i:input, o:expected output, s:1 means it is shown as an example}]. Add new problems here =====
+const PROBS=[
+{"id": "sum2", "t": "Sum of Two Numbers", "l": "Easy", "p": 10, "d": "Read two integers and print their sum.", "inf": "Two lines: the first integer, then the second integer.", "outf": "One integer: the sum.", "st": "a = int(input())\nb = int(input())\n\n# print the sum below\n", "tests": [{"i": "3\n5", "o": "8", "s": 1}, {"i": "-4\n10", "o": "6", "s": 1}, {"i": "0\n0", "o": "0"}, {"i": "100\n250", "o": "350"}, {"i": "-7\n-8", "o": "-15"}, {"i": "123456\n654321", "o": "777777"}]},
+{"id": "evenodd", "t": "Even or Odd", "l": "Easy", "p": 10, "d": "Read an integer. Print Even if it is even, otherwise print Odd.", "inf": "One integer.", "outf": "Even or Odd (exactly like this).", "st": "n = int(input())\n\n# print Even or Odd below\n", "tests": [{"i": "4", "o": "Even", "s": 1}, {"i": "7", "o": "Odd", "s": 1}, {"i": "0", "o": "Even"}, {"i": "1", "o": "Odd"}, {"i": "-3", "o": "Odd"}, {"i": "10", "o": "Even"}, {"i": "99", "o": "Odd"}, {"i": "1000", "o": "Even"}]},
+{"id": "reverse", "t": "Reverse a String", "l": "Easy", "p": 10, "d": "Read a word and print it backwards.", "inf": "One line with a word (no spaces).", "outf": "The word reversed.", "st": "word = input()\n\n# print the reversed word below\n", "tests": [{"i": "python", "o": "nohtyp", "s": 1}, {"i": "quiz", "o": "ziuq", "s": 1}, {"i": "a", "o": "a"}, {"i": "level", "o": "level"}, {"i": "Hello", "o": "olleH"}, {"i": "abc123", "o": "321cba"}, {"i": "racecar", "o": "racecar"}]},
+{"id": "vowels", "t": "Count Vowels", "l": "Easy", "p": 10, "d": "Read a sentence and print how many vowels (a, e, i, o, u) it has. Capital letters count too.", "inf": "One line of text.", "outf": "One integer.", "st": "text = input()\n\n# count the vowels and print the answer\n", "tests": [{"i": "hello world", "o": "3", "s": 1}, {"i": "Python", "o": "1", "s": 1}, {"i": "AEIOU", "o": "5"}, {"i": "sky", "o": "0"}, {"i": "Quizcode dot py", "o": "5"}, {"i": "rhythm", "o": "0"}, {"i": "I love Programming", "o": "6"}]},
+{"id": "max3", "t": "Largest of Three", "l": "Easy", "p": 10, "d": "Read three integers (one per line) and print the largest one.", "inf": "Three lines, one integer each.", "outf": "The largest integer.", "st": "a = int(input())\nb = int(input())\nc = int(input())\n\n# print the largest below\n", "tests": [{"i": "3\n9\n5", "o": "9", "s": 1}, {"i": "-1\n-5\n-3", "o": "-1", "s": 1}, {"i": "7\n7\n7", "o": "7"}, {"i": "1\n2\n3", "o": "3"}, {"i": "10\n-20\n0", "o": "10"}, {"i": "100\n99\n101", "o": "101"}]},
+{"id": "fizzbuzz", "t": "FizzBuzz", "l": "Medium", "p": 20, "d": "Read n. Print the numbers from 1 to n, one per line. For multiples of 3 print Fizz, for multiples of 5 print Buzz, and for multiples of both print FizzBuzz.", "inf": "One integer n (1 to 100).", "outf": "n lines.", "st": "n = int(input())\n\n# loop from 1 to n and print\n", "tests": [{"i": "5", "o": "1\n2\nFizz\n4\nBuzz", "s": 1}, {"i": "15", "o": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz", "s": 1}, {"i": "1", "o": "1"}, {"i": "3", "o": "1\n2\nFizz"}, {"i": "30", "o": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n16\n17\nFizz\n19\nBuzz\nFizz\n22\n23\nFizz\nBuzz\n26\nFizz\n28\n29\nFizzBuzz"}, {"i": "100", "o": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n16\n17\nFizz\n19\nBuzz\nFizz\n22\n23\nFizz\nBuzz\n26\nFizz\n28\n29\nFizzBuzz\n31\n32\nFizz\n34\nBuzz\nFizz\n37\n38\nFizz\nBuzz\n41\nFizz\n43\n44\nFizzBuzz\n46\n47\nFizz\n49\nBuzz\nFizz\n52\n53\nFizz\nBuzz\n56\nFizz\n58\n59\nFizzBuzz\n61\n62\nFizz\n64\nBuzz\nFizz\n67\n68\nFizz\nBuzz\n71\nFizz\n73\n74\nFizzBuzz\n76\n77\nFizz\n79\nBuzz\nFizz\n82\n83\nFizz\nBuzz\n86\nFizz\n88\n89\nFizzBuzz\n91\n92\nFizz\n94\nBuzz\nFizz\n97\n98\nFizz\nBuzz"}]},
+{"id": "palin", "t": "Palindrome Check", "l": "Medium", "p": 20, "d": "Read a word. Print Yes if it reads the same forwards and backwards (ignore capital letters), otherwise print No.", "inf": "One word.", "outf": "Yes or No.", "st": "word = input()\n\n# print Yes or No below\n", "tests": [{"i": "madam", "o": "Yes", "s": 1}, {"i": "hello", "o": "No", "s": 1}, {"i": "A", "o": "Yes"}, {"i": "Level", "o": "Yes"}, {"i": "noon", "o": "Yes"}, {"i": "python", "o": "No"}, {"i": "Racecar", "o": "Yes"}, {"i": "ab", "o": "No"}]},
+{"id": "fact", "t": "Factorial", "l": "Medium", "p": 20, "d": "Read n (0 to 12) and print n! (n factorial). Remember 0! = 1.", "inf": "One integer n.", "outf": "One integer.", "st": "n = int(input())\n\n# calculate and print the factorial\n", "tests": [{"i": "5", "o": "120", "s": 1}, {"i": "0", "o": "1", "s": 1}, {"i": "1", "o": "1"}, {"i": "3", "o": "6"}, {"i": "10", "o": "3628800"}, {"i": "12", "o": "479001600"}]},
+{"id": "prime", "t": "Prime Check", "l": "Medium", "p": 20, "d": "Read an integer n. Print Prime if it is a prime number, otherwise print Not prime. (1 is not prime.)", "inf": "One integer n (1 to 10000).", "outf": "Prime or Not prime.", "st": "n = int(input())\n\n# print Prime or Not prime below\n", "tests": [{"i": "7", "o": "Prime", "s": 1}, {"i": "10", "o": "Not prime", "s": 1}, {"i": "1", "o": "Not prime"}, {"i": "2", "o": "Prime"}, {"i": "9", "o": "Not prime"}, {"i": "97", "o": "Prime"}, {"i": "100", "o": "Not prime"}, {"i": "7919", "o": "Prime"}]},
+{"id": "digsum", "t": "Sum of Digits", "l": "Medium", "p": 20, "d": "Read a positive integer and print the sum of its digits.", "inf": "One positive integer.", "outf": "One integer.", "st": "n = input()\n\n# add up the digits and print the total\n", "tests": [{"i": "123", "o": "6", "s": 1}, {"i": "9045", "o": "18", "s": 1}, {"i": "7", "o": "7"}, {"i": "1000", "o": "1"}, {"i": "99999", "o": "45"}, {"i": "123456789", "o": "45"}]},
+{"id": "words", "t": "Count Words", "l": "Medium", "p": 20, "d": "Read a sentence and print how many words it has. Words are separated by spaces.", "inf": "One line of text.", "outf": "One integer.", "st": "sentence = input()\n\n# count the words and print the answer\n", "tests": [{"i": "I love Python", "o": "3", "s": 1}, {"i": "hello", "o": "1", "s": 1}, {"i": "the quick brown fox jumps", "o": "5"}, {"i": "a b c d e f g", "o": "7"}, {"i": "Learning to code is fun", "o": "5"}, {"i": "one  two   three", "o": "3"}]},
+{"id": "fib", "t": "Fibonacci Series", "l": "Hard", "p": 30, "d": "Read n and print the first n Fibonacci numbers on one line, separated by spaces. The series starts 0, 1, 1, 2, 3, 5 ...", "inf": "One integer n (1 to 30).", "outf": "n numbers on one line.", "st": "n = int(input())\n\n# print the first n Fibonacci numbers\n", "tests": [{"i": "7", "o": "0 1 1 2 3 5 8", "s": 1}, {"i": "1", "o": "0", "s": 1}, {"i": "2", "o": "0 1"}, {"i": "10", "o": "0 1 1 2 3 5 8 13 21 34"}, {"i": "20", "o": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597 2584 4181"}, {"i": "30", "o": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597 2584 4181 6765 10946 17711 28657 46368 75025 121393 196418 317811 514229"}]},
+{"id": "second", "t": "Second Largest", "l": "Hard", "p": 30, "d": "Read a line of integers separated by spaces. Print the second largest distinct value. (There are always at least 2 different values.)", "inf": "One line of integers separated by spaces.", "outf": "One integer.", "st": "nums = list(map(int, input().split()))\n\n# print the second largest distinct value\n", "tests": [{"i": "5 3 9 1 7", "o": "7", "s": 1}, {"i": "4 4 2 2 3", "o": "3", "s": 1}, {"i": "-1 -5 -3", "o": "-3"}, {"i": "10 20", "o": "10"}, {"i": "1 2 3 4 5 6", "o": "5"}, {"i": "8 8 8 5", "o": "5"}]},
+{"id": "anagram", "t": "Anagram Check", "l": "Hard", "p": 30, "d": "Read two words (one per line). Print Yes if they are anagrams (same letters in any order, ignore capital letters), otherwise print No.", "inf": "Two lines, one word each.", "outf": "Yes or No.", "st": "a = input()\nb = input()\n\n# print Yes or No below\n", "tests": [{"i": "listen\nsilent", "o": "Yes", "s": 1}, {"i": "hello\nworld", "o": "No", "s": 1}, {"i": "Dormitory\ndirtyroom", "o": "Yes"}, {"i": "abc\nabcd", "o": "No"}, {"i": "Evil\nVile", "o": "Yes"}, {"i": "aab\nabb", "o": "No"}]},
+{"id": "brackets", "t": "Balanced Brackets", "l": "Hard", "p": 30, "d": "Read a string made only of the characters ( ) [ ] { }. Print Balanced if every bracket is closed in the correct order, otherwise print Not balanced.", "inf": "One line of brackets.", "outf": "Balanced or Not balanced.", "st": "text = input()\n\n# print Balanced or Not balanced below\n", "tests": [{"i": "()[]{}", "o": "Balanced", "s": 1}, {"i": "([)]", "o": "Not balanced", "s": 1}, {"i": "{[()]}", "o": "Balanced"}, {"i": "((", "o": "Not balanced"}, {"i": "]", "o": "Not balanced"}, {"i": "{[}]", "o": "Not balanced"}, {"i": "(()())", "o": "Balanced"}, {"i": "(((())))", "o": "Balanced"}]}
+];
+const PB={cur:null,esc:false,busy:false}; // PB = which problem is open
+const PJ={cb:null,tm:0,fin(r){clearTimeout(this.tm);const f=this.cb;this.cb=null;if(f){try{f(JSON.parse(r))}catch(e){f({err:"bad result"})}}}}; // PJ = waits for the answer of the judge (see judgeRun)
 // Badges are defined here (before the first page is shown), the functions that use them are further down
 const BADGES=[
 ["first","First steps","Finish your first quiz","\uD83C\uDF31",()=>(prof.n||0)>=1],
@@ -857,11 +905,13 @@ const BADGES=[
 ["both","Both worlds","Play a Python and a Maths quiz","\uD83E\uDDE0",()=>hist.some(h=>h.u==="math")&&hist.some(h=>h.u!=="math")],
 ["d3","3-day streak","Finish the Daily Challenge 3 days in a row","\uD83D\uDCC5",()=>(prof.ds||0)>=3],
 ["d7","Week warrior","Finish the Daily Challenge 7 days in a row","\uD83C\uDFC6",()=>(prof.ds||0)>=7],
+["solve1","Problem solver","Solve your first coding problem","\uD83C\uDFAF",()=>Object.keys(prof.pz||{}).length>=1],
+["solve5","Problem master","Solve 5 coding problems","\uD83C\uDFC5",()=>Object.keys(prof.pz||{}).length>=5],
 ["xmas","Festive player","Finish a quiz during Christmas or New Year","\uD83C\uDF84",()=>(prof.xp||0)>=1],
 ["code","Code runner","Run a Python program in the Code Lab","\uD83D\uDCBB",()=>(prof.cr||0)>=1]];
 // Page switcher: reads the URL hash and shows only that page. The quiz resets to the start screen when you leave it
 function route(){if(ST.anim&&document.startViewTransition&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.startViewTransition(routeNow);else routeNow()}
-function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile","maths","settings","code"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="settings")fillSet();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p==="quiz"&&sub!=="py")setSub("py");if(p==="maths"&&sub!=="math")setSub("math");if(p!=="quiz"&&p!=="maths")showStart();if(p!=="code")try{cStop()}catch(e){}if(p==="home"){document.querySelectorAll(".stat b").forEach(countUp);updDaily()}XS.p=p;santa(xmasOn()&&p==="home");scrollTo(0,0)}
+function routeNow(){const P=["home","quiz","progress","submit","feedback","about","policies","profile","maths","settings","code","problems"],h=location.hash.slice(1),p=P.includes(h)?h:"home";P.forEach(n=>document.getElementById("pg-"+n).hidden=n!==p);document.querySelectorAll(".tabs a").forEach(a=>a.getAttribute("data-p")===p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(p==="progress")render();if(p==="profile")renderProfile();if(p==="settings")fillSet();if(p==="problems")renderProb();if(p==="submit"&&prof.set&&!document.getElementById("nm").value)document.getElementById("nm").value=prof.name;if(p==="quiz"&&sub!=="py")setSub("py");if(p==="maths"&&sub!=="math")setSub("math");if(p!=="quiz"&&p!=="maths")showStart();if(p!=="code")try{cStop()}catch(e){}if(p==="home"){document.querySelectorAll(".stat b").forEach(countUp);updDaily()}XS.p=p;santa(xmasOn()&&p==="home");scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 // Confetti animation for a perfect score
 function boom(){if(!ST.anim||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=xmasOn()?["#e5484d","#3fae6a","#f2c14e"]:nyOn()?["#ff5fa2","#ffd166","#7ae7ff"]:["#7cc4f0","#52b4ea","#f08a6b"];for(let n=0;n<50;n++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${c[n%3]};animation-delay:${Math.random()*.6}s;--r:${Math.random()*720-360}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
@@ -931,12 +981,12 @@ function pm(t){document.getElementById("pmsg").textContent=t}
 function updProf(){try{if(cIsDef(cin.value)){cin.value=cDef();cRender()}}catch(e){}const c=["var(--blue)","var(--yellow)","var(--c3)"][[...prof.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%3],i=(prof.name.trim()[0]||"G").toUpperCase();document.querySelectorAll(".av").forEach(a=>{a.textContent=i;a.style.background=c});document.getElementById("pchip").title=prof.name;document.querySelector(".eyebrow").textContent="Welcome, "+prof.name}
 function renderProfile(){updProf();bdDraw();const n=prof.n||0,tn=hist.reduce((a,x)=>a+x.n,0),avg=tn?Math.round(hist.reduce((a,x)=>a+x.s,0)/tn*100):0;
 document.getElementById("pname").value=prof.name;document.getElementById("phint").textContent=prof.nameAt&&Date.now()-prof.nameAt<14*864e5?"Next name change: "+new Date(prof.nameAt+14*864e5).toLocaleDateString():"You can change your name once every 14 days.";document.getElementById("pid").textContent=prof.id;document.getElementById("psince").textContent=new Date(prof.since).toLocaleDateString();const LS=[["Rookie",0],["Learner",5],["Coder",15],["Pro",30]];let li=0;LS.forEach((x,k)=>{if(n>=x[1])li=k});const nx=LS[li+1];document.getElementById("plv").textContent=LS[li][0];document.getElementById("plb").style.width=(nx?Math.round((n-LS[li][1])/(nx[1]-LS[li][1])*100):100)+"%";document.getElementById("plt").textContent=nx?(n-LS[li][1])+" of "+(nx[1]-LS[li][1])+" quizzes to reach "+nx[0]:"Top level reached";
-document.getElementById("pstats").innerHTML=`<div class="stat"><b>${n}</b>Quizzes played</div><div class="stat"><b>${avg}%</b>Average accuracy</div><div class="stat"><b>${best}%</b>Best score</div><div class="stat"><b>${Object.keys(topics).length}</b>Topics practiced</div>`}
+document.getElementById("pstats").innerHTML=`<div class="stat"><b>${n}</b>Quizzes played</div><div class="stat"><b>${avg}%</b>Average accuracy</div><div class="stat"><b>${best}%</b>Best score</div><div class="stat"><b>${Object.keys(topics).length}</b>Topics practiced</div><div class="stat"><b>${pPts()}</b>Problem points</div>`}
 // Save a custom display name (also pre-fills the Submit form)
 document.getElementById("psave").onclick=()=>{const v=document.getElementById("pname").value.trim().slice(0,24);if(!v){pm("Please type a name.");return}if(v===prof.name){pm("This is already your name.");return}const left=(prof.nameAt||0)+14*864e5-Date.now();if(prof.nameAt&&left>0){pm("You can change your name again in "+Math.ceil(left/864e5)+" day(s).");return}if(!confirm('Are you sure you want to change your name to "'+v+'"? You can change it only once every 14 days.'))return;prof.name=v;prof.set=true;prof.nameAt=Date.now();sv();updProf();renderProfile();pm("Name saved. You can change it again after 14 days.")};
 // Backup code = your profile and progress as text. Paste it on another device to restore
 document.getElementById("pexp").onclick=async()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify({h:hist,t:topics,b:best,p:prof})))),a=document.getElementById("pcode");a.value=c;try{await navigator.clipboard.writeText(c);pm("Backup code copied.")}catch(_){a.select();pm("Code created. Copy it from the box.")}};
-document.getElementById("pimp").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("pcode").value.trim()))));if(!Array.isArray(d.h)||!d.t||typeof d.t!=="object"||!d.p||!d.p.id)throw 0;hist=d.h.slice(-50).map(x=>({s:+x.s||0,n:+x.n||1,t:String(x.t),l:String(x.l),u:x.u==="math"?"math":"py",d:+x.d||0,r:Array.isArray(x.r)?x.r.slice(0,20).map(y=>({c:String(y.c),x:y.x==null?null:String(y.x),st:String(y.st).slice(0,1)})):[]}));topics=d.t;best=+d.b||0;prof={id:String(d.p.id).slice(0,8),name:String(d.p.name||"Guest").slice(0,24),since:+d.p.since||Date.now(),n:+d.p.n||0,set:!!d.p.set,nameAt:+d.p.nameAt||0,dd:String(d.p.dd||""),ds:+d.p.ds||0,fp:+d.p.fp||0,fx:+d.p.fx||0,cr:+d.p.cr||0,xp:+d.p.xp||0,bd:(d.p.bd&&typeof d.p.bd==="object")?d.p.bd:{}};sv();renderProfile();upd();pm("Profile restored.")}catch(_){pm("This code is not valid.")}};
+document.getElementById("pimp").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("pcode").value.trim()))));if(!Array.isArray(d.h)||!d.t||typeof d.t!=="object"||!d.p||!d.p.id)throw 0;hist=d.h.slice(-50).map(x=>({s:+x.s||0,n:+x.n||1,t:String(x.t),l:String(x.l),u:x.u==="math"?"math":"py",d:+x.d||0,r:Array.isArray(x.r)?x.r.slice(0,20).map(y=>({c:String(y.c),x:y.x==null?null:String(y.x),st:String(y.st).slice(0,1)})):[]}));topics=d.t;best=+d.b||0;prof={id:String(d.p.id).slice(0,8),name:String(d.p.name||"Guest").slice(0,24),since:+d.p.since||Date.now(),n:+d.p.n||0,set:!!d.p.set,nameAt:+d.p.nameAt||0,dd:String(d.p.dd||""),ds:+d.p.ds||0,fp:+d.p.fp||0,fx:+d.p.fx||0,cr:+d.p.cr||0,xp:+d.p.xp||0,bd:(d.p.bd&&typeof d.p.bd==="object")?d.p.bd:{},pz:(d.p.pz&&typeof d.p.pz==="object")?d.p.pz:{}};sv();renderProfile();upd();pm("Profile restored.")}catch(_){pm("This code is not valid.")}};
 document.getElementById("prst").onclick=()=>{if(confirm("Delete this guest profile and all saved progress?")){hist=[];topics={};best=0;prof=newGuest();sv();renderProfile();upd();pm("New guest profile created.")}};
 sv();updProf();
 // ===== CALCULATOR: cv=number on screen, pv=previous number, op=pending operator, fresh=next digit starts a new number =====
@@ -1093,11 +1143,46 @@ def _qc_run(code, inputs_json, seed):
     finally:
         sys.stdout.flush()
         sys.stderr.flush()
+# Runs the user's program once for every test case (input = test input, output is captured and compared with the expected output)
+def _qc_judge(code, tests_json):
+    import io, contextlib
+    tests = json.loads(tests_json)
+    NL = chr(10)
+    try:
+        compiled = compile(code, "main.py", "exec")
+    except SyntaxError as e:
+        return json.dumps({"syntax": "".join(traceback.format_exception_only(type(e), e))})
+    def norm(x):
+        return NL.join(l.rstrip() for l in x.strip().splitlines())
+    res = []
+    for t in tests:
+        inputs = t["i"].split(NL) if t["i"] != "" else []
+        def _input(prompt=""):
+            if inputs:
+                return inputs.pop(0)
+            raise EOFError("input() was called but the test has no more input")
+        b = dict(vars(builtins))
+        b["input"] = _input
+        g = {"__name__": "__main__", "__builtins__": b}
+        random.seed(1)
+        buf = io.StringIO()
+        err = ""
+        try:
+            with contextlib.redirect_stdout(buf):
+                exec(compiled, g)
+        except SystemExit:
+            pass
+        except BaseException as e:
+            err = "".join(traceback.format_exception_only(type(e), e)).strip()
+        got = buf.getvalue()
+        res.append({"ok": err == "" and norm(got) == norm(t["o"]), "got": got[:300], "err": err})
+    return json.dumps({"r": res})
 `;
 // This function is NOT run here. Its text is sent to the Web Worker (see cWorker)
 function CWF(){let py=null,run=null;const U="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
 self.onmessage=async e=>{const d=e.data;
 if(d.type==="init"){try{importScripts(U+"pyodide.js");py=await loadPyodide({indexURL:U});py.runPython(d.glue);run=py.globals.get("_qc_run");self.postMessage({type:"ready"})}catch(err){self.postMessage({type:"fail",s:String(err)})}return}
+if(d.type==="judge"){try{await py.loadPackagesFromImports(d.code)}catch(e){}try{const r=py.globals.get("_qc_judge")(d.code,JSON.stringify(d.tests));self.postMessage({type:"judged",r:String(r)})}catch(err){self.postMessage({type:"judged",r:JSON.stringify({err:String(err.message||err)})})}return}
 let so=0,se=0;const dO=new TextDecoder(),dE=new TextDecoder();
 py.setStdout({write(b){const n=b.length;let x=b;if(so<d.skipOut)x=b.slice(Math.min(d.skipOut-so,n));so+=n;if(x.length)self.postMessage({type:"out",s:dO.decode(x,{stream:true})});return n}});
 py.setStderr({write(b){const n=b.length;let x=b;if(se<d.skipErr)x=b.slice(Math.min(d.skipErr-se,n));se+=n;if(x.length)self.postMessage({type:"err",s:dE.decode(x,{stream:true})});return n}});
@@ -1126,7 +1211,7 @@ function cStat(t){document.getElementById("cst").textContent=t}
 // Add text to the terminal. kind: "" normal, "e" error (red), "m" note (grey)
 function cOut(s,kind){const sp=document.createElement("span");if(kind)sp.className=kind;sp.textContent=s;if(cwait)cout.insertBefore(sp,cwait);else cout.append(sp);cout.scrollTop=cout.scrollHeight}
 // Start the worker and wait until Python is loaded
-function cWorker(){return new Promise((res,rej)=>{const w=new Worker(URL.createObjectURL(new Blob(["("+CWF.toString()+")()"],{type:"text/javascript"})));cw=w;w.onmessage=e=>{const d=e.data;if(d.type==="ready")res(w);else if(d.type==="fail")rej(new Error(d.s));else if(d.type==="out")cOut(d.s,"");else if(d.type==="err")cOut(d.s,"e");else if(d.type==="need"){cSk=[d.so,d.se];cAsk()}else if(d.type==="done")cDone(d.error)};w.onerror=()=>rej(new Error("worker"));w.postMessage({type:"init",glue:PYG})})}
+function cWorker(){return new Promise((res,rej)=>{const w=new Worker(URL.createObjectURL(new Blob(["("+CWF.toString()+")()"],{type:"text/javascript"})));cw=w;w.onmessage=e=>{const d=e.data;if(d.type==="ready")res(w);else if(d.type==="fail")rej(new Error(d.s));else if(d.type==="out")cOut(d.s,"");else if(d.type==="err")cOut(d.s,"e");else if(d.type==="need"){cSk=[d.so,d.se];cAsk()}else if(d.type==="judged")PJ.fin(d.r);else if(d.type==="done")cDone(d.error)};w.onerror=()=>rej(new Error("worker"));w.postMessage({type:"init",glue:PYG})})}
 function cEnd(){crunning=false;clearTimeout(ctm);if(cwait){cwait.remove();cwait=null}document.getElementById("cstop").hidden=true;document.getElementById("crun").disabled=false}
 // The program finished. A run without an error counts for the "Code runner" badge
 function cDone(err){const t=((performance.now()-ct0)/1000).toFixed(2);cEnd();cOut("\n[Process "+(err?"exited with an error":"finished")+" in "+t+"s]\n","m");cStat(err?"Finished with an error":"Finished in "+t+"s");if(!err){prof.cr=(prof.cr||0)+1;sv();chk()}}
@@ -1159,6 +1244,49 @@ if(e.key==="Tab"&&!e.shiftKey){if(cEsc){cEsc=false;return}e.preventDefault();cin
 cRender();
 // Clicking the logo goes to the Home page. If already there, scroll to the top
 document.querySelector(".brand").onclick=()=>{if(!location.hash||location.hash==="#home")scrollTo({top:0,behavior:"smooth"})};
+// ===== PROBLEMS PAGE: list of problems, the editor, and the judge. Points are saved in prof.pz = {problem id: {at: time}} (each problem gives points only once) =====
+function pPts(){return PROBS.reduce((a,p)=>a+((prof.pz||{})[p.id]?p.p:0),0)}
+function pDone(){return PROBS.filter(p=>(prof.pz||{})[p.id]).length}
+function pSaved(id){try{return JSON.parse(localStorage.getItem("qpcode")||"{}")[id]}catch(e){return null}}
+function pSave(id,c){try{const o=JSON.parse(localStorage.getItem("qpcode")||"{}");o[id]=c;localStorage.setItem("qpcode",JSON.stringify(o))}catch(e){}}
+function renderProb(){if(PB.cur&&PROBS.some(p=>p.id===PB.cur))openProb(PB.cur);else{PB.cur=null;listProb()}}
+// The list of problems (grouped by level) with your points
+function listProb(){document.getElementById("pbody2").innerHTML=`<div class="stats4" style="margin:0 0 24px"><div class="stat"><b>${pPts()}</b>Points</div><div class="stat"><b>${pDone()}/${PROBS.length}</b>Solved</div></div>`+["Easy","Medium","Hard"].map(l=>`<p class="chl">${l}</p><div class="pgrid">${PROBS.filter(p=>p.l===l).map(p=>{const dn=!!(prof.pz||{})[p.id];return`<button type="button" class="pcd${dn?" ok":""}" data-id="${p.id}"><b>${esc(p.t)}</b><span>${dn?"\u2713 Solved":"Not solved"}</span><small>${p.p} points</small></button>`}).join("")}</div>`).join("")}
+// One problem: statement, examples and the code editor (colours like the Code Lab). Your code is saved on this device while you type
+function openProb(id){const p=PROBS.find(x=>x.id===id);if(!p){PB.cur=null;listProb();return}PB.cur=id;const dn=!!(prof.pz||{})[id];let n=0;
+const ex=p.tests.filter(t=>t.s).map(t=>`<h4>Example ${++n}</h4><div class="pio"><div><small>Input</small><pre>${esc(t.i||"(no input)")}</pre></div><div><small>Output</small><pre>${esc(t.o)}</pre></div></div>`).join("");
+document.getElementById("pbody2").innerHTML=`<button class="btn" type="button" id="pback">\u2190 All problems</button>
+<h2 style="margin-top:20px">${esc(p.t)} <span class="lvl">${p.l}, ${p.p} points</span> <span class="lvl" id="pdn" style="background:var(--ok)"${dn?"":" hidden"}>Solved</span></h2>
+<div class="blk"><p>${esc(p.d)}</p><h4>Input</h4><p>${esc(p.inf)}</p><h4>Output</h4><p>${esc(p.outf)}</p>${ex}</div>
+<div class="card codecard" style="margin-top:20px"><div class="ed"><div class="edh"><span class="edt">solution.py</span><span class="edk">Ctrl + Enter to submit</span></div><div class="edb"><pre class="ln" id="pln" aria-hidden="true">1</pre><div class="edw"><pre class="hl" id="phh" aria-hidden="true"></pre><textarea class="code" id="pcin" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Your solution"></textarea></div></div></div>
+<div class="btns"><button class="btn alt" id="psub" type="button">Submit</button><button class="btn" id="prst2" type="button">Reset code</button></div><div id="pres" role="status" aria-live="polite"></div></div>`;
+const ta=document.getElementById("pcin");ta.value=pSaved(id)||p.st;pRender();
+ta.addEventListener("input",()=>{pSave(id,ta.value);pRender()});ta.addEventListener("scroll",pScroll);
+// Keyboard: Ctrl+Enter submits, Enter keeps the indent, Tab adds 4 spaces (Esc then Tab leaves the editor)
+ta.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();pSubmit();return}
+if(e.key==="Enter"&&!e.shiftKey){const q=ta.selectionStart,line=ta.value.slice(ta.value.lastIndexOf("\n",q-1)+1,q),ind=line.match(/^ */)[0]+(/:\s*$/.test(line)?"    ":"");e.preventDefault();ta.setRangeText("\n"+ind,q,ta.selectionEnd,"end");pSave(id,ta.value);pRender();return}
+if(e.key==="Escape"){PB.esc=true;return}
+if(e.key==="Tab"&&!e.shiftKey){if(PB.esc){PB.esc=false;return}e.preventDefault();ta.setRangeText("    ",ta.selectionStart,ta.selectionEnd,"end");pSave(id,ta.value);pRender()}else PB.esc=false});scrollTo(0,0)}
+function pRender(){const ta=document.getElementById("pcin");document.getElementById("phh").innerHTML=hlPy(ta.value)+"\n";document.getElementById("pln").textContent=Array.from({length:ta.value.split("\n").length},(_,i)=>i+1).join("\n");pScroll()}
+function pScroll(){const ta=document.getElementById("pcin");document.getElementById("phh").scrollTop=document.getElementById("pln").scrollTop=ta.scrollTop;document.getElementById("phh").scrollLeft=ta.scrollLeft}
+// Runs the code on all test cases inside the Python worker of the Code Lab (it is started if needed). Stops after 12 seconds (endless loop)
+function judgeRun(code,tests){return new Promise(res=>{const send=()=>{PJ.cb=res;PJ.tm=setTimeout(()=>{PJ.cb=null;cStop();res({timeout:true})},12000);cw.postMessage({type:"judge",code,tests})};if(cw)send();else cWorker().then(send).catch(()=>{cw=null;res({load:true})})})}
+async function pSubmit(){if(PB.busy)return;const p=PROBS.find(x=>x.id===PB.cur),ta=document.getElementById("pcin");if(!p||!ta)return;const res=document.getElementById("pres"),b=document.getElementById("psub");
+if(!ta.value.trim()){res.innerHTML='<p class="no">Write your code first.</p>';return}
+PB.busy=true;b.disabled=true;res.innerHTML="<p>Checking your code... The first time, Python takes a few seconds to load.</p>";
+const r=await judgeRun(ta.value,p.tests);PB.busy=false;pShow(p,r);const b2=document.getElementById("psub");if(b2)b2.disabled=false}
+// Shows the result. When every test passes the points are added (only the first time)
+function pShow(p,r){let h="";
+if(r.load)h='<p class="no">Could not load Python. Check your internet and try again.</p>';
+else if(r.timeout)h='<p class="no"><b>Time limit exceeded.</b> Your code ran for too long. Check for an endless loop.</p>';
+else if(r.syntax)h='<p class="no"><b>Syntax error</b></p><pre>'+esc(r.syntax)+'</pre>';
+else if(!r.r)h='<p class="no">Something went wrong: '+esc(String(r.err||"unknown error"))+'</p>';
+else{const ok=r.r.filter(x=>x.ok).length,all=ok===r.r.length;let si=0,hi=0,li="";
+r.r.forEach((x,k)=>{const t=p.tests[k],nm=t.s?"Example "+(++si):"Hidden test "+(++hi);li+=`<li class="${x.ok?"yes":"no"}">${nm}: ${x.ok?"Passed":"Failed"}`;if(!x.ok){if(x.err)li+=`<pre>${esc(x.err)}</pre>`;else if(t.s)li+=`<br><small>Input: <code>${esc(t.i.replace(/\n/g," | ")||"(none)")}</code></small><pre>Expected:\n${esc(t.o)}\nYour output:\n${esc(x.got)}</pre>`}li+="</li>"});
+h=`<p class="${all?"yes":"no"}"><b>${ok}/${r.r.length} tests passed</b></p><ul class="ptl">${li}</ul>`;
+if(all){const first=!(prof.pz||{})[p.id];if(first){prof.pz=prof.pz||{};prof.pz[p.id]={at:Date.now()};sv();chk();toast("+"+p.p+" points!")}const dn=document.getElementById("pdn");if(dn)dn.hidden=false;h=`<p class="yes"><b>All tests passed!</b> ${first?"You earned +"+p.p+" points. Total: "+pPts()+".":"You already earned the points for this problem."}</p>`+h;if(typeof boom==="function"&&first)boom()}}
+const el=document.getElementById("pres");if(el&&PB.cur===p.id)el.innerHTML=h}
+document.getElementById("pbody2").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.classList.contains("pcd"))openProb(b.dataset.id);else if(b.id==="pback"){PB.cur=null;listProb();scrollTo(0,0)}else if(b.id==="psub")pSubmit();else if(b.id==="prst2"){const p=PROBS.find(x=>x.id===PB.cur);if(p&&confirm("Reset to the starting code? Your code will be lost.")){const ta=document.getElementById("pcin");ta.value=p.st;pSave(p.id,p.st);pRender()}}};
 // Show the quiz start screen when the page loads
 showStart();
 </script>
