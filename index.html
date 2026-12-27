@@ -365,18 +365,42 @@ button.av:hover{transform:scale(1.1)}
 #fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
 /* Party hat on the logo */
 .ny .brand::before{content:"";display:inline-block;width:22px;height:22px;margin-right:6px;vertical-align:-5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4L6 29h20z' fill='%23ff5fa2'/%3E%3Cpath d='M12 15l10 4M9.5 22l14 5' stroke='%23ffd166' stroke-width='3'/%3E%3Ccircle cx='16' cy='4' r='3' fill='%237ae7ff'/%3E%3C/svg%3E") center/contain no-repeat}
-/* Santa (drawn as an SVG) flying across the Home page and dropping gifts (see santa() in the JavaScript) */
-#santa{position:fixed;top:12vh;left:0;z-index:44;pointer-events:none;animation:santa 11s linear forwards;will-change:transform}
-#santa svg{display:block;width:clamp(210px,38vw,360px);height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));animation:bob 1.4s ease-in-out infinite}
-@keyframes santa{from{transform:translateX(100vw)}to{transform:translateX(-460px)}}
-@keyframes bob{50%{transform:translateY(-10px) rotate(-2deg)}}
-.sd-rd{animation:gal .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 60%}
-@keyframes gal{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+/* Santa (drawn as an SVG with shading) flying across the Home page and dropping gifts (see santa() in the JavaScript) */
+#santa{position:fixed;top:11vh;left:0;z-index:44;pointer-events:none;animation:santa 12s linear forwards;will-change:transform}
+#santa svg{display:block;width:clamp(250px,44vw,430px);height:auto;filter:drop-shadow(0 10px 8px rgba(0,0,0,.4));animation:bob 1.7s ease-in-out infinite}
+@keyframes santa{from{transform:translateX(100vw)}to{transform:translateX(-110%)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(1.2deg)}50%{transform:translateY(-14px) rotate(-3deg)}}
+.sd-dr,.sd-lg,.sd-hd,.sd-bd,.sd-tl,.sd-sack,.sd-sa{transform-box:fill-box}
+.sd-dr{transform-origin:50% 100%;animation:gbob .46s ease-in-out infinite alternate}
+@keyframes gbob{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-3px) rotate(1.5deg)}}
+.sd-lg{animation:gleg .46s ease-in-out infinite alternate}
+.sd-lg.lL{transform-origin:100% 0}.sd-lg.lR{transform-origin:0 0}.sd-lg.lC{transform-origin:50% 0}
+@keyframes gleg{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.sd-hd{transform-origin:80% 80%;animation:nod .46s ease-in-out infinite alternate}
+@keyframes nod{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
 .sd-nose{animation:pls .9s ease-in-out infinite alternate}
-@keyframes pls{from{opacity:.15}to{opacity:.5}}
-.gift{position:fixed;z-index:44;pointer-events:none;line-height:0;animation:gfall 2s cubic-bezier(.4,0,1,1) forwards}
-.gift svg{width:clamp(28px,5vw,40px);height:auto}
-@keyframes gfall{80%{opacity:1}to{transform:translate(var(--x),var(--d)) rotate(var(--r));opacity:0}}
+@keyframes pls{from{opacity:.35}to{opacity:1}}
+.sd-bd{transform-origin:50% 0;animation:sway 1.1s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.sd-tl{transform-origin:0 100%;animation:flap .7s ease-in-out infinite alternate}
+@keyframes flap{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+.sd-sack{transform-origin:50% 100%;animation:sack 1.2s ease-in-out infinite alternate}
+@keyframes sack{from{transform:rotate(-1.5deg)}to{transform:rotate(2deg)}}
+.sd-sa{transform-origin:50% 100%;animation:sit 1.7s ease-in-out infinite alternate}
+@keyframes sit{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}
+.sd-wind{animation:wind .5s linear infinite}
+@keyframes wind{from{transform:translateX(0);opacity:.9}to{transform:translateX(-12px);opacity:.15}}
+/* Gifts: the outer element drifts sideways and slows down (air drag), the inner one speeds up while falling and tumbles */
+.gift{position:fixed;z-index:44;pointer-events:none;line-height:0;animation:gx var(--t,2s) cubic-bezier(.15,.55,.4,1) forwards}
+.gy{display:block;animation:gy var(--t,2s) cubic-bezier(.5,0,.85,.55) forwards}
+.gift svg{width:clamp(28px,5vw,40px);height:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+@keyframes gx{to{transform:translateX(var(--x))}}
+@keyframes gy{75%{opacity:1}to{transform:translateY(var(--d)) rotate(var(--r));opacity:0}}
+/* Magic sparkles behind the sleigh and a small glow where a gift lands */
+.spk{position:fixed;z-index:44;pointer-events:none;width:var(--sz);height:var(--sz);border-radius:50%;background:radial-gradient(circle,#fff 0,#ffe27a 45%,rgba(255,226,122,0) 72%);box-shadow:0 0 8px 2px rgba(255,226,122,.6);animation:spk 1s ease-out forwards}
+@keyframes spk{to{transform:translate(var(--sx),var(--sy)) scale(.1);opacity:0}}
+.poof{position:fixed;z-index:44;pointer-events:none;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,214,102,.45) 40%,transparent 70%);opacity:0;animation:poof .6s ease-out both}
+@keyframes poof{0%{opacity:0;transform:scale(.2)}15%{opacity:1}100%{opacity:0;transform:scale(1.7)}}
 /* String lights under the top bar (two rows of bulbs that twinkle one after the other) */
 .xmas .top::before,.xmas .top::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;pointer-events:none;background:radial-gradient(circle at 12px 6px,#e5484d 4px,transparent 5px),radial-gradient(circle at 36px 8px,#f2c14e 4px,transparent 5px),radial-gradient(circle at 60px 6px,#3fae6a 4px,transparent 5px),radial-gradient(circle at 84px 8px,#4aa3df 4px,transparent 5px);background-size:96px 12px;background-repeat:repeat-x;animation:twk 1.6s ease-in-out infinite alternate}
 .xmas .top::before{background-position:48px 0;animation-delay:.8s}
@@ -1081,16 +1105,99 @@ for(let i=R.length-1;i>=0;i--){const r=R[i];r.y-=r.v;x.fillStyle="#fff";x.fillRe
 for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.l-=.013;if(p.l<=0){P.splice(i,1);continue}x.globalAlpha=p.l;x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,2,0,6.3);x.fill()}
 x.globalAlpha=1;XS.fr=requestAnimationFrame(f)})(0)}
 // Santa flies across the top of the HOME page every 22 seconds and throws gifts down. Runs only in the Christmas season, only on Home, and only when animations are on
-const SANTA_SVG=`<svg viewBox="0 0 360 130" xmlns="http://www.w3.org/2000/svg"><defs><g id="sd-r"><path d="M28 46L14 58M33 47L23 61M56 46L69 56M60 44L74 51" stroke="#7c5329" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="68" cy="33" r="4" fill="#fff"/><ellipse cx="42" cy="38" rx="25" ry="12" fill="#9a6a3a"/><path d="M16 31L25 28L17 13L9 17Z" fill="#9a6a3a"/><circle cx="11" cy="19" r="8" fill="#a97843"/><ellipse cx="4" cy="23" rx="5" ry="4" fill="#7c5329"/><circle cx="10" cy="17" r="1.3" fill="#222"/><path d="M12 12L13 2M13 6L8 4M13 4L18 1M16 13L21 4M21 7L26 6" stroke="#6b4423" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M26 29Q42 25 58 31" stroke="#e5484d" stroke-width="3" fill="none"/></g></defs><path d="M74 62L116 66M166 66L205 72" stroke="#f2c14e" stroke-width="1.6" fill="none"/><g transform="translate(100 30) scale(.95)"><use href="#sd-r" class="sd-rd" style="animation-delay:-.25s"/></g><g transform="translate(6 24)"><use href="#sd-r" class="sd-rd"/><circle cx="-1" cy="23" r="7" fill="#ff3b3b" opacity=".3" class="sd-nose"/><circle cx="-1" cy="23" r="3.6" fill="#ff3b3b"/></g><path d="M300 70Q296 40 320 34Q344 40 340 70Z" fill="#b9822f"/><path d="M310 38Q320 44 330 38" stroke="#e5484d" stroke-width="3" fill="none"/><rect x="302" y="26" width="14" height="14" fill="#3fae6a"/><rect x="308" y="26" width="3" height="14" fill="#fff"/><rect x="322" y="22" width="14" height="14" fill="#4aa3df"/><rect x="328" y="22" width="3" height="14" fill="#f2c14e"/><path d="M205 68L335 68Q338 98 312 104L232 104Q208 100 205 68Z" fill="#d62839"/><path d="M208 80L333 80" stroke="#f2c14e" stroke-width="3"/><path d="M205 68Q194 62 198 52" stroke="#f2c14e" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M230 104V112M310 104V112" stroke="#f2c14e" stroke-width="3"/><path d="M196 117Q200 112 215 112L330 112Q346 112 347 102" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M240 72Q240 42 262 42Q284 42 284 72Z" fill="#e5484d"/><rect x="240" y="60" width="44" height="5" fill="#222"/><rect x="258" y="59" width="8" height="7" fill="#f2c14e"/><path d="M248 52L222 58" stroke="#e5484d" stroke-width="7" stroke-linecap="round"/><circle cx="219" cy="58" r="4.5" fill="#f5c9a0"/><path d="M219 56Q150 50 70 58" stroke="#f2c14e" stroke-width="1" fill="none"/><circle cx="262" cy="31" r="11" fill="#f5c9a0"/><path d="M251 31Q252 52 262 52Q272 52 273 31Q262 40 251 31Z" fill="#fff"/><circle cx="258" cy="28" r="1.1" fill="#222"/><circle cx="266" cy="28" r="1.1" fill="#222"/><circle cx="262" cy="32" r="2" fill="#e8a08a"/><path d="M250 25Q252 6 274 8L275 25Z" fill="#e5484d"/><circle cx="276" cy="9" r="4.5" fill="#fff"/><rect x="248" y="21" width="28" height="7" rx="3.5" fill="#fff"/></svg>`;
-const GIFT_COL=[["#e5484d","#f2c14e"],["#3fae6a","#ffffff"],["#4aa3df","#f2c14e"],["#f2c14e","#e5484d"],["#9b59d0","#ffffff"]];
-function giftSvg(){const c=GIFT_COL[Math.floor(Math.random()*GIFT_COL.length)];return'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="16" width="30" height="21" rx="2" fill="'+c[0]+'"/><rect x="5" y="16" width="30" height="6" fill="rgba(0,0,0,.18)"/><rect x="18" y="16" width="4" height="21" fill="'+c[1]+'"/><path d="M20 16Q10 3 8 11Q8 17 20 16Q32 17 32 11Q30 3 20 16Z" fill="'+c[1]+'"/></svg>'}
+const SANTA_SVG=(()=>{
+const deer=(x,y,s,lead,dl)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="sd-dr" style="animation-delay:${dl}s">
+<g transform="translate(76 52)"><g class="sd-lg lR" style="animation-delay:${dl+.22}s"><path d="M0 0L9 13L15 27" stroke="#6e4220" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M15 27l2 5" stroke="#1f140b" stroke-width="5.6" stroke-linecap="round"/></g></g>
+<g transform="translate(34 52)"><g class="sd-lg lL" style="animation-delay:${dl+.22}s"><path d="M0 0L-8 14L-16 27" stroke="#6e4220" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-16 27l-3 4" stroke="#1f140b" stroke-width="5.6" stroke-linecap="round"/></g></g>
+<path d="M82 38C90 34 95 40 93 48" stroke="#f4f1ea" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M23 36C29 22 54 20 70 25C84 28 90 38 86 49C82 59 70 60 58 60L40 60C27 60 19 48 23 36Z" fill="url(#sd-fur)"/>
+<path d="M30 55C44 62 70 62 84 51C82 60 70 63 56 63L40 63C34 63 31 60 30 55Z" fill="url(#sd-belly)"/>
+<path d="M30 30C40 22 56 22 68 26" stroke="#e6b27a" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M25 38C19 30 14 22 12 12L25 7C29 19 36 27 44 30Z" fill="url(#sd-fur)"/>
+<path d="M24 31C30 40 44 48 58 50" stroke="#5a3418" stroke-opacity=".35" stroke-width="2" fill="none"/>
+<path d="M27 40C32 34 40 32 48 34" stroke="#e53945" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="32" cy="41" r="2.6" fill="url(#sd-gold)"/>
+<g transform="translate(76 52)"><g class="sd-lg lC" style="animation-delay:${dl}s"><path d="M0 0L-3 15L-5 29" stroke="#855028" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-5 29l-1 5" stroke="#1f140b" stroke-width="5.6" stroke-linecap="round"/></g></g>
+<g transform="translate(36 52)"><g class="sd-lg lC" style="animation-delay:${dl}s"><path d="M0 0L2 15L2 29" stroke="#855028" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M2 29l0 5" stroke="#1f140b" stroke-width="5.6" stroke-linecap="round"/></g></g>
+<g class="sd-hd"><path d="M13 5C14 -3 20 -8 27 -10M17 -1L13 -7M21 -5L22 -11M25 -8L31 -8" stroke="url(#sd-ant)" stroke-width="2.3" stroke-linecap="round" fill="none"/><path d="M9 6C9 -2 13 -6 18 -9M11 -1L7 -4" stroke="#7a5a3a" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M18 7L27 1L25 12Z" fill="#a46a38"/><path d="M20 8L25 4L24 10Z" fill="#e8a59a"/>
+<ellipse cx="11" cy="14" rx="10" ry="7.4" transform="rotate(-22 11 14)" fill="url(#sd-fur)"/>
+<ellipse cx="3" cy="18.5" rx="6.4" ry="4.6" transform="rotate(-22 3 18.5)" fill="url(#sd-muz)"/>
+<circle cx="10" cy="11.5" r="1.7" fill="#140d06"/><circle cx="9.4" cy="10.8" r=".65" fill="#fff"/>
+${lead?`<circle cx="-2" cy="19" r="9" fill="url(#sd-glow)" class="sd-nose"/><circle cx="-2" cy="19" r="3.5" fill="url(#sd-nose)"/><circle cx="-3" cy="17.9" r="1" fill="#fff" fill-opacity=".8"/>`:`<circle cx="-2" cy="19" r="3" fill="#2a1a10"/><circle cx="-3" cy="18" r=".8" fill="#fff" fill-opacity=".5"/>`}
+</g></g></g>`;
+return`<svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<linearGradient id="sd-fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a468"/><stop offset=".55" stop-color="#b57a43"/><stop offset="1" stop-color="#7d4c25"/></linearGradient>
+<linearGradient id="sd-belly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d3a8"/><stop offset="1" stop-color="#c99a66"/></linearGradient>
+<linearGradient id="sd-muz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b98a"/><stop offset="1" stop-color="#a97545"/></linearGradient>
+<linearGradient id="sd-ant" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5a3d22"/><stop offset="1" stop-color="#b08a5a"/></linearGradient>
+<radialGradient id="sd-nose" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffb3b3"/><stop offset=".45" stop-color="#ff3b3b"/><stop offset="1" stop-color="#a80f0f"/></radialGradient>
+<radialGradient id="sd-glow"><stop offset="0" stop-color="#ff4646" stop-opacity=".75"/><stop offset="1" stop-color="#ff4646" stop-opacity="0"/></radialGradient>
+<linearGradient id="sd-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset=".35" stop-color="#f2c23e"/><stop offset=".7" stop-color="#b9831a"/><stop offset="1" stop-color="#ffe27a"/></linearGradient>
+<linearGradient id="sd-sl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5666"/><stop offset=".45" stop-color="#d11a2e"/><stop offset="1" stop-color="#780a18"/></linearGradient>
+<linearGradient id="sd-coat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5d68"/><stop offset=".5" stop-color="#d9202f"/><stop offset="1" stop-color="#8d0f1d"/></linearGradient>
+<linearGradient id="sd-fr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd9e4"/></linearGradient>
+<radialGradient id="sd-skin" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffe3c8"/><stop offset="1" stop-color="#e5a283"/></radialGradient>
+<radialGradient id="sd-chk" ><stop offset="0" stop-color="#ff8f8f" stop-opacity=".8"/><stop offset="1" stop-color="#ff8f8f" stop-opacity="0"/></radialGradient>
+<linearGradient id="sd-bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3b46a"/><stop offset=".6" stop-color="#a8702a"/><stop offset="1" stop-color="#6b4416"/></linearGradient>
+<radialGradient id="sd-shadow"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="sd-wind" stroke="#fff" stroke-linecap="round" fill="none"><path d="M428 70H440" stroke-opacity=".35" stroke-width="1.5"/><path d="M425 96H440" stroke-opacity=".3" stroke-width="1.5"/><path d="M432 116H440" stroke-opacity=".3" stroke-width="1.5"/></g>
+${deer(104,30,.92,false,-.25)}
+${deer(6,24,1,true,0)}
+<path d="M92 82C112 84 128 84 150 80M180 80C205 82 220 84 244 92" stroke="#f2c23e" stroke-width="1.7" fill="none"/><path d="M92 82C112 84 128 84 150 80M180 80C205 82 220 84 244 92" stroke="#fff6c8" stroke-opacity=".6" stroke-width=".5" fill="none"/>
+<circle cx="125" cy="84" r="2.6" fill="url(#sd-gold)"/><circle cx="214" cy="84" r="2.6" fill="url(#sd-gold)"/>
+<g class="sd-sw">
+<path d="M246 78C238 74 236 62 242 56" stroke="url(#sd-gold)" stroke-width="4.2" fill="none" stroke-linecap="round"/><circle cx="243" cy="54" r="3.4" fill="url(#sd-gold)"/>
+<g class="sd-sack"><path d="M360 96C352 62 362 40 392 36C420 40 428 66 420 96Z" fill="url(#sd-bag)"/><path d="M372 52C384 58 404 58 414 50" stroke="#6b4416" stroke-width="2.4" fill="none"/><path d="M376 54C385 48 402 48 410 53" stroke="#e53945" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M366 70C372 82 374 90 372 96M404 64C410 78 412 88 410 96" stroke="#fff" stroke-opacity=".18" stroke-width="3" fill="none"/>
+<g transform="rotate(-12 378 36)"><rect x="368" y="22" width="20" height="18" rx="2" fill="#2f9e5b"/><rect x="368" y="22" width="20" height="5" fill="#fff" fill-opacity=".25"/><rect x="376" y="22" width="4" height="18" fill="#ffe27a"/></g>
+<g transform="rotate(9 408 32)"><rect x="396" y="20" width="19" height="17" rx="2" fill="#3b8de0"/><rect x="396" y="20" width="19" height="5" fill="#fff" fill-opacity=".25"/><rect x="404" y="20" width="4" height="17" fill="#ff6fa8"/></g></g>
+<path d="M250 78L424 78C428 106 410 124 380 128L282 128C258 124 248 104 250 78Z" fill="url(#sd-sl)"/>
+<path d="M254 84C300 88 380 88 421 84C420 90 416 96 410 100C376 94 296 94 258 100C254 95 253 90 254 84Z" fill="#fff" fill-opacity=".16"/>
+<path d="M251 96L423 96" stroke="url(#sd-gold)" stroke-width="3.6"/><path d="M262 108C290 114 330 114 372 108" stroke="url(#sd-gold)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M250 78L424 78" stroke="url(#sd-gold)" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M286 128V137M376 128V137" stroke="url(#sd-gold)" stroke-width="4"/>
+<path d="M240 146C246 138 258 138 270 138L390 138C410 138 426 132 428 118" stroke="#7a560f" stroke-width="6.4" fill="none" stroke-linecap="round"/><path d="M240 146C246 138 258 138 270 138L390 138C410 138 426 132 428 118" stroke="url(#sd-gold)" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+<g class="sd-sa">
+<path d="M276 90C272 62 288 48 312 48C336 48 350 62 346 90Z" fill="url(#sd-coat)"/>
+<path d="M276 90C274 84 275 76 277 70" stroke="#ff9aa2" stroke-opacity=".5" stroke-width="2" fill="none"/>
+<rect x="274" y="72" width="74" height="7" fill="#1b1110"/><rect x="302" y="70.5" width="14" height="10" rx="2" fill="url(#sd-gold)"/><rect x="306" y="73.5" width="6" height="4" fill="#7a560f"/>
+<path d="M272 90L350 90" stroke="url(#sd-fr)" stroke-width="7" stroke-linecap="round"/>
+<path d="M286 66L250 74" stroke="url(#sd-coat)" stroke-width="12" stroke-linecap="round"/><path d="M262 71L252 73.5" stroke="url(#sd-fr)" stroke-width="12" stroke-linecap="round"/>
+<circle cx="247" cy="75" r="6" fill="#2a1814"/><circle cx="245" cy="73" r="1.8" fill="#fff" fill-opacity=".35"/>
+<path d="M244 75C190 70 130 76 96 84" stroke="#f2c23e" stroke-width="1.1" fill="none"/>
+<g class="sd-bd"><circle cx="311" cy="38" r="15" fill="url(#sd-skin)"/>
+<ellipse cx="302" cy="43" rx="5" ry="3.4" fill="url(#sd-chk)"/>
+<path d="M296 40C297 60 305 66 312 66C321 66 326 58 326 40C320 50 304 50 296 40Z" fill="url(#sd-fr)"/>
+<path d="M299 50C300 58 304 62 308 63M306 52C307 58 310 62 313 63" stroke="#b9c6d4" stroke-width=".9" fill="none"/>
+<path d="M300 43C304 39 310 41 311 45C307 47 303 48 300 43ZM312 45C313 41 319 39 323 43C320 48 316 47 312 45Z" fill="url(#sd-fr)"/>
+<circle cx="303" cy="35" r="1.7" fill="#1b1110"/><circle cx="302.5" cy="34.4" r=".55" fill="#fff"/><circle cx="313" cy="35" r="1.7" fill="#1b1110"/><circle cx="312.5" cy="34.4" r=".55" fill="#fff"/>
+<path d="M299 30C302 28 305 28 307 30M310 30C312 28 316 28 318 30" stroke="#f1f4f8" stroke-width="2" stroke-linecap="round" fill="none"/>
+<ellipse cx="307" cy="41" rx="3" ry="2.4" fill="#f3b39b"/><ellipse cx="306.3" cy="40.2" rx="1.1" ry=".8" fill="#fff" fill-opacity=".5"/></g>
+<g class="sd-ht"><path d="M296 30C294 12 308 4 326 8C332 10 336 14 338 20L330 26C326 22 318 24 312 28Z" fill="url(#sd-coat)"/>
+<g class="sd-tl"><path d="M326 8C346 6 362 14 366 34" stroke="url(#sd-coat)" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="367" cy="38" r="6.4" fill="url(#sd-fr)"/></g>
+<rect x="293" y="25" width="38" height="9" rx="4.5" fill="url(#sd-fr)"/><circle cx="300" cy="29" r="4" fill="#fff"/><circle cx="310" cy="31" r="4" fill="url(#sd-fr)"/><circle cx="320" cy="30" r="4" fill="#fff"/><circle cx="329" cy="29" r="3.6" fill="url(#sd-fr)"/></g>
+</g></g>
+</svg>`})();
+const GIFT_COL=[["#e5484d","#f2c14e"],["#3fae6a","#ffffff"],["#4aa3df","#f2c14e"],["#f2c14e","#e5484d"],["#9b59d0","#ffffff"],["#ff7a45","#ffffff"]];
+const hexMix=(h,t,k)=>"#"+[1,3,5].map(i=>{const a=parseInt(h.slice(i,i+2),16),b=parseInt(t.slice(i,i+2),16);return Math.round(a+(b-a)*k).toString(16).padStart(2,"0")}).join("");
+// A shaded 3D-looking gift box (front, side and top faces, ribbon and bow)
+function giftSvg(){const c=GIFT_COL[Math.floor(Math.random()*GIFT_COL.length)],a=c[0],b=c[1],id="gb"+(giftSvg.n=(giftSvg.n||0)+1),dk=hexMix(a,"#000000",.4),lt=hexMix(a,"#ffffff",.35),bd=hexMix(b,"#000000",.25);
+return'<svg viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+lt+'"/><stop offset="1" stop-color="'+a+'"/></linearGradient></defs><path d="M6 22L12 17H40L34 22Z" fill="'+lt+'"/><path d="M34 22L40 17V35L34 41Z" fill="'+dk+'"/><rect x="6" y="22" width="28" height="19" fill="url(#'+id+')"/><rect x="18" y="22" width="5" height="19" fill="'+b+'"/><path d="M18 22L24 17H29L23 22Z" fill="'+b+'"/><path d="M26 17C22 6 14 8 18 14C20 17 24 17 26 17Z" fill="'+b+'"/><path d="M26 17C30 6 38 8 34 14C32 17 28 17 26 17Z" fill="'+bd+'"/><circle cx="26" cy="17" r="2.4" fill="'+bd+'"/><path d="M7 23H33" stroke="#fff" stroke-opacity=".35"/></svg>'}
+// Santa flies across the HOME page every 22 seconds, leaves a trail of sparkles and throws gifts down. Only in the Christmas season, only on Home, and only when animations are on
 function santa(on){const c=XS;
-if(!on||!ST.anim||matchMedia("(prefers-reduced-motion:reduce)").matches){clearTimeout(c.st);clearInterval(c.gi);c.sOn=false;const e=document.getElementById("santa");if(e)e.remove();document.querySelectorAll(".gift").forEach(g=>g.remove());return}
+if(!on||!ST.anim||matchMedia("(prefers-reduced-motion:reduce)").matches){clearTimeout(c.st);clearInterval(c.gi);c.sOn=false;const e=document.getElementById("santa");if(e)e.remove();document.querySelectorAll(".gift,.spk,.poof").forEach(g=>g.remove());return}
 if(c.sOn)return;c.sOn=true;
 const fly=()=>{if(!c.sOn)return;
 if(!document.hidden&&!document.getElementById("santa")){const s=document.createElement("div");s.id="santa";s.setAttribute("aria-hidden","true");s.innerHTML=SANTA_SVG;document.body.appendChild(s);
-clearInterval(c.gi);c.gi=setInterval(()=>{const r=s.getBoundingClientRect(),x=r.left+r.width*.83;if(x<10||x>innerWidth-40)return;const g=document.createElement("i"),top=r.top+r.height*.7,d=Math.max(80,innerHeight-top-44),tm=Math.max(1.2,d/320);g.className="gift";g.innerHTML=giftSvg();g.style.cssText="left:"+x+"px;top:"+top+"px;--d:"+d+"px;--x:-"+Math.round(60+Math.random()*90)+"px;--r:"+Math.round(Math.random()*540-270)+"deg;animation-duration:"+tm+"s";document.body.appendChild(g);setTimeout(()=>g.remove(),tm*1000+200)},650);
-setTimeout(()=>{clearInterval(c.gi);s.remove()},11500)}
+clearInterval(c.gi);let n=0;c.gi=setInterval(()=>{const r=s.getBoundingClientRect();n++;
+const sx=r.left+r.width*.97;if(sx>0&&sx<innerWidth){const k=document.createElement("i");k.className="spk";k.style.cssText="left:"+sx+"px;top:"+(r.top+r.height*(.5+Math.random()*.4))+"px;--sx:"+Math.round(30+Math.random()*70)+"px;--sy:"+Math.round(Math.random()*50-10)+"px;--sz:"+Math.round(4+Math.random()*6)+"px";document.body.appendChild(k);setTimeout(()=>k.remove(),1100)}
+if(n%7!==0)return;const x=r.left+r.width*.89;if(x<10||x>innerWidth-40)return;
+const g=document.createElement("i"),top=r.top+r.height*.6,d=Math.max(80,innerHeight-top-44),tm=Math.max(1.3,d/300),dx=-Math.round(70+Math.random()*110);
+g.className="gift";g.innerHTML='<span class="gy">'+giftSvg()+'</span>';g.style.cssText="left:"+x+"px;top:"+top+"px;--d:"+d+"px;--x:"+dx+"px;--r:"+Math.round(Math.random()*480-240)+"deg;--t:"+tm+"s";document.body.appendChild(g);
+const pf=document.createElement("i");pf.className="poof";pf.style.cssText="left:"+(x+dx+18)+"px;top:"+(top+d+18)+"px;animation-delay:"+(tm*.9).toFixed(2)+"s";document.body.appendChild(pf);
+setTimeout(()=>{g.remove();pf.remove()},tm*1000+800)},90);
+setTimeout(()=>{clearInterval(c.gi);s.remove()},12500)}
 c.st=setTimeout(fly,22000)};
 c.st=setTimeout(fly,2500)}
 // ===== BADGES: each badge = [id, name, how to get it, icon, test]. chk() gives new badges and shows a message. Earned badges are saved in prof.bd =====
