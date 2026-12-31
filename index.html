@@ -1118,7 +1118,7 @@ const n=innerWidth<700?40:80;for(let i=0;i<n;i++)F.push({x:Math.random()*W,y:Mat
 (function f(){W=c.width;H=c.height;x.clearRect(0,0,W,H);x.fillStyle=document.documentElement.dataset.theme==="light"?"rgba(110,150,185,.7)":"rgba(255,255,255,.85)";x.beginPath();for(const p of F){p.s+=.01;p.y+=p.v;p.x+=Math.sin(p.s)*.5;if(p.y>H+5){p.y=-5;p.x=Math.random()*W}x.moveTo(p.x+p.r,p.y);x.arc(p.x,p.y,p.r,0,6.3)}x.fill();XS.raf=requestAnimationFrame(f)})()}
 // Fireworks for the New Year theme: rockets rise and burst into coloured sparks. Stops when the theme or the animations are switched off
 function fireworks(on){const c=document.getElementById("fw");
-if(!on||!ST.anim||matchMedia("(prefers-reduced-motion:reduce)").matches){cancelAnimationFrame(XS.fr);XS.fr=0;c.hidden=true;return}
+if(!on||!["","#","#home"].includes(location.hash)||!ST.anim||matchMedia("(prefers-reduced-motion:reduce)").matches){cancelAnimationFrame(XS.fr);XS.fr=0;c.hidden=true;return}
 if(XS.fr)return;c.hidden=false;const x=c.getContext("2d"),R=[],P=[],COL=["#ffd166","#ff5fa2","#7ae7ff","#b388ff","#ffffff","#7dff9b"],pick=()=>COL[Math.floor(Math.random()*COL.length)],N=innerWidth<700?30:46;let W,H,last=0;
 const rs=()=>{c.width=innerWidth;c.height=innerHeight};rs();if(!XS.fsized){XS.fsized=true;addEventListener("resize",()=>{if(XS.fr)rs()})}
 (function f(t){W=c.width;H=c.height;x.clearRect(0,0,W,H);
@@ -1127,6 +1127,7 @@ for(let i=R.length-1;i>=0;i--){const r=R[i];r.y-=r.v;x.fillStyle="#fff";x.fillRe
 for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.l-=.013;if(p.l<=0){P.splice(i,1);continue}x.globalAlpha=p.l;x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,2,0,6.3);x.fill()}
 x.globalAlpha=1;XS.fr=requestAnimationFrame(f)})(0)}
 // Santa flies across the top of the HOME page every 22 seconds and throws gifts down. Runs only in the Christmas season, only on Home, and only when animations are on
+addEventListener("hashchange",()=>fireworks(nyOn())); // New Year fireworks only on Home
 const SANTA_SVG=(()=>{
 const deer=(x,y,s,lead,dl)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="sd-dr" style="animation-delay:${dl}s">
 <g transform="translate(76 52)"><g class="sd-lg lR" style="animation-delay:${dl+.22}s"><path d="M0 0L9 13L15 27" stroke="#6e4220" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M15 27l2 5" stroke="#1f140b" stroke-width="5.6" stroke-linecap="round"/></g></g>
